@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+/*
+ * This app has one deliberate light theme (the cream/teal/ochre palette used
+ * throughout every authenticated page) — no component adapts to dark mode,
+ * they all hardcode light-mode hex colors via inline style. So body's
+ * background must stay fixed to that palette regardless of system color
+ * scheme; letting it follow prefers-color-scheme (the create-next-app
+ * default) makes the gutters outside any max-w-* wrapper go near-black on a
+ * dark-mode system while every component inside stays hardcoded light.
+ */
+:root {
+  --background: #f7f4ee;
+  --foreground: #1e2a2c;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
