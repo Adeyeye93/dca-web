@@ -19,6 +19,45 @@
   --color-foreground: var(--foreground);
 }
 
+/*
+ * The signed-in area's tokens, from the Venture CRM kit, with DCA navy in
+ * place of the kit's black. Each becomes a Tailwind utility (bg-ink,
+ * text-muted, border-line, bg-tone-blue-bg, font-app and so on).
+ * Chip text uses darker shades than the kit's so it reads at 4.5:1 or more
+ * on its chip; the kit's own shade stays on the dot.
+ */
+@theme {
+  --color-ink: #181e4b;
+  --color-ink-hover: #262e6b;
+  --color-muted: #727272;
+  --color-subtle: #afafaf;
+  --color-line: #e4e4e4;
+  --color-line-strong: #afafaf;
+  --color-canvas: #f9f9f9;
+  --color-wash: #f2f2f2;
+
+  --color-tone-orange: #94601f;
+  --color-tone-orange-dot: #d28e3d;
+  --color-tone-orange-bg: #fbf4ec;
+  --color-tone-blue: #3a5fd0;
+  --color-tone-blue-dot: #4976f4;
+  --color-tone-blue-bg: #edf2fe;
+  --color-tone-purple: #86429f;
+  --color-tone-purple-dot: #954baf;
+  --color-tone-purple-bg: #f4edf7;
+  --color-tone-red: #a14444;
+  --color-tone-red-dot: #af4b4b;
+  --color-tone-red-bg: #f7eded;
+  --color-tone-green: #3d7a4b;
+  --color-tone-green-dot: #589e67;
+  --color-tone-green-bg: #eef5f0;
+  --color-tone-neutral: #4b4b4b;
+  --color-tone-neutral-dot: #afafaf;
+  --color-tone-neutral-bg: #f2f2f2;
+
+  --font-app: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);

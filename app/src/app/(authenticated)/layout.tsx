@@ -3,6 +3,7 @@
 import { useEffect, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import { AppShell } from "@/components/app/AppShell";
 
 export default function AuthenticatedLayout({ children }: { children: ReactNode }) {
   const { status } = useAuth();
@@ -16,9 +17,11 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
 
   if (status === "loading") {
     return (
-      <main className="flex min-h-screen items-center justify-center">
-        <p className="text-sm text-zinc-500">Loading...</p>
-      </main>
+      <div className="flex min-h-screen items-center justify-center bg-white font-app">
+        <p className="text-sm text-muted" role="status">
+          Loading…
+        </p>
+      </div>
     );
   }
 
@@ -26,5 +29,5 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
     return null;
   }
 
-  return <>{children}</>;
+  return <AppShell>{children}</AppShell>;
 }

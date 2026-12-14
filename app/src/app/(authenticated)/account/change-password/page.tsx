@@ -59,7 +59,7 @@ export default function ChangePasswordPage() {
   }
 
   return (
-    <main className="mx-auto flex max-w-sm flex-col gap-6 p-8">
+    <div className="mx-auto flex max-w-sm flex-col gap-6 p-8">
       <Link href="/dashboard" className="text-sm text-zinc-500 underline underline-offset-2">
         ← Dashboard
       </Link>
@@ -112,6 +112,6 @@ export default function ChangePasswordPage() {
           {submitting ? "Changing…" : "Change password"}
         </button>
       </form>
-    </main>
+    </div>
   );
 }

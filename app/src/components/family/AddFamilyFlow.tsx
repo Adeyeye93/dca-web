@@ -68,7 +68,7 @@ export function AddFamilyFlow({ initialMode, fromDependent = null }: AddFamilyFl
 
   if (cleanupFailed && fromDependent) {
     return (
-      <main className="mx-auto flex max-w-lg flex-col gap-4 p-8">
+      <div className="mx-auto flex max-w-lg flex-col gap-4 p-8">
         <h1 className="text-lg font-medium">{dependentName}&apos;s login is ready</h1>
         <p className="text-sm text-zinc-600">
           We couldn&apos;t take {dependentName} off your dependents list, so they may show up twice.
@@ -85,12 +85,12 @@ export function AddFamilyFlow({ initialMode, fromDependent = null }: AddFamilyFl
             Back to dashboard
           </Link>
         </div>
-      </main>
+      </div>
     );
   }
 
   return (
-    <main className="mx-auto flex max-w-lg flex-col gap-6 p-8">
+    <div className="mx-auto flex max-w-lg flex-col gap-6 p-8">
       <Link href="/dashboard" className="text-sm text-zinc-500 underline underline-offset-2">
         ← Dashboard
       </Link>
@@ -164,6 +164,6 @@ export function AddFamilyFlow({ initialMode, fromDependent = null }: AddFamilyFl
           />
         </>
       )}
-    </main>
+    </div>
   );
 }

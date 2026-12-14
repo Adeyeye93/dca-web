@@ -32,7 +32,7 @@ export default function EducationResourcesPage() {
   }, []);
 
   return (
-    <main className="mx-auto flex max-w-2xl flex-col gap-4 p-8">
+    <div className="mx-auto flex max-w-2xl flex-col gap-4 p-8">
       <Link
         href={status === "authenticated" ? "/dashboard" : "/"}
         className="text-sm text-zinc-500 underline underline-offset-2"
@@ -84,6 +84,6 @@ export default function EducationResourcesPage() {
           })}
         </ul>
       )}
-    </main>
+    </div>
   );
 }

@@ -80,7 +80,7 @@ export default function SeminarsPage() {
   }
 
   return (
-    <main className="mx-auto flex max-w-2xl flex-col gap-4 p-8">
+    <div className="mx-auto flex max-w-2xl flex-col gap-4 p-8">
       <Link href="/dashboard" className="text-sm text-zinc-500 underline underline-offset-2">
         ← Dashboard
       </Link>
@@ -143,6 +143,6 @@ export default function SeminarsPage() {
           })}
         </ul>
       )}
-    </main>
+    </div>
   );
 }

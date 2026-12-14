@@ -31,7 +31,7 @@ export default function RepatriationListPage() {
   }, []);
 
   return (
-    <main className="mx-auto flex max-w-2xl flex-col gap-4 p-8">
+    <div className="mx-auto flex max-w-2xl flex-col gap-4 p-8">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-lg font-medium">Repatriation requests</h1>
@@ -75,6 +75,6 @@ export default function RepatriationListPage() {
           ))}
         </ul>
       )}
-    </main>
+    </div>
   );
 }

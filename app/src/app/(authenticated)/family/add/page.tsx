@@ -52,9 +52,9 @@ function AddFamilyMemberContent() {
 
   if (lookup.kind === "loading") {
     return (
-      <main className="mx-auto max-w-lg p-8">
+      <div className="mx-auto max-w-lg p-8">
         <p className="text-sm text-zinc-500">Loading…</p>
-      </main>
+      </div>
     );
   }
 

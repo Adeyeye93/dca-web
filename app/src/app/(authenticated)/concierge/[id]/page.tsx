@@ -65,7 +65,7 @@ export default function ConciergeDetailPage({
   );
 
   return (
-    <main className="mx-auto flex max-w-2xl flex-col gap-6 p-8">
+    <div className="mx-auto flex max-w-2xl flex-col gap-6 p-8">
       <Link href="/concierge" className="text-sm text-zinc-500 underline underline-offset-2">
         ← All requests
       </Link>
@@ -146,6 +146,6 @@ export default function ConciergeDetailPage({
           />
         </>
       )}
-    </main>
+    </div>
   );
 }

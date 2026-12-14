@@ -1,22 +1,27 @@
-function Block({ className = "" }: { className?: string }) {
-  return <div className={`animate-pulse rounded-lg ${className}`} style={{ backgroundColor: "#EFECE6" }} />;
-}
+import { PageBody, PageHeader } from "@/components/app/PageHeader";
 
-/** Matches the real layout's shape so nothing shifts when data arrives — no spinner, no layout jump. */
+/** The dashboard's layout in grey blocks while it loads. */
 export function DashboardSkeleton() {
+  const block = "animate-pulse rounded-[4px] border border-line bg-canvas";
   return (
-    <div className="mx-auto flex max-w-4xl flex-col gap-6 px-4 py-8 sm:px-6" aria-busy="true" aria-live="polite">
-      <Block className="h-32" />
-      <Block className="h-24" />
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        <Block className="h-48" />
-        <Block className="h-48" />
-      </div>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        <Block className="h-40" />
-        <Block className="h-40" />
-      </div>
-      <Block className="h-40" />
-    </div>
+    <>
+      <PageHeader title="Dashboard" />
+      <PageBody>
+        <div aria-hidden="true" className="flex flex-col gap-6">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-4">
+            {[0, 1, 2, 3].map((index) => (
+              <div key={index} className={`${block} h-[143px]`} />
+            ))}
+          </div>
+          <div className="grid grid-cols-1 gap-6 xl:grid-cols-[264px_minmax(0,1fr)]">
+            <div className={`${block} h-[420px]`} />
+            <div className={`${block} h-[420px]`} />
+          </div>
+        </div>
+        <p className="sr-only" role="status">
+          Loading your dashboard…
+        </p>
+      </PageBody>
+    </>
   );
 }

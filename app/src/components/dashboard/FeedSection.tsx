@@ -1,77 +1,36 @@
-import type { LucideIcon } from "lucide-react";
+import { Card } from "@/components/app/Card";
+import { Tag } from "@/components/app/Badge";
 import type { DashboardNotification } from "@/lib/api/dashboard";
-
-function formatDate(iso: string): string {
-  try {
-    return new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
-  } catch {
-    return iso;
-  }
-}
+import { formatDateTime } from "./formatDate";
 
 interface FeedSectionProps {
+  id: string;
   title: string;
-  icon: LucideIcon;
   recent: DashboardNotification[];
   emptyMessage: string;
 }
 
 /**
- * Unread treatment matches mobile's dashboard-preview exactly: a small gold
- * dot before unread items, nothing else — no numeric badge (mobile never
- * shows one anywhere, confirmed by a repo-wide grep) and no bold text (that
- * heavier treatment is specific to mobile's dedicated full-screen list,
- * which this dashboard card doesn't have an equivalent of).
+ * A short list of dated messages, laid out like the kit's "Upcoming Agenda":
+ * a date tag, the message, then whether it's new. Unread items get the blue
+ * tag; read ones stay grey.
  */
-export function FeedSection({ title, icon: Icon, recent, emptyMessage }: FeedSectionProps) {
+export function FeedSection({ id, title, recent, emptyMessage }: FeedSectionProps) {
   return (
-    <section
-      className="rounded-lg border p-6"
-      style={{ backgroundColor: "#FFFFFF", borderColor: "#E0D8C3" }}
-      aria-labelledby={`${title}-heading`}
-    >
-      <div className="flex items-center gap-2">
-        <Icon size={16} color="#4D5A5C" />
-        <h2
-          id={`${title}-heading`}
-          className="text-sm font-medium uppercase tracking-wide"
-          style={{ color: "#4D5A5C" }}
-        >
-          {title}
-        </h2>
-      </div>
-
+    <Card id={id} title={title} titleId={`${id}-heading`}>
       {recent.length === 0 ? (
-        <p className="mt-3 text-sm" style={{ color: "#4D5A5C" }}>
-          {emptyMessage}
-        </p>
+        <p className="text-sm text-muted">{emptyMessage}</p>
       ) : (
-        <ul className="mt-3 flex flex-col gap-3">
+        <ul className="flex flex-col gap-4">
           {recent.map((item) => (
-            <li
-              key={item.id}
-              className="flex items-start gap-2.5 border-b pb-3 last:border-b-0 last:pb-0"
-              style={{ borderColor: "#EFE9DB" }}
-            >
-              {!item.is_read && (
-                <span
-                  className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
-                  style={{ backgroundColor: "#C89A4E" }}
-                  aria-hidden="true"
-                />
-              )}
-              <div>
-                <p className="text-sm" style={{ color: "#1E2A2C" }}>
-                  {item.message}
-                </p>
-                <p className="mt-1 text-xs" style={{ color: "#8C8577" }}>
-                  {formatDate(item.created_at)}
-                </p>
-              </div>
+            <li key={item.id} className="flex flex-col items-start gap-2 py-1">
+              <Tag tone={item.is_read ? "neutral" : "blue"}>{formatDateTime(item.created_at)}</Tag>
+              <p className="text-sm font-medium leading-[1.45] text-ink">{item.message}</p>
+              {!item.is_read && <p className="text-xs leading-[1.45] text-muted">New</p>}
             </li>
           ))}
         </ul>
       )}
-    </section>
+    </Card>
   );
 }

@@ -1,6 +1,7 @@
-import { IdCard } from "lucide-react";
+import { Card } from "@/components/app/Card";
 import type { AccountType, MemberAccount } from "@/lib/api/auth";
 import { StatusBadge } from "./StatusBadge";
+import { formatDate } from "./formatDate";
 
 const ACCOUNT_TYPE_LABEL: Record<AccountType, string> = {
   single: "Single membership",
@@ -10,43 +11,31 @@ const ACCOUNT_TYPE_LABEL: Record<AccountType, string> = {
 
 export function MembershipCard({ account }: { account: MemberAccount | null }) {
   return (
-    <section
-      className="rounded-lg border p-6 sm:p-8"
-      style={{ backgroundColor: "#FFFFFF", borderColor: "#E0D8C3" }}
-      aria-labelledby="membership-heading"
-    >
-      <div className="flex items-center gap-2">
-        <IdCard size={16} color="#4D5A5C" />
-        <h2
-          id="membership-heading"
-          className="text-sm font-medium uppercase tracking-wide"
-          style={{ color: "#4D5A5C" }}
-        >
-          Membership
-        </h2>
-      </div>
-
+    <Card title="Membership" titleId="membership-heading">
       {account === null ? (
-        <p className="mt-3 text-base" style={{ color: "#1E2A2C" }}>
-          Membership details pending setup.
-        </p>
+        <p className="text-sm text-muted">Membership details are still being set up.</p>
       ) : (
-        <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <p className="text-2xl font-semibold" style={{ color: "#14333A" }}>
-              {ACCOUNT_TYPE_LABEL[account.account_type]}
-            </p>
-            <p className="mt-1 text-sm" style={{ color: "#4D5A5C" }}>
-              Member ID:{" "}
-              <span className="font-medium" style={{ color: "#1E2A2C" }}>
-                {account.member_id}
-              </span>
-            </p>
+        <dl className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-3">
+          <div className="flex flex-col gap-1">
+            <dt className="text-muted">Type</dt>
+            <dd className="font-medium text-ink">{ACCOUNT_TYPE_LABEL[account.account_type]}</dd>
           </div>
-
-          <StatusBadge status={account.status} showDescription />
-        </div>
+          <div className="flex flex-col gap-1">
+            <dt className="text-muted">Member ID</dt>
+            <dd className="font-medium text-ink">{account.member_id}</dd>
+          </div>
+          <div className="flex flex-col gap-1">
+            <dt className="text-muted">Member since</dt>
+            <dd className="font-medium text-ink">{account.activated_at ? formatDate(account.activated_at) : "Not active yet"}</dd>
+          </div>
+          <div className="flex flex-col gap-1 sm:col-span-3">
+            <dt className="sr-only">Status</dt>
+            <dd>
+              <StatusBadge status={account.status} showDescription />
+            </dd>
+          </div>
+        </dl>
       )}
-    </section>
+    </Card>
   );
 }

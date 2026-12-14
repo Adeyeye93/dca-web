@@ -53,7 +53,7 @@ export default function NewConciergeRequestPage() {
   }
 
   return (
-    <main className="mx-auto flex max-w-lg flex-col gap-6 p-8">
+    <div className="mx-auto flex max-w-lg flex-col gap-6 p-8">
       <Link href="/concierge" className="text-sm text-zinc-500 underline underline-offset-2">
         ← All requests
       </Link>
@@ -139,6 +139,6 @@ export default function NewConciergeRequestPage() {
           {submitting ? "Submitting…" : "Submit request"}
         </button>
       </form>
-    </main>
+    </div>
   );
 }

@@ -35,7 +35,7 @@ export default function HumanitarianListPage() {
   }, []);
 
   return (
-    <main className="mx-auto flex max-w-2xl flex-col gap-4 p-8">
+    <div className="mx-auto flex max-w-2xl flex-col gap-4 p-8">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-lg font-medium">Humanitarian support</h1>
@@ -81,6 +81,6 @@ export default function HumanitarianListPage() {
           ))}
         </ul>
       )}
-    </main>
+    </div>
   );
 }
