@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useId, useState, type ChangeEvent, type FormEvent } from "react";
+import { FileText, Upload } from "lucide-react";
+import { Card } from "@/components/app/Card";
+import { Button } from "@/components/app/Button";
+import { DataTable } from "@/components/app/DataTable";
+import { Field, FormError, INPUT_CLASS } from "@/components/app/Form";
+import { LoadingBlock } from "@/components/app/DetailList";
+import { formatDate } from "@/components/dashboard/formatDate";
 import { env } from "@/lib/config/env";
 import { describeApiError, isApiError } from "@/lib/api/errors";
 
@@ -59,6 +66,7 @@ export function DocumentUpload({
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [uploadError, setUploadError] = useState<string | null>(null);
+  const idPrefix = useId();
 
   useEffect(() => {
     let cancelled = false;
@@ -109,78 +117,83 @@ export function DocumentUpload({
   }
 
   return (
-    <section className="flex flex-col gap-4">
-      <div>
-        <h2 className="text-base font-semibold text-zinc-900">{copy.heading}</h2>
-        {copy.description && <p className="mt-1 text-sm text-zinc-600">{copy.description}</p>}
-      </div>
+    <Card title={copy.heading} titleId={`${idPrefix}-heading`}>
+      {copy.description && <p className="-mt-2 text-sm leading-[1.5] text-muted">{copy.description}</p>}
 
-      <form onSubmit={handleUpload} className="flex flex-col gap-3 sm:flex-row sm:items-end">
-        <label className="flex flex-col gap-1 text-sm">
-          {copy.typeFieldLabel}
-          <select
-            value={documentType}
-            onChange={(event: ChangeEvent<HTMLSelectElement>) => setDocumentType(event.target.value)}
-            className="rounded border border-zinc-300 px-3 py-2"
-          >
-            {documentTypeOptions.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        <label className="flex flex-col gap-1 text-sm">
-          File
-          <input
-            type="file"
-            accept="image/*,application/pdf"
-            onChange={(event: ChangeEvent<HTMLInputElement>) =>
-              setFile(event.target.files?.[0] ?? null)
-            }
-            className="text-sm"
-          />
-        </label>
-
-        <button
-          type="submit"
-          disabled={!file || uploading}
-          className="rounded bg-zinc-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
-        >
-          {uploading ? `${copy.uploadingLabel} ${progress}%` : copy.uploadButtonLabel}
-        </button>
+      <form onSubmit={handleUpload} className="flex flex-col gap-4 rounded-[4px] border border-line bg-canvas p-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <Field label={copy.typeFieldLabel} htmlFor={`${idPrefix}-type`}>
+            <select
+              id={`${idPrefix}-type`}
+              value={documentType}
+              onChange={(event: ChangeEvent<HTMLSelectElement>) => setDocumentType(event.target.value)}
+              className={INPUT_CLASS}
+            >
+              {documentTypeOptions.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label="File" htmlFor={`${idPrefix}-file`} hint="A photo or a PDF.">
+            <input
+              id={`${idPrefix}-file`}
+              type="file"
+              accept="image/*,application/pdf"
+              aria-describedby={`${idPrefix}-file-message`}
+              onChange={(event: ChangeEvent<HTMLInputElement>) => setFile(event.target.files?.[0] ?? null)}
+              className="w-full text-sm text-muted file:mr-3 file:cursor-pointer file:rounded-[4px] file:border file:border-solid file:border-ink file:bg-white file:px-3 file:py-2 file:text-sm file:font-medium file:text-ink hover:file:bg-wash"
+            />
+          </Field>
+        </div>
+        {uploading && (
+          <div className="flex items-center gap-3" role="status" aria-live="polite">
+            <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-wash">
+              <span className="block h-full rounded-full bg-ink transition-[width]" style={{ width: `${progress}%` }} />
+            </span>
+            <span className="text-xs text-muted">{progress}%</span>
+          </div>
+        )}
+        <div>
+          <Button type="submit" icon={Upload} disabled={!file || uploading}>
+            {uploading ? copy.uploadingLabel : copy.uploadButtonLabel}
+          </Button>
+        </div>
       </form>
 
-      {uploadError && <p className="text-sm text-red-600">{uploadError}</p>}
-      {loadError && <p className="text-sm text-red-600">{loadError}</p>}
+      <FormError message={uploadError} />
 
-      {documents && documents.length === 0 && !loadError && (
-        <p className="text-sm text-zinc-500">{copy.emptyStateLabel}</p>
+      {loadError ? (
+        <FormError message={loadError} />
+      ) : documents === null ? (
+        <LoadingBlock className="h-[64px]" />
+      ) : (
+        <DataTable
+          caption={`${copy.heading}: uploaded files`}
+          columns={[
+            {
+              header: "Document",
+              cell: (document) => (
+                <a
+                  href={resolveFileUrl(document.file)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 font-medium text-ink underline underline-offset-2"
+                >
+                  <FileText size={16} strokeWidth={1.75} aria-hidden="true" />
+                  {labelFor(document.document_type)}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ),
+            },
+            { header: "Uploaded", className: "w-[150px] whitespace-nowrap", cell: (document) => formatDate(document.created_at) },
+          ]}
+          rows={documents}
+          getKey={(document) => document.id}
+          empty={copy.emptyStateLabel}
+        />
       )}
-
-      {documents && documents.length > 0 && (
-        <ul className="flex flex-col gap-2">
-          {documents.map((document) => (
-            <li
-              key={document.id}
-              className="flex items-center justify-between rounded border border-zinc-200 px-3 py-2 text-sm"
-            >
-              <a
-                href={resolveFileUrl(document.file)}
-                target="_blank"
-                rel="noreferrer"
-                className="font-medium text-zinc-900 underline underline-offset-2"
-              >
-                {labelFor(document.document_type)}
-              </a>
-              <span className="text-zinc-500">
-                {new Date(document.created_at).toLocaleDateString()}
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
+    </Card>
   );
 }

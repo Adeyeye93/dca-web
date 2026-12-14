@@ -2,12 +2,17 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  listRepatriationRequests,
-  REPATRIATION_STATUS_LABELS,
-  REPATRIATION_REASON_LABELS,
-  type RepatriationRequestItem,
-} from "@/lib/api/repatriation";
+import { Plus } from "lucide-react";
+import { listRepatriationRequests, REPATRIATION_REASON_LABELS, type RepatriationRequestItem } from "@/lib/api/repatriation";
+import { REPATRIATION_STATUS_STYLES } from "@/components/dashboard/requestStatusStyles";
+import { formatDate } from "@/components/dashboard/formatDate";
+import { PageBody, PageHeader } from "@/components/app/PageHeader";
+import { ButtonLink } from "@/components/app/Button";
+import { Card } from "@/components/app/Card";
+import { DataTable } from "@/components/app/DataTable";
+import { StatusPill } from "@/components/app/Badge";
+import { FormError } from "@/components/app/Form";
+import { LoadingBlock } from "@/components/app/DetailList";
 import { describeApiError, isApiError } from "@/lib/api/errors";
 
 export default function RepatriationListPage() {
@@ -21,9 +26,7 @@ export default function RepatriationListPage() {
         if (!cancelled) setRequests(data.results);
       })
       .catch((caught) => {
-        if (!cancelled) {
-          setError(isApiError(caught) ? describeApiError(caught) : "Couldn't load requests.");
-        }
+        if (!cancelled) setError(isApiError(caught) ? describeApiError(caught) : "Couldn't load requests.");
       });
     return () => {
       cancelled = true;
@@ -31,50 +34,58 @@ export default function RepatriationListPage() {
   }, []);
 
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-4 p-8">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-lg font-medium">Repatriation requests</h1>
-          <p className="text-sm text-zinc-600">
-            Requests for repatriation assistance and their current status.
-          </p>
-        </div>
-        <Link
-          href="/repatriation/new"
-          className="rounded bg-zinc-900 px-3 py-1.5 text-sm font-medium text-white"
-        >
-          Submit a request
-        </Link>
-      </div>
-
-      {error && <p className="text-sm text-red-600">{error}</p>}
-
-      {requests && requests.length === 0 && (
-        <p className="text-sm text-zinc-500">No repatriation requests yet.</p>
-      )}
-
-      {requests && requests.length > 0 && (
-        <ul className="flex flex-col gap-2">
-          {requests.map((request) => (
-            <li key={request.id}>
-              <Link
-                href={`/repatriation/${request.id}`}
-                className="flex items-center justify-between rounded border border-zinc-200 px-4 py-3 text-sm hover:bg-zinc-50"
-              >
-                <span>
-                  <span className="font-medium">{request.destination_country}</span>
-                  <span className="ml-2 text-zinc-500">
-                    {REPATRIATION_REASON_LABELS[request.reason]}
-                  </span>
-                </span>
-                <span className="rounded-full bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-700">
-                  {REPATRIATION_STATUS_LABELS[request.status]}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+    <>
+      <PageHeader
+        title="Repatriation"
+        description="Requests for repatriation assistance and their current status."
+        actions={
+          <ButtonLink href="/repatriation/new" icon={Plus}>
+            Submit a request
+          </ButtonLink>
+        }
+      />
+      <PageBody>
+        <Card title="Your requests" titleId="requests-heading">
+          {error ? (
+            <FormError message={error} />
+          ) : requests === null ? (
+            <LoadingBlock />
+          ) : (
+            <DataTable
+              caption="Your repatriation requests"
+              columns={[
+                {
+                  header: "Destination",
+                  cell: (request) => (
+                    <Link href={`/repatriation/${request.id}`} className="font-medium text-ink underline-offset-2 hover:underline">
+                      {request.destination_country}
+                    </Link>
+                  ),
+                },
+                { header: "Reason", cell: (request) => REPATRIATION_REASON_LABELS[request.reason] },
+                {
+                  header: "Travel date",
+                  className: "w-[140px] whitespace-nowrap",
+                  cell: (request) => (request.travel_target_date ? formatDate(request.travel_target_date) : "Not set"),
+                },
+                {
+                  header: "Status",
+                  className: "w-[160px]",
+                  cell: (request) => (
+                    <StatusPill tone={REPATRIATION_STATUS_STYLES[request.status].tone}>
+                      {REPATRIATION_STATUS_STYLES[request.status].label}
+                    </StatusPill>
+                  ),
+                },
+                { header: "Submitted", className: "w-[130px] whitespace-nowrap", cell: (request) => formatDate(request.created_at) },
+              ]}
+              rows={requests}
+              getKey={(request) => request.id}
+              empty="No repatriation requests yet."
+            />
+          )}
+        </Card>
+      </PageBody>
+    </>
   );
 }

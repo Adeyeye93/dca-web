@@ -1,10 +1,16 @@
 "use client";
 
 import { use, useEffect, useState, type ChangeEvent, type FormEvent } from "react";
-import Link from "next/link";
+import { Send } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { listSponsorMessages, sendSponsorMessage, type SponsorMessage } from "@/lib/api/family";
 import { describeApiError, isApiError } from "@/lib/api/errors";
+import { formatDateTime } from "@/components/dashboard/formatDate";
+import { PageBody, PageHeader } from "@/components/app/PageHeader";
+import { Card } from "@/components/app/Card";
+import { Button } from "@/components/app/Button";
+import { FormError, INPUT_CLASS } from "@/components/app/Form";
+import { LoadingBlock } from "@/components/app/DetailList";
 
 export default function SponsorMessagesPage({
   params,
@@ -53,57 +59,66 @@ export default function SponsorMessagesPage({
     }
   }
 
+  // The sponsored member reaches this thread from their dashboard; the sponsor, from the family page.
+  const isSponsoredMember = user?.sponsorship?.id === sponsorshipId;
+
   return (
-    <div className="mx-auto flex max-w-lg flex-col gap-4 p-8">
-      <Link href="/dashboard" className="text-sm text-zinc-500 underline underline-offset-2">
-        ← Dashboard
-      </Link>
+    <>
+      <PageHeader
+        back={isSponsoredMember ? { href: "/dashboard", label: "Dashboard" } : { href: "/family", label: "Family" }}
+        title="Messages"
+        description={isSponsoredMember ? "Between you and your family sponsor." : "Between you and your family member."}
+      />
+      <PageBody>
+        <Card className="max-w-[760px]">
+          {loadError ? (
+            <FormError message={loadError} />
+          ) : messages === null ? (
+            <LoadingBlock className="h-[240px]" />
+          ) : (
+            <ol className="flex min-h-[240px] flex-col gap-3" aria-label="Messages, oldest first">
+              {messages.length === 0 && (
+                <li className="text-sm text-muted">No messages yet. Send the first one below.</li>
+              )}
+              {messages.map((message) => {
+                const isMine = message.sender === user?.id;
+                return (
+                  <li key={message.id} className={`flex ${isMine ? "justify-end" : "justify-start"}`}>
+                    <div
+                      className={`max-w-[80%] rounded-[4px] px-3 py-2 text-sm leading-[1.5] ${
+                        isMine ? "bg-ink text-white" : "border border-line bg-canvas text-ink"
+                      }`}
+                    >
+                      <p className="sr-only">{isMine ? "You:" : "Them:"}</p>
+                      <p className="whitespace-pre-wrap">{message.content}</p>
+                      <p className={`mt-1 text-xs ${isMine ? "text-white/70" : "text-muted"}`}>
+                        {formatDateTime(message.created_at)}
+                      </p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
 
-      <h1 className="text-lg font-medium">Messages</h1>
-
-      {loadError && <p className="text-sm text-red-600">{loadError}</p>}
-
-      <div className="flex min-h-[240px] flex-col gap-2 rounded border border-zinc-200 p-4">
-        {messages && messages.length === 0 && (
-          <p className="text-sm text-zinc-500">No messages yet — send the first one below.</p>
-        )}
-        {messages?.map((message) => {
-          const isMine = message.sender === user?.id;
-          return (
-            <div key={message.id} className={`flex ${isMine ? "justify-end" : "justify-start"}`}>
-              <div
-                className="max-w-[80%] rounded-lg px-3 py-2 text-sm"
-                style={{
-                  backgroundColor: isMine ? "#14333A" : "#F0EDE4",
-                  color: isMine ? "#FFFFFF" : "#1E2A2C",
-                }}
-              >
-                <p className="whitespace-pre-wrap">{message.content}</p>
-                <p className="mt-1 text-xs" style={{ color: isMine ? "#B7BDCC" : "#8C8577" }}>
-                  {new Date(message.created_at).toLocaleString()}
-                </p>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      <form onSubmit={handleSend} className="flex gap-2">
-        <input
-          value={content}
-          onChange={(event: ChangeEvent<HTMLInputElement>) => setContent(event.target.value)}
-          placeholder="Write a message…"
-          className="flex-1 rounded border border-zinc-300 px-3 py-2 text-sm"
-        />
-        <button
-          type="submit"
-          disabled={sending || !content.trim()}
-          className="rounded bg-zinc-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
-        >
-          Send
-        </button>
-      </form>
-      {sendError && <p className="text-sm text-red-600">{sendError}</p>}
-    </div>
+          <form onSubmit={handleSend} className="flex flex-col gap-3 border-t border-line pt-4 sm:flex-row">
+            <label htmlFor="message-content" className="sr-only">
+              Your message
+            </label>
+            <input
+              id="message-content"
+              value={content}
+              onChange={(event: ChangeEvent<HTMLInputElement>) => setContent(event.target.value)}
+              placeholder="Write a message…"
+              className={`${INPUT_CLASS} sm:flex-1`}
+            />
+            <Button type="submit" icon={Send} disabled={sending || !content.trim()}>
+              {sending ? "Sending…" : "Send"}
+            </Button>
+          </form>
+          <FormError message={sendError} />
+        </Card>
+      </PageBody>
+    </>
   );
 }

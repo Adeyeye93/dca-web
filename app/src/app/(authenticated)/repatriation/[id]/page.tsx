@@ -1,25 +1,26 @@
 "use client";
 
 import { use, useCallback, useEffect, useState } from "react";
-import Link from "next/link";
 import {
   getRepatriationRequest,
   listRepatriationDocuments,
   uploadRepatriationDocument,
-  REPATRIATION_STATUS_LABELS,
   REPATRIATION_REASON_LABELS,
   REPATRIATION_DOCUMENT_TYPE_OPTIONS,
   type RepatriationDocumentType,
   type RepatriationRequestItem,
 } from "@/lib/api/repatriation";
+import { REPATRIATION_STATUS_STYLES } from "@/components/dashboard/requestStatusStyles";
+import { formatDate } from "@/components/dashboard/formatDate";
 import { DocumentUpload } from "@/components/DocumentUpload";
+import { PageBody, PageHeader } from "@/components/app/PageHeader";
+import { Card } from "@/components/app/Card";
+import { StatusPill } from "@/components/app/Badge";
+import { FormError } from "@/components/app/Form";
+import { DetailLayout, DetailList, LoadingBlock } from "@/components/app/DetailList";
 import { describeApiError, isApiError } from "@/lib/api/errors";
 
-export default function RepatriationDetailPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default function RepatriationDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const [request, setRequest] = useState<RepatriationRequestItem | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -31,9 +32,7 @@ export default function RepatriationDetailPage({
         if (!cancelled) setRequest(data);
       })
       .catch((caught) => {
-        if (!cancelled) {
-          setError(isApiError(caught) ? describeApiError(caught) : "Couldn't load this request.");
-        }
+        if (!cancelled) setError(isApiError(caught) ? describeApiError(caught) : "Couldn't load this request.");
       });
     return () => {
       cancelled = true;
@@ -47,65 +46,71 @@ export default function RepatriationDetailPage({
     [id]
   );
 
+  const status = request ? REPATRIATION_STATUS_STYLES[request.status] : null;
+
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-6 p-8">
-      <Link href="/repatriation" className="text-sm text-zinc-500 underline underline-offset-2">
-        ← All requests
-      </Link>
-
-      {error && <p className="text-sm text-red-600">{error}</p>}
-
-      {request && (
-        <>
-          <div>
-            <div className="flex items-center justify-between">
-              <h1 className="text-lg font-medium">{request.destination_country}</h1>
-              <span className="rounded-full bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-700">
-                {REPATRIATION_STATUS_LABELS[request.status]}
-              </span>
-            </div>
-            <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-              <dt className="text-zinc-500">Reason</dt>
-              <dd>{REPATRIATION_REASON_LABELS[request.reason]}</dd>
-              {request.reason_detail && (
-                <>
-                  <dt className="text-zinc-500">Details</dt>
-                  <dd>{request.reason_detail}</dd>
-                </>
-              )}
-              {request.travel_target_date && (
-                <>
-                  <dt className="text-zinc-500">Target travel date</dt>
-                  <dd>{request.travel_target_date}</dd>
-                </>
-              )}
-              {request.decision_notes !== undefined && request.decision_notes && (
-                <>
-                  <dt className="text-zinc-500">Staff notes</dt>
-                  <dd>{request.decision_notes}</dd>
-                </>
-              )}
-            </dl>
-          </div>
-
-          <DocumentUpload
-            documentTypeOptions={REPATRIATION_DOCUMENT_TYPE_OPTIONS}
-            fetchDocuments={fetchDocuments}
-            uploadDocument={uploadDocument}
-            copy={{
-              heading: "Documents",
-              description:
-                "Upload supporting documents for this request — your passport, ID, or a medical report.",
-              typeFieldLabel: "Document type",
-              uploadButtonLabel: "Upload document",
-              uploadingLabel: "Uploading…",
-              emptyStateLabel: "No documents uploaded yet.",
-              loadErrorLabel: "Couldn't load documents.",
-              genericUploadErrorLabel: "Upload failed. Please try again.",
-            }}
+    <>
+      <PageHeader
+        back={{ href: "/repatriation", label: "All requests" }}
+        title={request ? `Repatriation to ${request.destination_country}` : "Repatriation request"}
+        actions={status && <StatusPill tone={status.tone}>{status.label}</StatusPill>}
+      />
+      <PageBody>
+        {error ? (
+          <FormError message={error} />
+        ) : !request || !status ? (
+          <LoadingBlock />
+        ) : (
+          <DetailLayout
+            main={
+              <>
+                {request.reason_detail && (
+                  <Card title="About this request" titleId="reason-heading">
+                    <p className="whitespace-pre-wrap text-sm leading-[1.6] text-ink">{request.reason_detail}</p>
+                  </Card>
+                )}
+                <DocumentUpload
+                  documentTypeOptions={REPATRIATION_DOCUMENT_TYPE_OPTIONS}
+                  fetchDocuments={fetchDocuments}
+                  uploadDocument={uploadDocument}
+                  copy={{
+                    heading: "Documents",
+                    description: "Upload supporting documents for this request, such as your passport, ID, or a medical report.",
+                    typeFieldLabel: "Document type",
+                    uploadButtonLabel: "Upload document",
+                    uploadingLabel: "Uploading…",
+                    emptyStateLabel: "No documents uploaded yet.",
+                    loadErrorLabel: "Couldn't load documents.",
+                    genericUploadErrorLabel: "Upload failed. Please try again.",
+                  }}
+                />
+              </>
+            }
+            side={
+              <Card title="Details" titleId="details-heading">
+                <DetailList
+                  items={[
+                    { label: "Status", value: <StatusPill tone={status.tone}>{status.label}</StatusPill> },
+                    { label: "Destination", value: request.destination_country },
+                    { label: "Reason", value: REPATRIATION_REASON_LABELS[request.reason] },
+                    {
+                      label: "Target travel date",
+                      value: request.travel_target_date ? formatDate(request.travel_target_date) : "Not set",
+                    },
+                    { label: "Submitted", value: formatDate(request.created_at) },
+                    { label: "Last updated", value: formatDate(request.updated_at) },
+                    {
+                      label: "Our team",
+                      value: request.assigned_staff !== null ? "Assigned to a member of our team" : "Not assigned yet",
+                    },
+                    ...(request.decision_notes ? [{ label: "Notes from our team", value: request.decision_notes }] : []),
+                  ]}
+                />
+              </Card>
+            }
           />
-        </>
-      )}
-    </div>
+        )}
+      </PageBody>
+    </>
   );
 }

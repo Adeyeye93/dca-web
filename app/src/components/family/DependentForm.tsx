@@ -2,6 +2,8 @@
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { DateOfBirthInput } from "@/components/DateOfBirthInput";
+import { Button } from "@/components/app/Button";
+import { Field, FormError, INPUT_CLASS, fieldA11y } from "@/components/app/Form";
 import { isAdultDateOfBirth } from "@/lib/ages";
 import { formErrorsFrom, type ApiFieldErrors } from "@/lib/api/errors";
 import {
@@ -78,73 +80,67 @@ export function DependentForm({
   // The backend's own message takes over once it has answered.
   const looksAdult = isAdultDateOfBirth(values.date_of_birth);
 
+  const error = (field: string) => fieldErrors[field]?.[0];
+
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <label className="flex flex-col gap-1 text-sm">
-          First name
+    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <Field label="First name" htmlFor="dependent-first-name" error={error("first_name")}>
           <input
+            {...fieldA11y("dependent-first-name", error("first_name"))}
             required
             autoComplete="off"
             value={values.first_name}
             onChange={update("first_name")}
-            className="rounded border border-zinc-300 px-3 py-2"
+            className={INPUT_CLASS}
           />
-          {fieldErrors.first_name?.[0] && (
-            <span className="text-xs text-red-600">{fieldErrors.first_name[0]}</span>
-          )}
-        </label>
-        <label className="flex flex-col gap-1 text-sm">
-          Last name
+        </Field>
+        <Field label="Last name" htmlFor="dependent-last-name" error={error("last_name")}>
           <input
+            {...fieldA11y("dependent-last-name", error("last_name"))}
             autoComplete="off"
             value={values.last_name}
             onChange={update("last_name")}
-            className="rounded border border-zinc-300 px-3 py-2"
+            className={INPUT_CLASS}
           />
-          {fieldErrors.last_name?.[0] && (
-            <span className="text-xs text-red-600">{fieldErrors.last_name[0]}</span>
-          )}
-        </label>
+        </Field>
       </div>
 
-      <div className="flex flex-col gap-1">
-        <label className="flex flex-col gap-1 text-sm">
-          Date of birth
+      <div className="flex flex-col gap-3">
+        <Field
+          label="Date of birth"
+          htmlFor="dependent-date-of-birth"
+          error={dateOfBirthError}
+          hint={
+            looksAdult
+              ? "Dependents must be under 18. Anyone 18 or older needs their own login."
+              : "Dependents are children under 18."
+          }
+        >
           <DateOfBirthInput
+            {...fieldA11y("dependent-date-of-birth", dateOfBirthError, true)}
             required
             value={values.date_of_birth}
             onChange={update("date_of_birth")}
-            className="rounded border border-zinc-300 px-3 py-2"
+            className={INPUT_CLASS}
           />
-        </label>
-        {dateOfBirthError ? (
-          <span className="text-xs text-red-600">{dateOfBirthError}</span>
-        ) : looksAdult ? (
-          <span className="text-xs text-zinc-600">
-            Dependents must be under 18. Anyone 18 or older needs their own login.
-          </span>
-        ) : (
-          <span className="text-xs text-zinc-500">Dependents are children under 18.</span>
-        )}
+        </Field>
         {looksAdult && onSwitchToLogin && (
-          <button
-            type="button"
-            onClick={() => onSwitchToLogin(values)}
-            className="mt-1 self-start rounded border border-zinc-300 px-3 py-1.5 text-xs font-medium"
-          >
-            Create a login for {values.first_name.trim() || "them"} instead
-          </button>
+          <div>
+            <Button variant="secondary" onClick={() => onSwitchToLogin(values)}>
+              Create a login for {values.first_name.trim() || "them"} instead
+            </Button>
+          </div>
         )}
       </div>
 
-      <label className="flex flex-col gap-1 text-sm">
-        Relationship to you
+      <Field label="Relationship to you" htmlFor="dependent-relationship" error={error("relationship")}>
         <select
+          {...fieldA11y("dependent-relationship", error("relationship"))}
           required
           value={values.relationship}
           onChange={update("relationship")}
-          className="rounded border border-zinc-300 bg-white px-3 py-2"
+          className={INPUT_CLASS}
         >
           <option value="" disabled>
             Choose one
@@ -155,20 +151,15 @@ export function DependentForm({
             </option>
           ))}
         </select>
-        {fieldErrors.relationship?.[0] && (
-          <span className="text-xs text-red-600">{fieldErrors.relationship[0]}</span>
-        )}
-      </label>
+      </Field>
 
-      {formError && <p className="text-sm text-red-600">{formError}</p>}
+      <FormError message={formError} />
 
-      <button
-        type="submit"
-        disabled={submitting}
-        className="rounded bg-zinc-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
-      >
-        {submitting ? submittingLabel : submitLabel}
-      </button>
+      <div>
+        <Button type="submit" disabled={submitting}>
+          {submitting ? submittingLabel : submitLabel}
+        </Button>
+      </div>
     </form>
   );
 }

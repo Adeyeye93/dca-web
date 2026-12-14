@@ -1,7 +1,7 @@
 "use client";
 
 import { use, useEffect, useState } from "react";
-import Link from "next/link";
+import { CircleCheck, CircleDashed, Clock, PauseCircle, type LucideIcon } from "lucide-react";
 import {
   getOrganization,
   getRosterStatusCounts,
@@ -11,13 +11,29 @@ import {
   type RosterStatusCounts,
 } from "@/lib/api/organizations";
 import { describeApiError, isApiError } from "@/lib/api/errors";
+import { PageBody, PageHeader } from "@/components/app/PageHeader";
+import { Card, StatCard } from "@/components/app/Card";
+import { StatusPill, type Tone } from "@/components/app/Badge";
+import { Notice } from "@/components/app/Notice";
+import { FormError } from "@/components/app/Form";
+import { DetailLayout, DetailList, LoadingBlock } from "@/components/app/DetailList";
 
-const ROSTER_LABELS: { key: keyof Omit<RosterStatusCounts, "organization_id">; label: string }[] = [
-  { key: "pending", label: "Pending" },
-  { key: "active", label: "Active" },
-  { key: "grace", label: "Grace" },
-  { key: "inactive", label: "Inactive" },
+const ROSTER_LABELS: { key: keyof Omit<RosterStatusCounts, "organization_id">; label: string; icon: LucideIcon }[] = [
+  { key: "pending", label: "Pending members", icon: Clock },
+  { key: "active", label: "Active members", icon: CircleCheck },
+  { key: "grace", label: "In grace period", icon: PauseCircle },
+  { key: "inactive", label: "Inactive members", icon: CircleDashed },
 ];
+
+const ORG_STATUS: Record<OrganizationDetail["status"], { label: string; tone: Tone }> = {
+  approved: { label: "Approved", tone: "green" },
+  pending: { label: "Pending review", tone: "orange" },
+  rejected: { label: "Not approved", tone: "red" },
+};
+
+function websiteHref(url: string): string {
+  return /^https?:\/\//.test(url) ? url : `https://${url}`;
+}
 
 export default function OrganizationManagePage({
   params,
@@ -60,46 +76,97 @@ export default function OrganizationManagePage({
     };
   }, [id]);
 
+  const status = organization ? ORG_STATUS[organization.status] : null;
+  const canManage = organization ? canManageOrg(organization.my_membership) : false;
+  const link = "font-medium text-ink underline underline-offset-2";
+
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-6 p-8">
-      <Link href="/dashboard" className="text-sm text-zinc-500 underline underline-offset-2">
-        ← Dashboard
-      </Link>
-
-      {orgError && <p className="text-sm text-red-600">{orgError}</p>}
-
-      {organization && (
-        <>
-          <div>
-            <h1 className="text-lg font-medium">{organization.name}</h1>
-            <p className="text-sm text-zinc-600">{formatOrganizationType(organization.org_type)}</p>
-          </div>
-
-          {canManageOrg(organization.my_membership) ? (
-            <div>
-              <h2 className="text-base font-semibold text-zinc-900">Roster</h2>
-              {countsError && <p className="mt-1 text-sm text-red-600">{countsError}</p>}
-              {counts && (
-                <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  {ROSTER_LABELS.map(({ key, label }) => (
-                    <div
-                      key={key}
-                      className="rounded border border-zinc-200 px-4 py-3 text-center"
-                    >
-                      <div className="text-2xl font-semibold text-zinc-900">{counts[key]}</div>
-                      <div className="text-xs text-zinc-500">{label}</div>
-                    </div>
+    <>
+      <PageHeader
+        back={{ href: "/dashboard", label: "Dashboard" }}
+        title={organization ? organization.name : "Organization"}
+        description={organization ? formatOrganizationType(organization.org_type) : undefined}
+        actions={status && <StatusPill tone={status.tone}>{status.label}</StatusPill>}
+      />
+      <PageBody>
+        {orgError ? (
+          <FormError message={orgError} />
+        ) : !organization || !status ? (
+          <LoadingBlock />
+        ) : (
+          <>
+            {canManage ? (
+              countsError ? (
+                <FormError message={countsError} />
+              ) : (
+                <div className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-4">
+                  {ROSTER_LABELS.map(({ key, label, icon }) => (
+                    <StatCard key={key} icon={icon} label={label} value={counts ? counts[key] : "\u2014"} />
                   ))}
                 </div>
-              )}
-            </div>
-          ) : (
-            <p className="text-sm text-zinc-500">
-              You don&apos;t have management access to this organization.
-            </p>
-          )}
-        </>
-      )}
-    </div>
+              )
+            ) : (
+              <Notice tone="neutral">You don&apos;t have management access to this organization.</Notice>
+            )}
+            <DetailLayout
+              main={
+                <Card title="About" titleId="about-heading">
+                  <p className="whitespace-pre-wrap text-sm leading-[1.6] text-ink">
+                    {organization.description || "No description yet."}
+                  </p>
+                </Card>
+              }
+              side={
+                <Card title="Contact" titleId="contact-heading">
+                  <DetailList
+                    items={[
+                      {
+                        label: "Email",
+                        value: organization.contact_email ? (
+                          <a href={`mailto:${organization.contact_email}`} className={link}>
+                            {organization.contact_email}
+                          </a>
+                        ) : (
+                          "Not given"
+                        ),
+                      },
+                      {
+                        label: "Phone",
+                        value: organization.contact_phone ? (
+                          <a href={`tel:${organization.contact_phone}`} className={link}>
+                            {organization.contact_phone}
+                          </a>
+                        ) : (
+                          "Not given"
+                        ),
+                      },
+                      {
+                        label: "Website",
+                        value: organization.website ? (
+                          <a href={websiteHref(organization.website)} target="_blank" rel="noreferrer" className={link}>
+                            {organization.website}
+                            <span className="sr-only"> (opens in a new tab)</span>
+                          </a>
+                        ) : (
+                          "Not given"
+                        ),
+                      },
+                      {
+                        label: "Your role",
+                        value: organization.my_membership?.is_authorized_representative
+                          ? "Authorized representative"
+                          : organization.my_membership
+                            ? "Member"
+                            : "Not a member",
+                      },
+                    ]}
+                  />
+                </Card>
+              }
+            />
+          </>
+        )}
+      </PageBody>
+    </>
   );
 }

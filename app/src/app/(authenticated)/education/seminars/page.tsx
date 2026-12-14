@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { CalendarDays, Users } from "lucide-react";
 import {
   listSeminars,
   registerForSeminar,
@@ -9,6 +9,12 @@ import {
   type Seminar,
 } from "@/lib/api/immigrantEducation";
 import { describeApiError, isApiError } from "@/lib/api/errors";
+import { PageBody, PageHeader } from "@/components/app/PageHeader";
+import { Button } from "@/components/app/Button";
+import { Tag } from "@/components/app/Badge";
+import { FormError } from "@/components/app/Form";
+import { LoadingBlock } from "@/components/app/DetailList";
+import { NoteCard, NoteGrid } from "@/components/app/NoteCard";
 
 function formatDate(iso: string): string {
   try {
@@ -80,69 +86,65 @@ export default function SeminarsPage() {
   }
 
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-4 p-8">
-      <Link href="/dashboard" className="text-sm text-zinc-500 underline underline-offset-2">
-        ← Dashboard
-      </Link>
-
-      <div>
-        <h1 className="text-lg font-medium">Seminars</h1>
-        <p className="text-sm text-zinc-600">Upcoming sessions you can register for.</p>
-      </div>
-
-      {error && <p className="text-sm text-red-600">{error}</p>}
-
-      {seminars && seminars.length === 0 && (
-        <p className="text-sm text-zinc-500">No seminars scheduled right now.</p>
-      )}
-
-      {seminars && seminars.length > 0 && (
-        <ul className="flex flex-col gap-3">
-          {seminars.map((seminar) => {
-            const cancelled = seminar.status === "cancelled";
-            return (
-              <li key={seminar.id} className="rounded border border-zinc-200 px-4 py-3">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="text-sm font-medium">{seminar.title}</p>
-                    <p className="mt-1 text-xs text-zinc-500">{formatDate(seminar.starts_at)}</p>
-                    {seminar.description && (
-                      <p className="mt-2 text-sm text-zinc-700">{seminar.description}</p>
-                    )}
-                    <p className="mt-2 text-xs text-zinc-500">
-                      {seminar.registration_count} registered
-                      {cancelled && (
-                        <span className="ml-2 font-medium text-red-600">Cancelled</span>
+    <>
+      <PageHeader title="Seminars" description="Upcoming sessions you can register for." />
+      <PageBody>
+        {error ? (
+          <FormError message={error} />
+        ) : seminars === null ? (
+          <LoadingBlock />
+        ) : seminars.length === 0 ? (
+          <p className="text-sm text-muted">No seminars scheduled right now.</p>
+        ) : (
+          <NoteGrid>
+            {seminars.map((seminar) => {
+              const isCancelled = seminar.status === "cancelled";
+              const pending = pendingId === seminar.id;
+              return (
+                <NoteCard
+                  key={seminar.id}
+                  tags={
+                    <>
+                      <Tag tone={isCancelled ? "neutral" : "blue"}>
+                        <CalendarDays size={12} className="mr-1.5" aria-hidden="true" />
+                        {formatDate(seminar.starts_at)}
+                      </Tag>
+                      {isCancelled && <Tag tone="red">Cancelled</Tag>}
+                      {seminar.is_registered && !isCancelled && <Tag tone="green">You&apos;re registered</Tag>}
+                    </>
+                  }
+                  title={seminar.title}
+                  footer={
+                    <>
+                      <span className="inline-flex items-center gap-1.5 text-muted">
+                        <Users size={14} aria-hidden="true" />
+                        {seminar.registration_count} registered
+                      </span>
+                      {!isCancelled && (
+                        <Button
+                          variant={seminar.is_registered ? "secondary" : "primary"}
+                          onClick={() => handleToggleRegistration(seminar)}
+                          disabled={pending}
+                          aria-label={`${seminar.is_registered ? "Unregister from" : "Register for"} ${seminar.title}`}
+                        >
+                          {pending ? "Saving…" : seminar.is_registered ? "Unregister" : "Register"}
+                        </Button>
                       )}
+                    </>
+                  }
+                >
+                  {seminar.description && <p className="line-clamp-4">{seminar.description}</p>}
+                  {actionErrors[seminar.id] && (
+                    <p className="text-xs text-tone-red" role="alert">
+                      {actionErrors[seminar.id]}
                     </p>
-                  </div>
-                  {!cancelled && (
-                    <button
-                      onClick={() => handleToggleRegistration(seminar)}
-                      disabled={pendingId === seminar.id}
-                      className="shrink-0 rounded px-3 py-1.5 text-xs font-medium disabled:opacity-50"
-                      style={
-                        seminar.is_registered
-                          ? { border: "1px solid #d4d4d8", color: "#3f3f46" }
-                          : { backgroundColor: "#14333A", color: "#FFFFFF" }
-                      }
-                    >
-                      {pendingId === seminar.id
-                        ? "…"
-                        : seminar.is_registered
-                          ? "Unregister"
-                          : "Register"}
-                    </button>
                   )}
-                </div>
-                {actionErrors[seminar.id] && (
-                  <p className="mt-2 text-xs text-red-600">{actionErrors[seminar.id]}</p>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </div>
+                </NoteCard>
+              );
+            })}
+          </NoteGrid>
+        )}
+      </PageBody>
+    </>
   );
 }
