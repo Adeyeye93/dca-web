@@ -3,6 +3,8 @@
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AddFamilyFlow } from "@/components/family/AddFamilyFlow";
+import { PageBody, PageHeader } from "@/components/app/PageHeader";
+import { LoadingBlock } from "@/components/app/DetailList";
 import { getDependent, type Dependent } from "@/lib/api/family";
 import { describeApiError, isApiError } from "@/lib/api/errors";
 
@@ -52,9 +54,12 @@ function AddFamilyMemberContent() {
 
   if (lookup.kind === "loading") {
     return (
-      <main className="mx-auto max-w-lg p-8">
-        <p className="text-sm text-zinc-500">Loading…</p>
-      </main>
+      <>
+        <PageHeader back={{ href: "/family", label: "Family" }} title="Add a family member with a login" />
+        <PageBody>
+          <LoadingBlock />
+        </PageBody>
+      </>
     );
   }
 
@@ -63,13 +68,10 @@ function AddFamilyMemberContent() {
   const fromDependent = lookup.kind === "found" && lookup.dependent.turned_18 ? lookup.dependent : null;
 
   return (
-    <>
-      {lookup.kind === "error" && (
-        <p className="mx-auto mt-8 max-w-lg px-8 text-sm text-red-600">
-          We couldn&apos;t load that dependent ({lookup.message}). You can still add a family member below.
-        </p>
-      )}
-      <AddFamilyFlow initialMode="login" fromDependent={fromDependent} />
-    </>
+    <AddFamilyFlow
+      initialMode="login"
+      fromDependent={fromDependent}
+      lookupError={lookup.kind === "error" ? lookup.message : null}
+    />
   );
 }

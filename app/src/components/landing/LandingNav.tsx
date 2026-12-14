@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { DcaMark } from "./DcaMark";
+import { DcaMark } from "@/components/DcaMark";
 
 const SECTION_LINKS = [
   { href: "#benefits", label: "Benefits" },

@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Open_Sans, Poppins, Volkhov } from "next/font/google";
 import {
   ArrowDown,
   Briefcase,
@@ -18,19 +17,13 @@ import {
 import { AuthRedirect } from "@/components/landing/AuthRedirect";
 import { LandingNav } from "@/components/landing/LandingNav";
 import { PromiseCarousel } from "@/components/landing/PromiseCarousel";
+import { preloadBrandFonts } from "@/styles/preloadBrandFonts";
+import "@/styles/brand.css";
 import "./landing.css";
 
 // Built from the "Travel Agency Landing Page UI" Figma design (layout,
 // type, colour and imagery), with DCA's own content in place of the travel
-// copy. Google Sans in the design isn't a web font here, so the nav and
-// buttons use Poppins, the design's body face.
-const volkhov = Volkhov({ subsets: ["latin"], weight: ["700"], variable: "--font-volkhov" });
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-poppins",
-});
-const openSans = Open_Sans({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-open-sans" });
+// copy.
 
 interface Benefit {
   title: string;
@@ -140,9 +133,10 @@ function PlusGrid({ rows, className }: { rows: string[]; className: string }) {
 
 export default function Home() {
   const year = new Date().getFullYear();
+  preloadBrandFonts();
 
   return (
-    <div className={`lp-root ${volkhov.variable} ${poppins.variable} ${openSans.variable}`}>
+    <div className="brand-root lp-root">
       <AuthRedirect />
       <a className="lp-skip-link" href="#main-content">
         Skip to main content

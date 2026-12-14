@@ -2,10 +2,14 @@
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { changePassword } from "@/lib/api/accounts";
 import { isApiError, type ApiFieldErrors } from "@/lib/api/errors";
+import { PageBody, PageHeader } from "@/components/app/PageHeader";
+import { Card } from "@/components/app/Card";
+import { Button } from "@/components/app/Button";
+import { Notice } from "@/components/app/Notice";
+import { Field, FormError, INPUT_CLASS, fieldA11y } from "@/components/app/Form";
 
 export default function ChangePasswordPage() {
   const { logout } = useAuth();
@@ -58,60 +62,47 @@ export default function ChangePasswordPage() {
     }
   }
 
+  const currentError = fieldErrors.current_password?.[0];
+  const newError = fieldErrors.new_password?.[0];
+
   return (
-    <main className="mx-auto flex max-w-sm flex-col gap-6 p-8">
-      <Link href="/dashboard" className="text-sm text-zinc-500 underline underline-offset-2">
-        ← Dashboard
-      </Link>
-
-      <div>
-        <h1 className="text-lg font-medium">Change password</h1>
-        <p className="text-sm text-zinc-600">
-          You&apos;ll be signed out afterward and need to log in again with your new password.
-        </p>
-      </div>
-
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <label className="flex flex-col gap-1 text-sm">
-          Current password
-          <input
-            type="password"
-            required
-            autoComplete="current-password"
-            value={currentPassword}
-            onChange={(event: ChangeEvent<HTMLInputElement>) => setCurrentPassword(event.target.value)}
-            className="rounded border border-zinc-300 px-3 py-2"
-          />
-          {fieldErrors.current_password?.[0] && (
-            <span className="text-xs text-red-600">{fieldErrors.current_password[0]}</span>
-          )}
-        </label>
-
-        <label className="flex flex-col gap-1 text-sm">
-          New password
-          <input
-            type="password"
-            required
-            autoComplete="new-password"
-            value={newPassword}
-            onChange={(event: ChangeEvent<HTMLInputElement>) => setNewPassword(event.target.value)}
-            className="rounded border border-zinc-300 px-3 py-2"
-          />
-          {fieldErrors.new_password?.[0] && (
-            <span className="text-xs text-red-600">{fieldErrors.new_password[0]}</span>
-          )}
-        </label>
-
-        {formError && <p className="text-sm text-red-600">{formError}</p>}
-
-        <button
-          type="submit"
-          disabled={submitting}
-          className="rounded bg-zinc-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
-        >
-          {submitting ? "Changing…" : "Change password"}
-        </button>
-      </form>
-    </main>
+    <>
+      <PageHeader title="Change password" description="Choose a new password for your DCA login." />
+      <PageBody>
+        <Notice tone="neutral">You&apos;ll be signed out afterwards and need to log in again with your new password.</Notice>
+        <Card className="max-w-[520px]">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+            <Field label="Current password" htmlFor="current_password" error={currentError}>
+              <input
+                {...fieldA11y("current_password", currentError)}
+                type="password"
+                required
+                autoComplete="current-password"
+                value={currentPassword}
+                onChange={(event: ChangeEvent<HTMLInputElement>) => setCurrentPassword(event.target.value)}
+                className={INPUT_CLASS}
+              />
+            </Field>
+            <Field label="New password" htmlFor="new_password" error={newError}>
+              <input
+                {...fieldA11y("new_password", newError)}
+                type="password"
+                required
+                autoComplete="new-password"
+                value={newPassword}
+                onChange={(event: ChangeEvent<HTMLInputElement>) => setNewPassword(event.target.value)}
+                className={INPUT_CLASS}
+              />
+            </Field>
+            <FormError message={formError} />
+            <div>
+              <Button type="submit" disabled={submitting}>
+                {submitting ? "Changing…" : "Change password"}
+              </Button>
+            </div>
+          </form>
+        </Card>
+      </PageBody>
+    </>
   );
 }

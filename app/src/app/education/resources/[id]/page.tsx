@@ -1,13 +1,23 @@
 "use client";
 
 import { use, useEffect, useState } from "react";
-import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import {
   getEducationResource,
   RESOURCE_CATEGORY_LABELS,
   type EducationResource,
+  type ResourceCategory,
 } from "@/lib/api/immigrantEducation";
 import { describeApiError, isApiError } from "@/lib/api/errors";
+import { formatDate } from "@/components/dashboard/formatDate";
+import { PageBody, PageHeader } from "@/components/app/PageHeader";
+import { Card } from "@/components/app/Card";
+import { Tag } from "@/components/app/Badge";
+import { FormError } from "@/components/app/Form";
+import { LoadingBlock } from "@/components/app/DetailList";
+import { toneForCategory } from "@/components/app/NoteCard";
+
+const CATEGORIES = Object.keys(RESOURCE_CATEGORY_LABELS) as ResourceCategory[];
 
 export default function EducationResourceDetailPage({
   params,
@@ -35,39 +45,40 @@ export default function EducationResourceDetailPage({
   }, [id]);
 
   return (
-    <main className="mx-auto flex max-w-2xl flex-col gap-6 p-8">
-      <Link href="/education/resources" className="text-sm text-zinc-500 underline underline-offset-2">
-        ← All resources
-      </Link>
-
-      {error && <p className="text-sm text-red-600">{error}</p>}
-
-      {resource && (
-        <div>
-          <div className="flex items-center justify-between">
-            <h1 className="text-lg font-medium">{resource.title}</h1>
-            <span className="rounded-full bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-700">
-              {RESOURCE_CATEGORY_LABELS[resource.category]}
-            </span>
-          </div>
-
-          {resource.body && (
-            <p className="mt-4 whitespace-pre-wrap text-sm text-zinc-800">{resource.body}</p>
-          )}
-
-          {resource.external_url && (
-            <a
-              href={resource.external_url}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-4 inline-block text-sm font-medium underline underline-offset-2"
-              style={{ color: "#A06A30" }}
-            >
-              Visit external link →
-            </a>
-          )}
-        </div>
-      )}
-    </main>
+    <>
+      <PageHeader
+        back={{ href: "/education/resources", label: "All resources" }}
+        title={resource ? resource.title : "Resource"}
+        description={resource?.published_at ? `Published ${formatDate(resource.published_at)}` : undefined}
+        actions={
+          resource && (
+            <Tag tone={toneForCategory(resource.category, CATEGORIES)}>{RESOURCE_CATEGORY_LABELS[resource.category]}</Tag>
+          )
+        }
+      />
+      <PageBody>
+        {error ? (
+          <FormError message={error} />
+        ) : !resource ? (
+          <LoadingBlock />
+        ) : (
+          <Card className="max-w-[760px]">
+            {resource.body && <p className="whitespace-pre-wrap text-[15px] leading-[1.7] text-ink">{resource.body}</p>}
+            {resource.external_url && (
+              <a
+                href={resource.external_url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 self-start text-sm font-medium text-ink underline underline-offset-2"
+              >
+                Visit the external link
+                <ArrowUpRight size={14} aria-hidden="true" />
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
+          </Card>
+        )}
+      </PageBody>
+    </>
   );
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ButtonLink } from "@/components/app/Button";
 import type { Dependent } from "@/lib/api/family";
 
 interface TurnedEighteenPromptProps {
@@ -14,32 +15,23 @@ interface TurnedEighteenPromptProps {
  */
 export function TurnedEighteenPrompt({ dependent, onRemove }: TurnedEighteenPromptProps) {
   const name = dependent.first_name;
+  const removeClass = "text-sm font-medium text-tone-orange underline underline-offset-2";
   return (
-    <div
-      className="flex flex-col gap-2 rounded border px-3 py-2.5 text-sm"
-      style={{ backgroundColor: "#F5EBDA", borderColor: "#E4CFA6", color: "#5C4319" }}
-    >
+    <div className="flex flex-col gap-3 rounded-[4px] border border-[#f0dcc2] bg-tone-orange-bg px-4 py-3 text-sm leading-[1.5] text-ink">
       <p>
-        {name} has turned 18. Adults need their own DCA login to stay on your family. You can create a
-        login for {name} now, or remove them from your family.
+        {name} has turned 18. Adults need their own DCA login to stay on your family. You can create a login for{" "}
+        {name} now, or remove them from your family.
       </p>
-      <div className="flex flex-wrap items-center gap-3">
-        <Link
-          href={`/family/add?dependent=${encodeURIComponent(dependent.id)}`}
-          className="rounded px-3 py-1 text-xs font-semibold"
-          style={{ backgroundColor: "#C0823F", color: "#0E262B" }}
-        >
+      <div className="flex flex-wrap items-center gap-4">
+        <ButtonLink href={`/family/add?dependent=${encodeURIComponent(dependent.id)}`}>
           Create {name}&apos;s login
-        </Link>
+        </ButtonLink>
         {onRemove ? (
-          <button type="button" onClick={onRemove} className="text-xs underline underline-offset-2">
+          <button type="button" onClick={onRemove} className={removeClass}>
             Remove from family
           </button>
         ) : (
-          <Link
-            href={`/family/dependents/${encodeURIComponent(dependent.id)}?confirm=remove`}
-            className="text-xs underline underline-offset-2"
-          >
+          <Link href={`/family/dependents/${encodeURIComponent(dependent.id)}?confirm=remove`} className={removeClass}>
             Remove from family
           </Link>
         )}

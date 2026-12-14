@@ -1,0 +1,431 @@
+/*
+ * Login and register, in the landing page's style. Colours and fonts come
+ * from src/styles/brand.css. Scoped under .auth-root.
+ */
+
+.auth-root {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+/* ---------- Form side ---------- */
+
+.auth-main {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding: 40px clamp(24px, 6vw, 96px) 56px;
+}
+
+/* The hero's soft lilac glow, top left. */
+.auth-main::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -160px;
+  left: -200px;
+  width: 480px;
+  height: 500px;
+  border-radius: 50%;
+  background: #d5aee4;
+  opacity: 0.3;
+  filter: blur(90px);
+  pointer-events: none;
+}
+
+.auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-volkhov), Georgia, serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--brand-ink);
+  white-space: nowrap;
+}
+
+.auth-content {
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+  padding-top: 48px;
+}
+
+.auth-eyebrow {
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--brand-coral);
+  text-transform: uppercase;
+}
+
+.auth-title {
+  margin-top: 10px;
+  font-family: var(--font-volkhov), Georgia, serif;
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--brand-ink);
+}
+
+.auth-subtitle {
+  margin-top: 12px;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--brand-text);
+}
+
+.auth-notice {
+  margin-top: 20px;
+  padding: 12px 16px;
+  border: 1px solid;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.auth-notice-success {
+  border-color: #c3e6d2;
+  background: #eaf7f0;
+  color: #1f6b45;
+}
+
+.auth-notice-info {
+  border-color: #f5ddb3;
+  background: var(--brand-peach);
+  color: var(--brand-ink);
+}
+
+.auth-notice-error {
+  border-color: #f6c9c0;
+  background: #fdece9;
+  color: #a23b2a;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 32px;
+}
+
+.auth-form .auth-notice {
+  margin-top: 0;
+}
+
+.auth-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-label {
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--brand-ink);
+}
+
+.auth-input {
+  width: 100%;
+  height: 56px;
+  padding: 0 18px;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  background: #ffffff;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--brand-ink);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.auth-input:hover {
+  border-color: #d4d2e0;
+}
+
+.auth-input:focus-visible {
+  outline: none;
+  border-color: var(--brand-purple);
+  box-shadow: 0 0 0 4px rgba(98, 70, 229, 0.12);
+}
+
+.auth-input[aria-invalid="true"] {
+  border-color: #c44536;
+}
+
+.auth-hint,
+.auth-field-error {
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.auth-hint {
+  color: var(--brand-muted);
+}
+
+.auth-field-error {
+  color: #b23a26;
+}
+
+.auth-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 60px;
+  margin-top: 6px;
+  border-radius: 10px;
+  background: var(--brand-yellow);
+  box-shadow: 0 20px 35px 0 rgba(241, 165, 1, 0.15);
+  font-weight: 500;
+  font-size: 18px;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.auth-submit:hover:not(:disabled) {
+  background: var(--brand-yellow-dark);
+}
+
+.auth-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-body {
+  margin-top: 20px;
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--brand-ink);
+}
+
+.auth-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.auth-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 60px;
+  border: 1px solid var(--brand-ink);
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--brand-ink);
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.auth-secondary:hover {
+  background: var(--brand-ink);
+  color: #ffffff;
+}
+
+.auth-switch {
+  margin-top: 28px;
+  font-size: 15px;
+  color: var(--brand-text);
+}
+
+.auth-switch a {
+  font-weight: 600;
+  color: var(--brand-coral);
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Picture side ---------- */
+
+.auth-aside {
+  padding: 16px 16px 16px 0;
+}
+
+.auth-aside-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  min-height: 640px;
+  overflow: hidden;
+  border-radius: 129px 24px 24px 24px;
+  background: var(--brand-peach);
+}
+
+.auth-aside-copy {
+  position: relative;
+  z-index: 3;
+  max-width: 580px;
+  padding: 72px 56px 0 64px;
+}
+
+.auth-aside-heading {
+  isolation: isolate;
+  font-family: var(--font-volkhov), Georgia, serif;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--brand-ink);
+}
+
+.auth-underlined {
+  position: relative;
+  display: inline-block;
+}
+
+.auth-underlined::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  bottom: 0.12em;
+  width: calc(100% + 0.4em);
+  height: 0.22em;
+  background: url("/landing/underline.svg") no-repeat 0 0 / 100% 100%;
+}
+
+.auth-aside-text {
+  margin-top: 16px;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--brand-text);
+}
+
+/* The hero's traveller and planes, at the hero's own proportions, scaled with zoom. */
+.auth-visual {
+  position: relative;
+  align-self: flex-end;
+  width: 765px;
+  height: 764px;
+  zoom: 0.72;
+}
+
+.auth-visual img {
+  max-width: none;
+}
+
+.auth-traveller {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.auth-plane {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 118.164px;
+  height: 153.332px;
+}
+
+.auth-plane img {
+  flex: none;
+  width: 128.042px;
+  height: 69.561px;
+  transform: rotate(-43.89deg) scale(1, 0.93) skewX(-22.04deg);
+}
+
+.auth-plane-back {
+  left: 641.36px;
+  top: 103px;
+  z-index: 0;
+}
+
+.auth-plane-front {
+  left: 157.36px;
+  top: 56px;
+  z-index: 2;
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 1280px) {
+  .auth-visual {
+    zoom: 0.6;
+  }
+
+  .auth-aside-heading {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .auth-root {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auth-aside {
+    display: none;
+  }
+
+  /* Without the picture beside it, the form sits near the top. */
+  .auth-content {
+    margin: 0 auto;
+    padding-top: 56px;
+  }
+
+  /* A corner of the peach panel, so the page keeps the landing page's feel. */
+  .auth-main::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -120px;
+    right: -120px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: var(--brand-peach);
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .auth-main {
+    padding: 24px 16px 40px;
+  }
+
+  .auth-brand {
+    font-size: 17px;
+  }
+
+  .auth-content {
+    padding-top: 32px;
+  }
+
+  .auth-title {
+    font-size: 36px;
+  }
+
+  .auth-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

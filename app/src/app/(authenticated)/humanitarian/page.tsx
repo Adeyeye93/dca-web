@@ -2,17 +2,20 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  listHumanitarianCases,
-  ELIGIBILITY_CATEGORY_OPTIONS,
-  type HumanitarianCase,
-} from "@/lib/api/humanitarian";
+import { Plus } from "lucide-react";
+import { listHumanitarianCases, ELIGIBILITY_CATEGORY_OPTIONS, type HumanitarianCase } from "@/lib/api/humanitarian";
 import { HUMANITARIAN_STATUS_STYLES } from "@/components/dashboard/requestStatusStyles";
+import { formatDate } from "@/components/dashboard/formatDate";
+import { PageBody, PageHeader } from "@/components/app/PageHeader";
+import { ButtonLink } from "@/components/app/Button";
+import { Card } from "@/components/app/Card";
+import { DataTable } from "@/components/app/DataTable";
+import { StatusPill } from "@/components/app/Badge";
+import { FormError } from "@/components/app/Form";
+import { LoadingBlock } from "@/components/app/DetailList";
 import { describeApiError, isApiError } from "@/lib/api/errors";
 
-const ELIGIBILITY_LABELS = Object.fromEntries(
-  ELIGIBILITY_CATEGORY_OPTIONS.map((option) => [option.value, option.label])
-);
+const ELIGIBILITY_LABELS = Object.fromEntries(ELIGIBILITY_CATEGORY_OPTIONS.map((option) => [option.value, option.label]));
 
 export default function HumanitarianListPage() {
   const [cases, setCases] = useState<HumanitarianCase[] | null>(null);
@@ -25,9 +28,7 @@ export default function HumanitarianListPage() {
         if (!cancelled) setCases(data.results);
       })
       .catch((caught) => {
-        if (!cancelled) {
-          setError(isApiError(caught) ? describeApiError(caught) : "Couldn't load requests.");
-        }
+        if (!cancelled) setError(isApiError(caught) ? describeApiError(caught) : "Couldn't load requests.");
       });
     return () => {
       cancelled = true;
@@ -35,52 +36,54 @@ export default function HumanitarianListPage() {
   }, []);
 
   return (
-    <main className="mx-auto flex max-w-2xl flex-col gap-4 p-8">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-lg font-medium">Humanitarian support</h1>
-          <p className="text-sm text-zinc-600">Requests for humanitarian support and their current status.</p>
-        </div>
-        <Link
-          href="/humanitarian/new"
-          className="rounded bg-zinc-900 px-3 py-1.5 text-sm font-medium text-white"
-        >
-          Submit a request
-        </Link>
-      </div>
-
-      {error && <p className="text-sm text-red-600">{error}</p>}
-
-      {cases && cases.length === 0 && (
-        <p className="text-sm text-zinc-500">No requests yet — we&apos;re here whenever you need us.</p>
-      )}
-
-      {cases && cases.length > 0 && (
-        <ul className="flex flex-col gap-2">
-          {cases.map((item) => (
-            <li key={item.id}>
-              <Link
-                href={`/humanitarian/${item.id}`}
-                className="flex items-center justify-between rounded border border-zinc-200 px-4 py-3 text-sm hover:bg-zinc-50"
-              >
-                <span>
-                  <span className="font-medium">{ELIGIBILITY_LABELS[item.eligibility_category]}</span>
-                </span>
-                <span
-                  className="rounded-full border px-2.5 py-1 text-xs font-medium"
-                  style={{
-                    backgroundColor: HUMANITARIAN_STATUS_STYLES[item.status].bg,
-                    color: HUMANITARIAN_STATUS_STYLES[item.status].text,
-                    borderColor: HUMANITARIAN_STATUS_STYLES[item.status].border,
-                  }}
-                >
-                  {HUMANITARIAN_STATUS_STYLES[item.status].label}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-    </main>
+    <>
+      <PageHeader
+        title="Humanitarian support"
+        description="Requests for humanitarian support and their current status."
+        actions={
+          <ButtonLink href="/humanitarian/new" icon={Plus}>
+            Submit a request
+          </ButtonLink>
+        }
+      />
+      <PageBody>
+        <Card title="Your requests" titleId="requests-heading">
+          {error ? (
+            <FormError message={error} />
+          ) : cases === null ? (
+            <LoadingBlock />
+          ) : (
+            <DataTable
+              caption="Your humanitarian support requests"
+              columns={[
+                {
+                  header: "Situation",
+                  className: "w-[260px]",
+                  cell: (item) => (
+                    <Link href={`/humanitarian/${item.id}`} className="font-medium text-ink underline-offset-2 hover:underline">
+                      {ELIGIBILITY_LABELS[item.eligibility_category]}
+                    </Link>
+                  ),
+                },
+                { header: "Summary", cell: (item) => <span className="line-clamp-2">{item.summary}</span> },
+                {
+                  header: "Status",
+                  className: "w-[220px]",
+                  cell: (item) => (
+                    <StatusPill tone={HUMANITARIAN_STATUS_STYLES[item.status].tone}>
+                      {HUMANITARIAN_STATUS_STYLES[item.status].label}
+                    </StatusPill>
+                  ),
+                },
+                { header: "Submitted", className: "w-[130px] whitespace-nowrap", cell: (item) => formatDate(item.created_at) },
+              ]}
+              rows={cases}
+              getKey={(item) => item.id}
+              empty="No requests yet. We're here whenever you need us."
+            />
+          )}
+        </Card>
+      </PageBody>
+    </>
   );
 }

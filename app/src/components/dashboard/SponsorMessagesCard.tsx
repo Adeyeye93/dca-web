@@ -1,5 +1,7 @@
-import Link from "next/link";
 import { MessageCircle } from "lucide-react";
+import { Card } from "@/components/app/Card";
+import { ButtonLink } from "@/components/app/Button";
+import { StatusPill } from "@/components/app/Badge";
 import type { SponsorBasic } from "@/lib/api/auth";
 
 interface SponsorMessagesCardProps {
@@ -9,42 +11,32 @@ interface SponsorMessagesCardProps {
 }
 
 /**
- * Shown only to a sponsored member (i.e. someone else's Family Account
- * entry) — the mirror image of FamilyAccountSection's per-row message
- * link, for the side of the relationship that doesn't sponsor anyone
- * themselves and so would otherwise never see this thread at all.
+ * Shown only to a sponsored member: the other side of the family messages
+ * thread, for someone who doesn't sponsor anyone and so has no family page
+ * entry for it.
  */
 export function SponsorMessagesCard({ sponsorshipId, sponsor, unreadCount }: SponsorMessagesCardProps) {
   return (
-    <Link
-      href={`/family/${sponsorshipId}/messages`}
-      className="flex items-center justify-between rounded-lg border p-4 transition-colors hover:bg-[#FAF8F3]"
-      style={{ backgroundColor: "#FFFFFF", borderColor: "#E0D8C3" }}
-    >
-      <div className="flex items-center gap-3">
-        <span
-          className="flex h-9 w-9 items-center justify-center rounded-full"
-          style={{ backgroundColor: "#EDE6D6" }}
-        >
-          <MessageCircle size={16} color="#14333A" />
-        </span>
-        <div>
-          <p className="text-sm font-medium" style={{ color: "#1E2A2C" }}>
-            Messages with {sponsor.first_name}
-          </p>
-          <p className="text-xs" style={{ color: "#8C8577" }}>
-            Your family sponsor
-          </p>
+    <Card title="Your family sponsor" titleId="sponsor-heading">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <span className="flex size-8 items-center justify-center bg-wash text-ink">
+            <MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" />
+          </span>
+          <div>
+            <p className="text-sm font-medium text-ink">
+              {sponsor.first_name} {sponsor.last_name}
+            </p>
+            <p className="text-xs text-muted">Messages between you and your sponsor</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-3">
+          {unreadCount > 0 && <StatusPill tone="blue">{unreadCount} unread</StatusPill>}
+          <ButtonLink href={`/family/${sponsorshipId}/messages`} variant="secondary">
+            Open messages
+          </ButtonLink>
         </div>
       </div>
-      {unreadCount > 0 && (
-        <span
-          className="inline-flex min-w-[1.25rem] items-center justify-center rounded-full px-1.5 py-0.5 text-xs font-semibold"
-          style={{ backgroundColor: "#C0823F", color: "#FFFFFF" }}
-        >
-          {unreadCount}
-        </span>
-      )}
-    </Link>
+    </Card>
   );
 }

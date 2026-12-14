@@ -1,0 +1,46 @@
+/*
+ * Colours and base type from the landing page design, shared by the public
+ * pages (landing, login, register, join). Put the brand-root class on the
+ * page's root element.
+ */
+
+@import "./brand-fonts.css";
+
+.brand-root {
+  --font-volkhov: "Volkhov";
+  --font-poppins: "Poppins";
+  --font-open-sans: "Open Sans";
+
+  --brand-ink: #181e4b;
+  --brand-heading: #14183e;
+  --brand-text: #5e6282;
+  --brand-muted: #84829a;
+  --brand-nav: #212832;
+  --brand-yellow: #f1a501;
+  --brand-yellow-dark: #d99400;
+  --brand-coral: #df6951;
+  --brand-peach: #fff1da;
+  --brand-purple: #6246e5;
+  --brand-violet: #8a79df;
+  --brand-black: #080809;
+  --brand-card-title: #1e1d4c;
+  --brand-quote: #4e4e73;
+  --brand-plus: #e5e5e5;
+  --brand-plus-coral: #ff7152;
+  --brand-shadow-soft:
+    0 100px 80px 0 rgba(0, 0, 0, 0.02), 0 64.815px 46.852px 0 rgba(0, 0, 0, 0.02),
+    0 38.519px 25.481px 0 rgba(0, 0, 0, 0.01), 0 20px 13px 0 rgba(0, 0, 0, 0.01),
+    0 8.148px 6.519px 0 rgba(0, 0, 0, 0.01), 0 1.852px 3.148px 0 rgba(0, 0, 0, 0);
+
+  flex: 1;
+  background: #ffffff;
+  color: var(--brand-text);
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
+.brand-root a:focus-visible,
+.brand-root button:focus-visible {
+  outline: 3px solid var(--brand-purple);
+  outline-offset: 3px;
+  border-radius: 6px;
+}

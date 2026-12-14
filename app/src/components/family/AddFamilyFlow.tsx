@@ -1,8 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { PageBody, PageHeader } from "@/components/app/PageHeader";
+import { Card } from "@/components/app/Card";
+import { Button, ButtonLink } from "@/components/app/Button";
+import { Notice } from "@/components/app/Notice";
 import { createDependent, removeDependent, type Dependent } from "@/lib/api/family";
 import { DependentForm, type DependentFormValues } from "./DependentForm";
 import { MemberLoginForm, type PersonBasics } from "./MemberLoginForm";
@@ -17,6 +20,8 @@ interface AddFamilyFlowProps {
    * dependent record is closed so they aren't listed twice.
    */
   fromDependent?: Dependent | null;
+  /** Shown above the form when the dependent being converted couldn't be loaded. */
+  lookupError?: string | null;
 }
 
 /**
@@ -25,7 +30,7 @@ interface AddFamilyFlowProps {
  * losing what was typed. The carried values stay in memory only. A date of
  * birth never goes into the URL.
  */
-export function AddFamilyFlow({ initialMode, fromDependent = null }: AddFamilyFlowProps) {
+export function AddFamilyFlow({ initialMode, fromDependent = null, lookupError = null }: AddFamilyFlowProps) {
   const router = useRouter();
   const [mode, setMode] = useState<Mode>(initialMode);
   const [carried, setCarried] = useState<Partial<DependentFormValues>>(
@@ -56,104 +61,99 @@ export function AddFamilyFlow({ initialMode, fromDependent = null }: AddFamilyFl
         return;
       }
     }
-    router.push("/dashboard");
+    router.push("/family");
   }
 
   async function handleDependentSubmit(values: Parameters<typeof createDependent>[0]) {
     await createDependent(values);
-    router.push("/dashboard");
+    router.push("/family");
   }
 
   const dependentName = fromDependent ? fromDependent.first_name : null;
 
   if (cleanupFailed && fromDependent) {
     return (
-      <main className="mx-auto flex max-w-lg flex-col gap-4 p-8">
-        <h1 className="text-lg font-medium">{dependentName}&apos;s login is ready</h1>
-        <p className="text-sm text-zinc-600">
-          We couldn&apos;t take {dependentName} off your dependents list, so they may show up twice.
-          Please remove their dependent record.
-        </p>
-        <div className="flex flex-wrap gap-3">
-          <Link
-            href={`/family/dependents/${fromDependent.id}?confirm=remove`}
-            className="rounded bg-zinc-900 px-4 py-2 text-sm font-medium text-white"
+      <>
+        <PageHeader back={{ href: "/family", label: "Family" }} title={`${dependentName}'s login is ready`} />
+        <PageBody>
+          <Notice
+            tone="orange"
+            action={
+              <div className="flex flex-wrap gap-3">
+                <ButtonLink href={`/family/dependents/${fromDependent.id}?confirm=remove`}>Remove dependent record</ButtonLink>
+                <ButtonLink href="/family" variant="secondary">
+                  Back to family
+                </ButtonLink>
+              </div>
+            }
           >
-            Remove dependent record
-          </Link>
-          <Link href="/dashboard" className="rounded border border-zinc-300 px-4 py-2 text-sm">
-            Back to dashboard
-          </Link>
-        </div>
-      </main>
+            We couldn&apos;t take {dependentName} off your dependents list, so they may show up twice. Please remove their
+            dependent record.
+          </Notice>
+        </PageBody>
+      </>
     );
   }
 
-  return (
-    <main className="mx-auto flex max-w-lg flex-col gap-6 p-8">
-      <Link href="/dashboard" className="text-sm text-zinc-500 underline underline-offset-2">
-        ← Dashboard
-      </Link>
-
-      {mode === "login" ? (
-        <>
-          <div className="flex flex-col gap-1">
-            <h1 className="text-lg font-medium">
-              {dependentName ? `Create a login for ${dependentName}` : "Add a family member with a login"}
-            </h1>
-            <p className="text-sm text-zinc-600">
-              For adults 18 or older. They&apos;ll get their own DCA login, and you can help manage
-              their account with the permissions you choose below.
-            </p>
-            {!fromDependent && (
-              <p className="text-sm text-zinc-600">
-                Adding a child under 18?{" "}
-                <button
-                  type="button"
-                  onClick={() => switchTo("dependent", carried)}
-                  className="underline underline-offset-2"
-                >
-                  Add them as a dependent
-                </button>{" "}
-                instead. Children don&apos;t get a login.
-              </p>
-            )}
-            {fromDependent && (
-              <p className="mt-2 rounded border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-700">
-                {dependentName} has turned 18, so they need their own login to stay on your family.
-                Once it&apos;s created, we&apos;ll take them off your dependents list.
-              </p>
-            )}
-          </div>
-
+  return mode === "login" ? (
+    <>
+      <PageHeader
+        back={{ href: "/family", label: "Family" }}
+        title={dependentName ? `Create a login for ${dependentName}` : "Add a family member with a login"}
+        description="For adults 18 or older. They'll get their own DCA login, and you can help manage their account with the permissions you choose."
+      />
+      <PageBody>
+        {lookupError && (
+          <Notice tone="red" role="alert">
+            We couldn&apos;t load that dependent ({lookupError}). You can still add a family member below.
+          </Notice>
+        )}
+        {fromDependent ? (
+          <Notice tone="blue">
+            {dependentName} has turned 18, so they need their own login to stay on your family. Once it&apos;s created,
+            we&apos;ll take them off your dependents list.
+          </Notice>
+        ) : (
+          <Notice
+            tone="neutral"
+            action={
+              <Button variant="secondary" onClick={() => switchTo("dependent", carried)}>
+                Add a dependent instead
+              </Button>
+            }
+          >
+            Adding a child under 18? Add them as a dependent instead. Children don&apos;t get a login.
+          </Notice>
+        )}
+        <Card className="max-w-[760px]">
           <MemberLoginForm
             key={formKey}
             initial={carried}
             onCreated={handleLoginCreated}
             onSwitchToDependent={(values: PersonBasics) => switchTo("dependent", values)}
           />
-        </>
-      ) : (
-        <>
-          <div className="flex flex-col gap-1">
-            <h1 className="text-lg font-medium">Add a dependent</h1>
-            <p className="text-sm text-zinc-600">
-              For children under 18. Dependents don&apos;t get a login, email or password, and they
-              don&apos;t take a seat on your Family plan.
-            </p>
-            <p className="text-sm text-zinc-600">
-              Adding someone 18 or older?{" "}
-              <button
-                type="button"
-                onClick={() => switchTo("login", carried)}
-                className="underline underline-offset-2"
-              >
-                Create a login for them
-              </button>{" "}
-              instead.
-            </p>
-          </div>
-
+        </Card>
+      </PageBody>
+    </>
+  ) : (
+    <>
+      <PageHeader
+        back={{ href: "/family", label: "Family" }}
+        title="Add a dependent"
+        description="For children under 18. Dependents don't get a login, email or password, and they don't take a seat on your Family plan."
+      />
+      <PageBody>
+        <Notice
+          tone="neutral"
+          action={
+            <Button variant="secondary" onClick={() => switchTo("login", carried)}>
+              Create a login instead
+            </Button>
+          }
+        >
+          Adding someone 18 or older? Create a login for them instead.
+        </Notice>
+        <Card className="max-w-[760px]">
           <DependentForm
             key={formKey}
             initial={carried}
@@ -162,8 +162,8 @@ export function AddFamilyFlow({ initialMode, fromDependent = null }: AddFamilyFl
             onSubmit={handleDependentSubmit}
             onSwitchToLogin={(values) => switchTo("login", values)}
           />
-        </>
-      )}
-    </main>
+        </Card>
+      </PageBody>
+    </>
   );
 }

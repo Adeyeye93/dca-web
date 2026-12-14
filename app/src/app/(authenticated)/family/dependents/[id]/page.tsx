@@ -1,7 +1,6 @@
 "use client";
 
 import { Suspense, use, useEffect, useState } from "react";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { DependentForm } from "@/components/family/DependentForm";
 import { TurnedEighteenPrompt } from "@/components/family/TurnedEighteenPrompt";
@@ -13,6 +12,11 @@ import {
   type DependentPayload,
 } from "@/lib/api/family";
 import { describeApiError, isApiError } from "@/lib/api/errors";
+import { PageBody, PageHeader } from "@/components/app/PageHeader";
+import { Card } from "@/components/app/Card";
+import { Button } from "@/components/app/Button";
+import { FormError } from "@/components/app/Form";
+import { DetailLayout, LoadingBlock } from "@/components/app/DetailList";
 
 export default function DependentDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -63,7 +67,7 @@ function DependentDetail({ id }: { id: string }) {
     if (Object.keys(changes).length > 0) {
       await updateDependent(dependent.id, changes);
     }
-    router.push("/dashboard");
+    router.push("/family");
   }
 
   async function handleRemove() {
@@ -72,7 +76,7 @@ function DependentDetail({ id }: { id: string }) {
     setRemoveError(null);
     try {
       await removeDependent(dependent.id);
-      router.push("/dashboard");
+      router.push("/family");
     } catch (caught) {
       setRemoveError(isApiError(caught) ? describeApiError(caught) : "Couldn't remove them. Please try again.");
       setRemoving(false);
@@ -80,74 +84,62 @@ function DependentDetail({ id }: { id: string }) {
   }
 
   return (
-    <main className="mx-auto flex max-w-lg flex-col gap-6 p-8">
-      <Link href="/dashboard" className="text-sm text-zinc-500 underline underline-offset-2">
-        ← Dashboard
-      </Link>
-
-      {loadError ? (
-        <p className="text-sm text-red-600">{loadError}</p>
-      ) : !dependent ? (
-        <p className="text-sm text-zinc-500">Loading…</p>
-      ) : (
-        <>
-          <div>
-            <h1 className="text-lg font-medium">
-              {dependent.first_name} {dependent.last_name}
-            </h1>
-            <p className="text-sm text-zinc-600">Dependent · Member ID {dependent.member_id}</p>
-          </div>
-
-          {dependent.turned_18 && (
-            <TurnedEighteenPrompt dependent={dependent} onRemove={() => setConfirmingRemove(true)} />
-          )}
-
-          <DependentForm
-            initial={dependent}
-            submitLabel="Save changes"
-            submittingLabel="Saving…"
-            onSubmit={handleSave}
-          />
-
-          <section className="flex flex-col gap-3 border-t border-zinc-200 pt-4">
-            {confirmingRemove ? (
-              <>
-                <p className="text-sm">
-                  Remove {dependent.first_name} from your family? They won&apos;t be listed on your family
-                  anymore. DCA keeps a record that they were.
-                </p>
-                {removeError && <p className="text-sm text-red-600">{removeError}</p>}
-                <div className="flex gap-3">
-                  <button
-                    type="button"
-                    onClick={handleRemove}
-                    disabled={removing}
-                    className="rounded bg-red-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
-                  >
-                    {removing ? "Removing…" : `Remove ${dependent.first_name}`}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setConfirmingRemove(false)}
-                    disabled={removing}
-                    className="rounded border border-zinc-300 px-4 py-2 text-sm"
-                  >
-                    Cancel
-                  </button>
-                </div>
-              </>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setConfirmingRemove(true)}
-                className="self-start text-sm text-red-700 underline underline-offset-2"
-              >
-                Remove from your family
-              </button>
+    <>
+      <PageHeader
+        back={{ href: "/family", label: "Family" }}
+        title={dependent ? `${dependent.first_name} ${dependent.last_name}`.trim() : "Dependent"}
+        description={dependent ? `Dependent · Member ID ${dependent.member_id}` : undefined}
+      />
+      <PageBody>
+        {loadError ? (
+          <FormError message={loadError} />
+        ) : !dependent ? (
+          <LoadingBlock />
+        ) : (
+          <>
+            {dependent.turned_18 && (
+              <TurnedEighteenPrompt dependent={dependent} onRemove={() => setConfirmingRemove(true)} />
             )}
-          </section>
-        </>
-      )}
-    </main>
+            <DetailLayout
+              main={
+                <Card title="Details" titleId="details-heading">
+                  <DependentForm initial={dependent} submitLabel="Save changes" submittingLabel="Saving…" onSubmit={handleSave} />
+                </Card>
+              }
+              side={
+                <Card title="Remove from family" titleId="remove-heading">
+                  {confirmingRemove ? (
+                    <div className="flex flex-col gap-4">
+                      <p className="text-sm leading-[1.5] text-ink">
+                        Remove {dependent.first_name} from your family? They won&apos;t be listed on your family anymore.
+                        DCA keeps a record that they were.
+                      </p>
+                      <FormError message={removeError} />
+                      <div className="flex flex-wrap gap-3">
+                        <Button variant="danger" onClick={handleRemove} disabled={removing}>
+                          {removing ? "Removing…" : `Remove ${dependent.first_name}`}
+                        </Button>
+                        <Button variant="secondary" onClick={() => setConfirmingRemove(false)} disabled={removing}>
+                          Cancel
+                        </Button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex flex-col items-start gap-4">
+                      <p className="text-sm leading-[1.5] text-muted">
+                        Take {dependent.first_name} off your family. You&apos;ll be asked to confirm.
+                      </p>
+                      <Button variant="secondary" onClick={() => setConfirmingRemove(true)}>
+                        Remove from family
+                      </Button>
+                    </div>
+                  )}
+                </Card>
+              }
+            />
+          </>
+        )}
+      </PageBody>
+    </>
   );
 }

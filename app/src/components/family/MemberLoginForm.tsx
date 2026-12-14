@@ -2,6 +2,8 @@
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { DateOfBirthInput } from "@/components/DateOfBirthInput";
+import { Button } from "@/components/app/Button";
+import { CHECKBOX_CLASS, Field, FormError, INPUT_CLASS, fieldA11y } from "@/components/app/Form";
 import { isMinorDateOfBirth } from "@/lib/ages";
 import { formErrorsFrom, type ApiFieldErrors } from "@/lib/api/errors";
 import { createFamilyMember } from "@/lib/api/family";
@@ -74,157 +76,136 @@ export function MemberLoginForm({ initial, onCreated, onSwitchToDependent }: Mem
   // email and password for a child first.
   const isMinor = isMinorDateOfBirth(dateOfBirth);
 
+  const error = (field: string) => fieldErrors[field]?.[0];
+  const permissions = [
+    { label: "Manage their account info", checked: canManageAccountInfo, set: setCanManageAccountInfo },
+    { label: "Upload documents on their behalf", checked: canUploadDocuments, set: setCanUploadDocuments },
+    { label: "Make payments on their behalf", checked: canMakePayments, set: setCanMakePayments },
+    { label: "Respond to verification requests for them", checked: canRespondToVerification, set: setCanRespondToVerification },
+  ];
+
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <label className="flex flex-col gap-1 text-sm">
-          First name
+    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <Field label="First name" htmlFor="member-first-name" error={error("first_name")}>
           <input
+            {...fieldA11y("member-first-name", error("first_name"))}
             autoComplete="off"
             value={firstName}
             onChange={(event: ChangeEvent<HTMLInputElement>) => setFirstName(event.target.value)}
-            className="rounded border border-zinc-300 px-3 py-2"
+            className={INPUT_CLASS}
           />
-          {fieldErrors.first_name?.[0] && (
-            <span className="text-xs text-red-600">{fieldErrors.first_name[0]}</span>
-          )}
-        </label>
-        <label className="flex flex-col gap-1 text-sm">
-          Last name
+        </Field>
+        <Field label="Last name" htmlFor="member-last-name" error={error("last_name")}>
           <input
+            {...fieldA11y("member-last-name", error("last_name"))}
             autoComplete="off"
             value={lastName}
             onChange={(event: ChangeEvent<HTMLInputElement>) => setLastName(event.target.value)}
-            className="rounded border border-zinc-300 px-3 py-2"
+            className={INPUT_CLASS}
           />
-          {fieldErrors.last_name?.[0] && (
-            <span className="text-xs text-red-600">{fieldErrors.last_name[0]}</span>
-          )}
-        </label>
+        </Field>
       </div>
 
-      <div className="flex flex-col gap-1">
-        <label className="flex flex-col gap-1 text-sm">
-          Date of birth
+      <div className="flex flex-col gap-3">
+        <Field
+          label="Date of birth"
+          htmlFor="member-date-of-birth"
+          error={dateOfBirthError}
+          hint={isMinor ? "Under-18s can't have a login. Add them as a dependent instead." : undefined}
+        >
           <DateOfBirthInput
+            {...fieldA11y("member-date-of-birth", dateOfBirthError, isMinor)}
             required
             value={dateOfBirth}
             onChange={(event: ChangeEvent<HTMLInputElement>) => setDateOfBirth(event.target.value)}
-            className="rounded border border-zinc-300 px-3 py-2"
+            className={INPUT_CLASS}
           />
-        </label>
-        {dateOfBirthError ? (
-          <span className="text-xs text-red-600">{dateOfBirthError}</span>
-        ) : isMinor ? (
-          <span className="text-xs text-zinc-600">
-            Under-18s can&apos;t have a login. Add them as a dependent instead.
-          </span>
-        ) : null}
+        </Field>
         {isMinor && (
-          <button
-            type="button"
-            onClick={() =>
-              onSwitchToDependent({ first_name: firstName, last_name: lastName, date_of_birth: dateOfBirth })
-            }
-            className="mt-1 self-start rounded border border-zinc-300 px-3 py-1.5 text-xs font-medium"
-          >
-            Add {firstName.trim() || "them"} as a dependent
-          </button>
+          <div>
+            <Button
+              variant="secondary"
+              onClick={() => onSwitchToDependent({ first_name: firstName, last_name: lastName, date_of_birth: dateOfBirth })}
+            >
+              Add {firstName.trim() || "them"} as a dependent
+            </Button>
+          </div>
         )}
       </div>
 
-      <label className="flex flex-col gap-1 text-sm">
-        Email
-        <input
-          type="email"
-          required
-          autoComplete="off"
-          value={email}
-          onChange={(event: ChangeEvent<HTMLInputElement>) => setEmail(event.target.value)}
-          className="rounded border border-zinc-300 px-3 py-2"
-        />
-        {fieldErrors.email?.[0] && <span className="text-xs text-red-600">{fieldErrors.email[0]}</span>}
-      </label>
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <Field label="Email" htmlFor="member-email" error={error("email")}>
+          <input
+            {...fieldA11y("member-email", error("email"))}
+            type="email"
+            required
+            autoComplete="off"
+            value={email}
+            onChange={(event: ChangeEvent<HTMLInputElement>) => setEmail(event.target.value)}
+            className={INPUT_CLASS}
+          />
+        </Field>
+        <Field
+          label="Password"
+          htmlFor="member-password"
+          error={error("password")}
+          hint="They can change this themselves after logging in for the first time."
+        >
+          <input
+            {...fieldA11y("member-password", error("password"), true)}
+            type="password"
+            required
+            autoComplete="new-password"
+            value={password}
+            onChange={(event: ChangeEvent<HTMLInputElement>) => setPassword(event.target.value)}
+            className={INPUT_CLASS}
+          />
+        </Field>
+      </div>
 
-      <label className="flex flex-col gap-1 text-sm">
-        Password
-        <input
-          type="password"
-          required
-          autoComplete="new-password"
-          value={password}
-          onChange={(event: ChangeEvent<HTMLInputElement>) => setPassword(event.target.value)}
-          className="rounded border border-zinc-300 px-3 py-2"
-        />
-        <span className="text-xs text-zinc-500">
-          They can change this themselves after logging in for the first time.
-        </span>
-        {fieldErrors.password?.[0] && <span className="text-xs text-red-600">{fieldErrors.password[0]}</span>}
-      </label>
-
-      <fieldset className="flex flex-col gap-2 rounded border border-zinc-200 p-3">
-        <legend className="px-1 text-xs font-medium uppercase tracking-wide text-zinc-500">
-          What you can do for them
-        </legend>
-        <label className="flex items-center gap-2 text-sm">
-          <input
-            type="checkbox"
-            checked={canManageAccountInfo}
-            onChange={(event: ChangeEvent<HTMLInputElement>) => setCanManageAccountInfo(event.target.checked)}
-          />
-          Manage their account info
-        </label>
-        <label className="flex items-center gap-2 text-sm">
-          <input
-            type="checkbox"
-            checked={canUploadDocuments}
-            onChange={(event: ChangeEvent<HTMLInputElement>) => setCanUploadDocuments(event.target.checked)}
-          />
-          Upload documents on their behalf
-        </label>
-        <label className="flex items-center gap-2 text-sm">
-          <input
-            type="checkbox"
-            checked={canMakePayments}
-            onChange={(event: ChangeEvent<HTMLInputElement>) => setCanMakePayments(event.target.checked)}
-          />
-          Make payments on their behalf
-        </label>
-        <label className="flex items-center gap-2 text-sm">
-          <input
-            type="checkbox"
-            checked={canRespondToVerification}
-            onChange={(event: ChangeEvent<HTMLInputElement>) => setCanRespondToVerification(event.target.checked)}
-          />
-          Respond to verification requests for them
-        </label>
+      <fieldset className="flex flex-col gap-3 rounded-[4px] border border-line bg-canvas p-4">
+        <legend className="px-1 text-sm font-medium text-ink">What you can do for them</legend>
+        {permissions.map(({ label, checked, set }) => (
+          <label key={label} className="flex items-start gap-3 text-sm text-ink">
+            <input
+              type="checkbox"
+              checked={checked}
+              onChange={(event: ChangeEvent<HTMLInputElement>) => set(event.target.checked)}
+              className={CHECKBOX_CLASS}
+            />
+            {label}
+          </label>
+        ))}
       </fieldset>
 
-      <div className="flex flex-col gap-1">
-        <label className="flex items-start gap-2 text-sm">
+      <div className="flex flex-col gap-2">
+        <label className="flex items-start gap-3 text-sm font-medium text-ink">
           <input
             type="checkbox"
             required
             checked={confirmsAdult}
             onChange={(event: ChangeEvent<HTMLInputElement>) => setConfirmsAdult(event.target.checked)}
-            className="mt-0.5"
+            aria-invalid={error("confirms_adult") ? true : undefined}
+            aria-describedby={error("confirms_adult") ? "member-confirms-adult-message" : undefined}
+            className={CHECKBOX_CLASS}
           />
           I confirm this person is 18 or older
         </label>
-        {fieldErrors.confirms_adult?.[0] && (
-          <span className="text-xs text-red-600">{fieldErrors.confirms_adult[0]}</span>
+        {error("confirms_adult") && (
+          <p id="member-confirms-adult-message" className="text-xs text-tone-red">
+            {error("confirms_adult")}
+          </p>
         )}
       </div>
 
-      {formError && <p className="text-sm text-red-600">{formError}</p>}
+      <FormError message={formError} />
 
-      <button
-        type="submit"
-        disabled={submitting}
-        className="rounded bg-zinc-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
-      >
-        {submitting ? "Adding…" : "Add family member"}
-      </button>
+      <div>
+        <Button type="submit" disabled={submitting}>
+          {submitting ? "Adding…" : "Add family member"}
+        </Button>
+      </div>
     </form>
   );
 }

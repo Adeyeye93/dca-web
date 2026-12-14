@@ -2,13 +2,12 @@
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
-import {
-  createRepatriationRequest,
-  REPATRIATION_REASON_LABELS,
-  type RepatriationReason,
-} from "@/lib/api/repatriation";
-import { isApiError, type ApiFieldErrors } from "@/lib/api/errors";
+import { createRepatriationRequest, REPATRIATION_REASON_LABELS, type RepatriationReason } from "@/lib/api/repatriation";
+import { formErrorsFrom, type ApiFieldErrors } from "@/lib/api/errors";
+import { PageBody, PageHeader } from "@/components/app/PageHeader";
+import { Card } from "@/components/app/Card";
+import { Button, ButtonLink } from "@/components/app/Button";
+import { Field, FormError, INPUT_CLASS, TEXTAREA_CLASS, fieldA11y } from "@/components/app/Form";
 
 const REASON_OPTIONS = Object.entries(REPATRIATION_REASON_LABELS) as [RepatriationReason, string][];
 
@@ -36,106 +35,90 @@ export default function NewRepatriationRequestPage() {
       });
       router.push(`/repatriation/${request.id}`);
     } catch (caught) {
-      if (isApiError(caught)) {
-        if (caught.kind === "field") {
-          setFieldErrors(caught.errors);
-        } else if (caught.kind === "detail") {
-          setFormError(caught.detail);
-        } else {
-          setFormError("Network error — check your connection and try again.");
-        }
-      } else {
-        setFormError("Something went wrong. Please try again.");
-      }
-    } finally {
+      const errors = formErrorsFrom(caught);
+      setFieldErrors(errors.fieldErrors);
+      setFormError(errors.formError);
       setSubmitting(false);
     }
   }
 
+  const error = (field: string) => fieldErrors[field]?.[0];
+
   return (
-    <main className="mx-auto flex max-w-lg flex-col gap-6 p-8">
-      <Link href="/repatriation" className="text-sm text-zinc-500 underline underline-offset-2">
-        ← All requests
-      </Link>
+    <>
+      <PageHeader
+        back={{ href: "/repatriation", label: "All requests" }}
+        title="Submit a repatriation request"
+        description="Tell us where you need to go and why. Our team will follow up with next steps."
+      />
+      <PageBody>
+        <Card className="max-w-[720px]">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <Field label="Destination country" htmlFor="destination_country" error={error("destination_country")}>
+                <input
+                  {...fieldA11y("destination_country", error("destination_country"))}
+                  required
+                  autoComplete="country-name"
+                  value={destinationCountry}
+                  onChange={(event: ChangeEvent<HTMLInputElement>) => setDestinationCountry(event.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </Field>
+              <Field label="Reason" htmlFor="reason" error={error("reason")}>
+                <select
+                  {...fieldA11y("reason", error("reason"))}
+                  value={reason}
+                  onChange={(event: ChangeEvent<HTMLSelectElement>) => setReason(event.target.value as RepatriationReason)}
+                  className={INPUT_CLASS}
+                >
+                  {REASON_OPTIONS.map(([value, label]) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+            </div>
 
-      <div>
-        <h1 className="text-lg font-medium">Submit a repatriation request</h1>
-        <p className="text-sm text-zinc-600">
-          Tell us where you need to go and why — our team will follow up with next steps.
-        </p>
-      </div>
-
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <label className="flex flex-col gap-1 text-sm">
-          Destination country
-          <input
-            required
-            value={destinationCountry}
-            onChange={(event: ChangeEvent<HTMLInputElement>) => setDestinationCountry(event.target.value)}
-            className="rounded border border-zinc-300 px-3 py-2"
-          />
-          {fieldErrors.destination_country?.[0] && (
-            <span className="text-xs text-red-600">{fieldErrors.destination_country[0]}</span>
-          )}
-        </label>
-
-        <label className="flex flex-col gap-1 text-sm">
-          Reason
-          <select
-            value={reason}
-            onChange={(event: ChangeEvent<HTMLSelectElement>) =>
-              setReason(event.target.value as RepatriationReason)
-            }
-            className="rounded border border-zinc-300 px-3 py-2"
-          >
-            {REASON_OPTIONS.map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
-          {fieldErrors.reason?.[0] && <span className="text-xs text-red-600">{fieldErrors.reason[0]}</span>}
-        </label>
-
-        {reason === "other" && (
-          <label className="flex flex-col gap-1 text-sm">
-            Please describe the reason
-            <textarea
-              required
-              value={reasonDetail}
-              onChange={(event: ChangeEvent<HTMLTextAreaElement>) => setReasonDetail(event.target.value)}
-              rows={3}
-              className="rounded border border-zinc-300 px-3 py-2"
-            />
-            {fieldErrors.reason_detail?.[0] && (
-              <span className="text-xs text-red-600">{fieldErrors.reason_detail[0]}</span>
+            {reason === "other" && (
+              <Field label="Please describe the reason" htmlFor="reason_detail" error={error("reason_detail")}>
+                <textarea
+                  {...fieldA11y("reason_detail", error("reason_detail"))}
+                  required
+                  rows={4}
+                  value={reasonDetail}
+                  onChange={(event: ChangeEvent<HTMLTextAreaElement>) => setReasonDetail(event.target.value)}
+                  className={TEXTAREA_CLASS}
+                />
+              </Field>
             )}
-          </label>
-        )}
 
-        <label className="flex flex-col gap-1 text-sm">
-          Target travel date <span className="text-zinc-400">(optional)</span>
-          <input
-            type="date"
-            value={travelTargetDate}
-            onChange={(event: ChangeEvent<HTMLInputElement>) => setTravelTargetDate(event.target.value)}
-            className="rounded border border-zinc-300 px-3 py-2"
-          />
-          {fieldErrors.travel_target_date?.[0] && (
-            <span className="text-xs text-red-600">{fieldErrors.travel_target_date[0]}</span>
-          )}
-        </label>
+            <div className="sm:max-w-[calc(50%-10px)]">
+              <Field label="Target travel date" htmlFor="travel_target_date" optional error={error("travel_target_date")}>
+                <input
+                  {...fieldA11y("travel_target_date", error("travel_target_date"))}
+                  type="date"
+                  value={travelTargetDate}
+                  onChange={(event: ChangeEvent<HTMLInputElement>) => setTravelTargetDate(event.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </Field>
+            </div>
 
-        {formError && <p className="text-sm text-red-600">{formError}</p>}
+            <FormError message={formError} />
 
-        <button
-          type="submit"
-          disabled={submitting}
-          className="rounded bg-zinc-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
-        >
-          {submitting ? "Submitting…" : "Submit request"}
-        </button>
-      </form>
-    </main>
+            <div className="flex flex-wrap gap-3">
+              <Button type="submit" disabled={submitting}>
+                {submitting ? "Submitting…" : "Submit request"}
+              </Button>
+              <ButtonLink href="/repatriation" variant="secondary">
+                Cancel
+              </ButtonLink>
+            </div>
+          </form>
+        </Card>
+      </PageBody>
+    </>
   );
 }
