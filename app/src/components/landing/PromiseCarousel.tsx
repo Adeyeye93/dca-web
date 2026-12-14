@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { DcaMark } from "./DcaMark";
+import { DcaMark } from "@/components/DcaMark";
 
 /**
  * DCA's own words, from its mission copy. This slot held customer

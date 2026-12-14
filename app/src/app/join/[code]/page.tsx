@@ -1,9 +1,9 @@
 "use client";
 
-import { use, useEffect, useState } from "react";
+import { use, useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Fraunces, Public_Sans } from "next/font/google";
+import { AuthShell, AuthUnderline } from "@/components/auth/AuthShell";
 import { useAuth } from "@/context/AuthContext";
 import {
   getAffiliatePreview,
@@ -12,18 +12,6 @@ import {
   type OrganizationPreview,
 } from "@/lib/api/organizations";
 import { describeApiError, isApiError } from "@/lib/api/errors";
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  variable: "--font-display",
-});
-
-const publicSans = Public_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-body",
-});
 
 type PageState =
   | { kind: "loading" }
@@ -95,192 +83,85 @@ export default function JoinPage({
       ? new URLSearchParams({ join: code, org: state.organization.name }).toString()
       : "";
 
+  const view = describeState(state, joinParams);
+
   return (
-    <div
-      className={`${fraunces.variable} ${publicSans.variable} flex min-h-screen flex-col items-center justify-center px-6 py-14`}
-      style={{ fontFamily: "var(--font-body)", backgroundColor: "#F7F4EE" }}
+    <AuthShell
+      eyebrow={view.eyebrow}
+      title={view.title}
+      subtitle={view.subtitle}
+      asideHeading={
+        <>
+          Wherever life takes you, your community comes <AuthUnderline>too.</AuthUnderline>
+        </>
+      }
+      asideText="Joining through an organization you belong to brings you into DCA's wider network of support, wherever you live."
     >
-      <Link href="/" className="mb-8 flex items-center gap-2">
-        <svg
-          width="30"
-          height="30"
-          viewBox="0 0 40 40"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          <circle cx="20" cy="20" r="17" stroke="#14333A" strokeWidth="1.5" />
-          <ellipse
-            cx="20"
-            cy="20"
-            rx="7.5"
-            ry="17"
-            stroke="#14333A"
-            strokeWidth="1.1"
-            opacity="0.6"
-          />
-          <line
-            x1="3"
-            y1="20"
-            x2="37"
-            y2="20"
-            stroke="#14333A"
-            strokeWidth="1.1"
-            opacity="0.6"
-          />
-        </svg>
-        <span
-          style={{
-            fontFamily: "var(--font-display)",
-            fontSize: "1.05rem",
-            fontWeight: 600,
-            color: "#14333A",
-          }}
-        >
-          Diaspora Care Alliance
-        </span>
-      </Link>
+      {view.body}
+    </AuthShell>
+  );
+}
 
-      <div
-        className="w-full max-w-sm rounded-[8px] border px-7 py-8 text-center"
-        style={{ borderColor: "#E0D8C3", backgroundColor: "#FFFFFF" }}
-      >
-        {(state.kind === "loading" || state.kind === "enrolling") && (
-          <p className="text-sm" style={{ color: "#4D5A5C" }}>
-            {state.kind === "enrolling"
-              ? "Joining the organization…"
-              : "Checking your invite…"}
-          </p>
-        )}
+interface StateView {
+  eyebrow: string;
+  title: string;
+  subtitle: ReactNode;
+  body?: ReactNode;
+}
 
-        {state.kind === "invalid" && (
-          <>
-            <h1
-              style={{
-                fontFamily: "var(--font-display)",
-                fontWeight: 600,
-                color: "#14333A",
-                fontSize: "1.4rem",
-              }}
-            >
-              This invite isn&apos;t valid
-            </h1>
-            <p className="mt-2 text-sm" style={{ color: "#4D5A5C" }}>
-              That link doesn&apos;t match an organization on DCA. Double-check the
-              QR code or link and try again.
-            </p>
-          </>
-        )}
-
-        {state.kind === "not_approved" && (
-          <>
-            <h1
-              style={{
-                fontFamily: "var(--font-display)",
-                fontWeight: 600,
-                color: "#14333A",
-                fontSize: "1.4rem",
-              }}
-            >
-              This organization is still being reviewed
-            </h1>
-            <p className="mt-2 text-sm" style={{ color: "#4D5A5C" }}>
-              It isn&apos;t accepting members through DCA just yet. Check back
-              soon, or contact the organization directly.
-            </p>
-          </>
-        )}
-
-        {state.kind === "error" && (
-          <>
-            <h1
-              style={{
-                fontFamily: "var(--font-display)",
-                fontWeight: 600,
-                color: "#14333A",
-                fontSize: "1.4rem",
-              }}
-            >
-              Something went wrong
-            </h1>
-            <p className="mt-2 text-sm" style={{ color: "#4D5A5C" }}>
-              {state.message}
-            </p>
-          </>
-        )}
-
-        {state.kind === "enroll_failed" && (
-          <>
-            <h1
-              style={{
-                fontFamily: "var(--font-display)",
-                fontWeight: 600,
-                color: "#14333A",
-                fontSize: "1.4rem",
-              }}
-            >
-              We couldn&apos;t complete that
-            </h1>
-            <p className="mt-2 text-sm" style={{ color: "#4D5A5C" }}>
-              {state.message}
-            </p>
-            <Link
-              href="/dashboard"
-              className="mt-5 inline-flex items-center justify-center rounded-[4px] px-4 py-2 text-sm font-semibold"
-              style={{ backgroundColor: "#C0823F", color: "#0E262B" }}
-            >
+function describeState(state: PageState, joinParams: string): StateView {
+  switch (state.kind) {
+    case "loading":
+      return { eyebrow: "Invitation", title: "Checking your invite\u2026", subtitle: "This only takes a moment." };
+    case "enrolling":
+      return { eyebrow: "Invitation", title: "Joining the organization\u2026", subtitle: "This only takes a moment." };
+    case "invalid":
+      return {
+        eyebrow: "Invitation",
+        title: "This invite isn\u2019t valid",
+        subtitle:
+          "That link doesn\u2019t match an organization on DCA. Double-check the QR code or link and try again.",
+      };
+    case "not_approved":
+      return {
+        eyebrow: "Invitation",
+        title: "This organization is still being reviewed",
+        subtitle:
+          "It isn\u2019t accepting members through DCA just yet. Check back soon, or contact the organization directly.",
+      };
+    case "error":
+      return { eyebrow: "Invitation", title: "Something went wrong", subtitle: state.message };
+    case "enroll_failed":
+      return {
+        eyebrow: "Invitation",
+        title: "We couldn\u2019t complete that",
+        subtitle: state.message,
+        body: (
+          <div className="auth-actions">
+            <Link href="/dashboard" className="auth-submit">
               Go to your dashboard
             </Link>
-          </>
-        )}
-
-        {state.kind === "preview" && (
+          </div>
+        ),
+      };
+    case "preview":
+      return {
+        eyebrow: "You\u2019re invited to join",
+        title: state.organization.name,
+        subtitle: formatOrganizationType(state.organization.org_type),
+        body: (
           <>
-            <p
-              className="text-xs font-semibold uppercase tracking-wide"
-              style={{ color: "#A06A30" }}
-            >
-              You&apos;re invited to join
-            </p>
-            <h1
-              className="mt-1"
-              style={{
-                fontFamily: "var(--font-display)",
-                fontWeight: 600,
-                color: "#14333A",
-                fontSize: "1.5rem",
-              }}
-            >
-              {state.organization.name}
-            </h1>
-            <p className="mt-1 text-sm" style={{ color: "#4D5A5C" }}>
-              {formatOrganizationType(state.organization.org_type)}
-            </p>
-            {state.organization.description && (
-              <p className="mt-3 text-sm" style={{ color: "#1E2A2C" }}>
-                {state.organization.description}
-              </p>
-            )}
-
-            <div className="mt-6 flex flex-col gap-3">
-              <Link
-                href={`/register?${joinParams}`}
-                className="inline-flex items-center justify-center rounded-[4px] px-4 py-2.5 text-sm font-semibold"
-                style={{ backgroundColor: "#C0823F", color: "#0E262B" }}
-              >
+            {state.organization.description && <p className="auth-body">{state.organization.description}</p>}
+            <div className="auth-actions">
+              <Link href={`/register?${joinParams}`} className="auth-submit">
                 Register and join
               </Link>
-              <Link
-                href={`/login?${joinParams}`}
-                className="inline-flex items-center justify-center rounded-[4px] border px-4 py-2.5 text-sm font-semibold"
-                style={{ borderColor: "#14333A", color: "#14333A" }}
-              >
+              <Link href={`/login?${joinParams}`} className="auth-secondary">
                 Log in and join
               </Link>
             </div>
           </>
-        )}
-      </div>
-    </div>
-  );
+        ),
+      };
+  }
 }

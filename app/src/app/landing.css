@@ -1,37 +1,15 @@
 /*
  * Landing page, from the "Travel Agency Landing Page UI" Figma design.
  * Desktop measurements follow the 1440px frame. Everything is scoped under
- * .lp-root so none of it leaks into the member app.
+ * .lp-root so none of it leaks into the member app. Colours come from
+ * src/styles/brand.css.
  */
 
 .lp-root {
-  --lp-ink: #181e4b;
-  --lp-heading: #14183e;
-  --lp-text: #5e6282;
-  --lp-muted: #84829a;
-  --lp-nav: #212832;
-  --lp-yellow: #f1a501;
-  --lp-coral: #df6951;
-  --lp-peach: #fff1da;
-  --lp-purple: #6246e5;
-  --lp-violet: #8a79df;
-  --lp-black: #080809;
-  --lp-card-title: #1e1d4c;
-  --lp-quote: #4e4e73;
-  --lp-plus: #e5e5e5;
-  --lp-plus-coral: #ff7152;
   --lp-container: 1144px;
-  --lp-shadow-soft:
-    0 100px 80px 0 rgba(0, 0, 0, 0.02), 0 64.815px 46.852px 0 rgba(0, 0, 0, 0.02),
-    0 38.519px 25.481px 0 rgba(0, 0, 0, 0.01), 0 20px 13px 0 rgba(0, 0, 0, 0.01),
-    0 8.148px 6.519px 0 rgba(0, 0, 0, 0.01), 0 1.852px 3.148px 0 rgba(0, 0, 0, 0);
 
   position: relative;
-  flex: 1;
   overflow-x: clip;
-  background: #ffffff;
-  color: var(--lp-text);
-  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -51,13 +29,6 @@
     background-color 150ms ease,
     box-shadow 150ms ease,
     transform 150ms ease;
-}
-
-.lp-root a:focus-visible,
-.lp-root button:focus-visible {
-  outline: 3px solid var(--lp-purple);
-  outline-offset: 3px;
-  border-radius: 6px;
 }
 
 .lp-container {
@@ -81,7 +52,7 @@
   z-index: 50;
   padding: 10px 16px;
   border-radius: 8px;
-  background: var(--lp-ink);
+  background: var(--brand-ink);
   color: #ffffff;
   font-weight: 600;
 }
@@ -97,7 +68,7 @@
 .lp-eyebrow {
   font-weight: 600;
   font-size: 18px;
-  color: var(--lp-text);
+  color: var(--brand-text);
 }
 
 .lp-eyebrow-upper {
@@ -110,7 +81,7 @@
   font-weight: 700;
   font-size: 50px;
   line-height: 1.3;
-  color: var(--lp-heading);
+  color: var(--brand-heading);
 }
 
 /* Decorative "+" grids */
@@ -121,17 +92,17 @@
   grid-auto-rows: 35px;
   font-size: 22px;
   line-height: 26px;
-  color: var(--lp-plus);
+  color: var(--brand-plus);
   pointer-events: none;
   user-select: none;
 }
 
 .lp-plus .is-coral {
-  color: var(--lp-plus-coral);
+  color: var(--brand-plus-coral);
 }
 
 .lp-plus .is-purple {
-  color: var(--lp-purple);
+  color: var(--brand-purple);
 }
 
 /* ---------- Header ---------- */
@@ -172,7 +143,7 @@
   font-family: var(--font-volkhov), Georgia, serif;
   font-weight: 700;
   font-size: 20px;
-  color: var(--lp-ink);
+  color: var(--brand-ink);
   white-space: nowrap;
 }
 
@@ -183,7 +154,7 @@
   width: 44px;
   height: 44px;
   border-radius: 10px;
-  color: var(--lp-nav);
+  color: var(--brand-nav);
 }
 
 .lp-nav-menu {
@@ -202,12 +173,12 @@
 .lp-nav-link {
   font-weight: 500;
   font-size: 17px;
-  color: var(--lp-nav);
+  color: var(--brand-nav);
   white-space: nowrap;
 }
 
 .lp-nav-link:hover {
-  color: var(--lp-coral);
+  color: var(--brand-coral);
 }
 
 .lp-nav-signup {
@@ -215,16 +186,16 @@
   align-items: center;
   height: 40px;
   padding: 0 21px;
-  border: 1px solid var(--lp-nav);
+  border: 1px solid var(--brand-nav);
   border-radius: 5px;
   font-weight: 500;
   font-size: 17px;
-  color: var(--lp-nav);
+  color: var(--brand-nav);
   white-space: nowrap;
 }
 
 .lp-nav-signup:hover {
-  background: var(--lp-nav);
+  background: var(--brand-nav);
   color: #ffffff;
 }
 
@@ -253,7 +224,7 @@
   font-weight: 700;
   font-size: 20px;
   line-height: 30px;
-  color: var(--lp-coral);
+  color: var(--brand-coral);
   text-transform: uppercase;
 }
 
@@ -266,7 +237,7 @@
   font-size: 84px;
   line-height: 89px;
   letter-spacing: -0.04em;
-  color: var(--lp-ink);
+  color: var(--brand-ink);
 }
 
 .lp-underlined {
@@ -292,7 +263,7 @@
   font-weight: 500;
   font-size: 16px;
   line-height: 30px;
-  color: var(--lp-text);
+  color: var(--brand-text);
 }
 
 .lp-hero-actions {
@@ -311,7 +282,7 @@
   height: 60px;
   padding: 0 28px;
   border-radius: 10px;
-  background: var(--lp-yellow);
+  background: var(--brand-yellow);
   box-shadow: 0 20px 35px 0 rgba(241, 165, 1, 0.15);
   font-weight: 500;
   font-size: 18px;
@@ -319,7 +290,7 @@
 }
 
 .lp-btn-primary:hover {
-  background: #d99400;
+  background: var(--brand-yellow-dark);
 }
 
 .lp-hero-secondary {
@@ -337,13 +308,13 @@
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: var(--lp-coral);
+  background: var(--brand-coral);
   box-shadow: 0 15px 30px rgba(223, 105, 81, 0.3);
   color: #ffffff;
 }
 
 .lp-hero-secondary:hover {
-  color: var(--lp-coral);
+  color: var(--brand-coral);
 }
 
 .lp-hero-secondary:hover .lp-round-btn {
@@ -447,7 +418,7 @@
   width: 100px;
   height: 100px;
   border-radius: 30px 0 10px 0;
-  background: var(--lp-coral);
+  background: var(--brand-coral);
   opacity: 0;
   transition: opacity 200ms ease;
 }
@@ -455,7 +426,7 @@
 .lp-benefit.is-featured,
 .lp-benefit:focus-within {
   background: #ffffff;
-  box-shadow: var(--lp-shadow-soft);
+  box-shadow: var(--brand-shadow-soft);
 }
 
 .lp-benefit.is-featured::before,
@@ -466,7 +437,7 @@
 @media (hover: hover) {
   .lp-benefit:hover {
     background: #ffffff;
-    box-shadow: var(--lp-shadow-soft);
+    box-shadow: var(--brand-shadow-soft);
   }
 
   .lp-benefit:hover::before {
@@ -490,7 +461,7 @@
   width: 86px;
   height: 80px;
   margin: 0 auto 26px;
-  color: var(--lp-ink);
+  color: var(--brand-ink);
 }
 
 .lp-benefit-icon svg {
@@ -505,7 +476,7 @@
   width: 50px;
   height: 49px;
   border-radius: 18px 5px 10px 5px;
-  background: var(--lp-peach);
+  background: var(--brand-peach);
 }
 
 .lp-benefit-title {
@@ -513,7 +484,7 @@
   font-weight: 600;
   font-size: 20px;
   line-height: 27px;
-  color: var(--lp-card-title);
+  color: var(--brand-card-title);
 }
 
 .lp-benefit-desc {
@@ -522,7 +493,7 @@
   font-weight: 500;
   font-size: 16px;
   line-height: 26px;
-  color: var(--lp-text);
+  color: var(--brand-text);
 }
 
 /* ---------- Places (the design's "destinations") ---------- */
@@ -562,7 +533,7 @@
   overflow: hidden;
   border-radius: 24px;
   background: #ffffff;
-  box-shadow: var(--lp-shadow-soft);
+  box-shadow: var(--brand-shadow-soft);
 }
 
 .lp-place-photo {
@@ -587,7 +558,7 @@
   font-weight: 500;
   font-size: 18px;
   line-height: 1.245;
-  color: var(--lp-text);
+  color: var(--brand-text);
 }
 
 .lp-place-meta,
@@ -598,7 +569,7 @@
   font-weight: 500;
   font-size: 16px;
   line-height: 1.245;
-  color: var(--lp-text);
+  color: var(--brand-text);
 }
 
 .lp-place-meta {
@@ -606,7 +577,7 @@
 }
 
 .lp-place-home {
-  background: var(--lp-peach);
+  background: var(--brand-peach);
 }
 
 .lp-place-regions {
@@ -618,7 +589,7 @@
 
 .lp-place-regions li {
   font-size: 18px;
-  color: var(--lp-ink);
+  color: var(--brand-ink);
 }
 
 /* ---------- Steps (the design's "book a trip") ---------- */
@@ -665,7 +636,7 @@
   font-weight: 700;
   font-size: 16px;
   line-height: 1.245;
-  color: var(--lp-text);
+  color: var(--brand-text);
 }
 
 .lp-step-desc {
@@ -673,7 +644,7 @@
   margin-top: 4px;
   font-size: 16px;
   line-height: 1.245;
-  color: var(--lp-text);
+  color: var(--brand-text);
 }
 
 /* The product illustration is a fixed-size picture, scaled with zoom on small screens. */
@@ -705,7 +676,7 @@
   height: 400px;
   border-radius: 26px;
   background: #ffffff;
-  box-shadow: var(--lp-shadow-soft);
+  box-shadow: var(--brand-shadow-soft);
 }
 
 .lp-mockup-photo {
@@ -726,7 +697,7 @@
   font-size: 18px;
   line-height: 1.245;
   letter-spacing: 0.27px;
-  color: var(--lp-black);
+  color: var(--brand-black);
 }
 
 .lp-mockup-meta {
@@ -740,7 +711,7 @@
   font-size: 16px;
   line-height: 1.245;
   letter-spacing: -0.08px;
-  color: var(--lp-muted);
+  color: var(--brand-muted);
 }
 
 .lp-mockup-divider {
@@ -806,7 +777,7 @@
   font-size: 16px;
   line-height: 1.245;
   letter-spacing: -0.32px;
-  color: var(--lp-muted);
+  color: var(--brand-muted);
 }
 
 .lp-mockup-building {
@@ -831,7 +802,7 @@
   height: 129px;
   border-radius: 18px;
   background: #ffffff;
-  box-shadow: var(--lp-shadow-soft);
+  box-shadow: var(--brand-shadow-soft);
 }
 
 .lp-mockup-thumb {
@@ -879,7 +850,7 @@
   top: 16px;
   font-size: 14px;
   letter-spacing: -0.49px;
-  color: var(--lp-muted);
+  color: var(--brand-muted);
 }
 
 .lp-mockup-status-title {
@@ -887,7 +858,7 @@
   top: 39px;
   font-size: 18px;
   letter-spacing: -0.27px;
-  color: var(--lp-black);
+  color: var(--brand-black);
 }
 
 .lp-mockup-progress-text {
@@ -895,11 +866,11 @@
   top: 75px;
   font-size: 14px;
   letter-spacing: -0.77px;
-  color: var(--lp-black);
+  color: var(--brand-black);
 }
 
 .lp-mockup-progress-text span {
-  color: var(--lp-violet);
+  color: var(--brand-violet);
 }
 
 .lp-mockup-progress {
@@ -917,7 +888,7 @@
   width: 73px;
   height: 100%;
   border-radius: 30px;
-  background: var(--lp-violet);
+  background: var(--brand-violet);
 }
 
 /* ---------- Promise (the design's "testimonials") ---------- */
@@ -951,7 +922,7 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--lp-plus);
+  background: var(--brand-plus);
   cursor: pointer;
 }
 
@@ -995,7 +966,7 @@
   padding: 28px 34px 30px;
   border-radius: 10px;
   background: #ffffff;
-  box-shadow: var(--lp-shadow-soft);
+  box-shadow: var(--brand-shadow-soft);
 }
 
 .lp-promise-avatar {
@@ -1018,7 +989,7 @@
   font-weight: 500;
   font-size: 16px;
   line-height: 32px;
-  color: var(--lp-text);
+  color: var(--brand-text);
 }
 
 .lp-promise-front figcaption {
@@ -1031,13 +1002,13 @@
 .lp-promise-name {
   font-weight: 600;
   font-size: 18px;
-  color: var(--lp-text);
+  color: var(--brand-text);
 }
 
 .lp-promise-role {
   font-weight: 500;
   font-size: 14px;
-  color: var(--lp-text);
+  color: var(--brand-text);
 }
 
 .lp-promise-back .lp-promise-role {
@@ -1106,8 +1077,8 @@
 
 .lp-partner-list li.is-featured {
   background: #ffffff;
-  box-shadow: var(--lp-shadow-soft);
-  color: var(--lp-ink);
+  box-shadow: var(--brand-shadow-soft);
+  color: var(--brand-ink);
 }
 
 /* ---------- Join call to action (the design's "subscribe") ---------- */
@@ -1172,7 +1143,7 @@
   font-weight: 600;
   font-size: 33px;
   line-height: 54px;
-  color: var(--lp-text);
+  color: var(--brand-text);
 }
 
 .lp-cta-actions {
@@ -1213,7 +1184,7 @@
 }
 
 .lp-btn-white:hover {
-  color: var(--lp-coral);
+  color: var(--brand-coral);
 }
 
 .lp-cta-badge {
@@ -1260,7 +1231,7 @@
   font-weight: 500;
   font-size: 44px;
   line-height: 66px;
-  color: var(--lp-ink);
+  color: var(--brand-ink);
 }
 
 .lp-footer-tagline {
@@ -1269,7 +1240,7 @@
   font-weight: 500;
   font-size: 13px;
   line-height: 1.245;
-  color: var(--lp-text);
+  color: var(--brand-text);
 }
 
 .lp-footer-cols {
@@ -1282,7 +1253,7 @@
   font-weight: 700;
   font-size: 21px;
   line-height: 1.245;
-  color: var(--lp-black);
+  color: var(--brand-black);
 }
 
 .lp-footer-cols ul {
@@ -1296,11 +1267,11 @@
   font-weight: 500;
   font-size: 18px;
   line-height: 1.245;
-  color: var(--lp-text);
+  color: var(--brand-text);
 }
 
 .lp-footer-cols a:hover {
-  color: var(--lp-coral);
+  color: var(--brand-coral);
 }
 
 .lp-footer-copy {
@@ -1311,7 +1282,7 @@
   font-size: 14px;
   line-height: 1.245;
   text-align: center;
-  color: var(--lp-text);
+  color: var(--brand-text);
 }
 
 /* ---------- Smaller screens ---------- */
