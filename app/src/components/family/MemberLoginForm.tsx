@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useTranslations } from "next-intl";
 import { DateOfBirthInput } from "@/components/DateOfBirthInput";
 import { Button } from "@/components/app/Button";
 import { CHECKBOX_CLASS, Field, FormError, INPUT_CLASS, fieldA11y } from "@/components/app/Form";
@@ -24,6 +25,7 @@ interface MemberLoginFormProps {
 
 /** A family member with their own login: adults 18+ only. */
 export function MemberLoginForm({ initial, onCreated, onSwitchToDependent }: MemberLoginFormProps) {
+  const t = useTranslations("Family.memberForm");
   const [firstName, setFirstName] = useState(initial?.first_name ?? "");
   const [lastName, setLastName] = useState(initial?.last_name ?? "");
   const [dateOfBirth, setDateOfBirth] = useState(initial?.date_of_birth ?? "");
@@ -78,16 +80,16 @@ export function MemberLoginForm({ initial, onCreated, onSwitchToDependent }: Mem
 
   const error = (field: string) => fieldErrors[field]?.[0];
   const permissions = [
-    { label: "Manage their account info", checked: canManageAccountInfo, set: setCanManageAccountInfo },
-    { label: "Upload documents on their behalf", checked: canUploadDocuments, set: setCanUploadDocuments },
-    { label: "Make payments on their behalf", checked: canMakePayments, set: setCanMakePayments },
-    { label: "Respond to verification requests for them", checked: canRespondToVerification, set: setCanRespondToVerification },
+    { label: t("permissionManage"), checked: canManageAccountInfo, set: setCanManageAccountInfo },
+    { label: t("permissionUpload"), checked: canUploadDocuments, set: setCanUploadDocuments },
+    { label: t("permissionPay"), checked: canMakePayments, set: setCanMakePayments },
+    { label: t("permissionVerify"), checked: canRespondToVerification, set: setCanRespondToVerification },
   ];
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <Field label="First name" htmlFor="member-first-name" error={error("first_name")}>
+        <Field label={t("firstName")} htmlFor="member-first-name" error={error("first_name")}>
           <input
             {...fieldA11y("member-first-name", error("first_name"))}
             autoComplete="off"
@@ -96,7 +98,7 @@ export function MemberLoginForm({ initial, onCreated, onSwitchToDependent }: Mem
             className={INPUT_CLASS}
           />
         </Field>
-        <Field label="Last name" htmlFor="member-last-name" error={error("last_name")}>
+        <Field label={t("lastName")} htmlFor="member-last-name" error={error("last_name")}>
           <input
             {...fieldA11y("member-last-name", error("last_name"))}
             autoComplete="off"
@@ -109,10 +111,10 @@ export function MemberLoginForm({ initial, onCreated, onSwitchToDependent }: Mem
 
       <div className="flex flex-col gap-3">
         <Field
-          label="Date of birth"
+          label={t("dateOfBirth")}
           htmlFor="member-date-of-birth"
           error={dateOfBirthError}
-          hint={isMinor ? "Under-18s can't have a login. Add them as a dependent instead." : undefined}
+          hint={isMinor ? t("minorHint") : undefined}
         >
           <DateOfBirthInput
             {...fieldA11y("member-date-of-birth", dateOfBirthError, isMinor)}
@@ -128,17 +130,18 @@ export function MemberLoginForm({ initial, onCreated, onSwitchToDependent }: Mem
               variant="secondary"
               onClick={() => onSwitchToDependent({ first_name: firstName, last_name: lastName, date_of_birth: dateOfBirth })}
             >
-              Add {firstName.trim() || "them"} as a dependent
+              {t("addAsDependent", { name: firstName.trim() || t("them") })}
             </Button>
           </div>
         )}
       </div>
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <Field label="Email" htmlFor="member-email" error={error("email")}>
+        <Field label={t("email")} htmlFor="member-email" error={error("email")}>
           <input
             {...fieldA11y("member-email", error("email"))}
             type="email"
+            dir="ltr"
             required
             autoComplete="off"
             value={email}
@@ -147,14 +150,15 @@ export function MemberLoginForm({ initial, onCreated, onSwitchToDependent }: Mem
           />
         </Field>
         <Field
-          label="Password"
+          label={t("password")}
           htmlFor="member-password"
           error={error("password")}
-          hint="They can change this themselves after logging in for the first time."
+          hint={t("passwordHint")}
         >
           <input
             {...fieldA11y("member-password", error("password"), true)}
             type="password"
+            dir="ltr"
             required
             autoComplete="new-password"
             value={password}
@@ -165,7 +169,7 @@ export function MemberLoginForm({ initial, onCreated, onSwitchToDependent }: Mem
       </div>
 
       <fieldset className="flex flex-col gap-3 rounded-[4px] border border-line bg-canvas p-4">
-        <legend className="px-1 text-sm font-medium text-ink">What you can do for them</legend>
+        <legend className="px-1 text-sm font-medium text-ink">{t("permissions")}</legend>
         {permissions.map(({ label, checked, set }) => (
           <label key={label} className="flex items-start gap-3 text-sm text-ink">
             <input
@@ -190,7 +194,7 @@ export function MemberLoginForm({ initial, onCreated, onSwitchToDependent }: Mem
             aria-describedby={error("confirms_adult") ? "member-confirms-adult-message" : undefined}
             className={CHECKBOX_CLASS}
           />
-          I confirm this person is 18 or older
+          {t("confirmAdult")}
         </label>
         {error("confirms_adult") && (
           <p id="member-confirms-adult-message" className="text-xs text-tone-red">
@@ -203,7 +207,7 @@ export function MemberLoginForm({ initial, onCreated, onSwitchToDependent }: Mem
 
       <div>
         <Button type="submit" disabled={submitting}>
-          {submitting ? "Adding…" : "Add family member"}
+          {submitting ? t("submitting") : t("submit")}
         </Button>
       </div>
     </form>

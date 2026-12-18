@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { DcaMark } from "@/components/DcaMark";
 
 /**
@@ -8,24 +9,10 @@ import { DcaMark } from "@/components/DcaMark";
  * testimonials in the source design. Until real member stories (with
  * consent) exist, it shows what DCA commits to, clearly attributed to DCA.
  */
-const STATEMENTS = [
-  {
-    quote: "Migration changes where we live. It doesn’t change who we’re responsible to.",
-    label: "Our mission",
-  },
-  {
-    quote:
-      "The people and places that shaped us don’t stop needing us when we cross a border.",
-    label: "What we believe",
-  },
-  {
-    quote:
-      "However far the distance, we keep the thread between members and home intact, with real people and organizations on both ends.",
-    label: "How we work",
-  },
-];
+const STATEMENTS = ["mission", "belief", "work"] as const;
 
 export function PromiseCarousel() {
+  const t = useTranslations("Landing.promise");
   const [index, setIndex] = useState(0);
   const current = STATEMENTS[index];
   const next = STATEMENTS[(index + 1) % STATEMENTS.length];
@@ -34,19 +21,17 @@ export function PromiseCarousel() {
   return (
     <div className="lp-container lp-promise">
       <div className="lp-promise-copy">
-        <p className="lp-eyebrow lp-eyebrow-upper">Why we exist</p>
+        <p className="lp-eyebrow lp-eyebrow-upper">{t("eyebrow")}</p>
         <h2 id="promise-heading" className="lp-h2">
-          Our promise
-          <br />
-          to members.
+          {t.rich("title", { br: () => <br /> })}
         </h2>
-        <div className="lp-dots" role="group" aria-label="Choose a statement">
+        <div className="lp-dots" role="group" aria-label={t("choose")}>
           {STATEMENTS.map((statement, dotIndex) => (
             <button
-              key={statement.label}
+              key={statement}
               type="button"
               className="lp-dot"
-              aria-label={statement.label}
+              aria-label={t(`statements.${statement}.label`)}
               aria-pressed={dotIndex === index}
               onClick={() => setIndex(dotIndex)}
             />
@@ -57,9 +42,9 @@ export function PromiseCarousel() {
       <div className="lp-promise-stage">
         {/* The next statement peeks out from behind, as in the design. */}
         <div className="lp-promise-back" aria-hidden="true">
-          <p className="lp-promise-back-quote">&ldquo;{next.quote}&rdquo;</p>
-          <p className="lp-promise-name">Diaspora Care Alliance</p>
-          <p className="lp-promise-role">{next.label}</p>
+          <p className="lp-promise-back-quote">{t("quoted", { quote: t(`statements.${next}.quote`) })}</p>
+          <p className="lp-promise-name">{t("organization")}</p>
+          <p className="lp-promise-role">{t(`statements.${next}.label`)}</p>
         </div>
 
         <figure className="lp-promise-front" aria-live="polite">
@@ -67,11 +52,11 @@ export function PromiseCarousel() {
             <DcaMark size={40} />
           </span>
           <blockquote className="lp-promise-quote">
-            <p>&ldquo;{current.quote}&rdquo;</p>
+            <p>{t("quoted", { quote: t(`statements.${current}.quote`) })}</p>
           </blockquote>
           <figcaption>
-            <span className="lp-promise-name">Diaspora Care Alliance</span>
-            <span className="lp-promise-role">{current.label}</span>
+            <span className="lp-promise-name">{t("organization")}</span>
+            <span className="lp-promise-role">{t(`statements.${current}.label`)}</span>
           </figcaption>
         </figure>
 
@@ -79,7 +64,7 @@ export function PromiseCarousel() {
           <button
             type="button"
             className="lp-arrow"
-            aria-label="Previous statement"
+            aria-label={t("previous")}
             disabled={index === 0}
             onClick={() => setIndex((value) => Math.max(0, value - 1))}
           >
@@ -90,7 +75,7 @@ export function PromiseCarousel() {
           <button
             type="button"
             className="lp-arrow"
-            aria-label="Next statement"
+            aria-label={t("next")}
             disabled={index === last}
             onClick={() => setIndex((value) => Math.min(last, value + 1))}
           >

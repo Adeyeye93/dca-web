@@ -1,4 +1,5 @@
 import { ButtonLink } from "@/components/app/Button";
+import { useTranslations } from "next-intl";
 import { Notice } from "@/components/app/Notice";
 
 /**
@@ -6,17 +7,18 @@ import { Notice } from "@/components/app/Notice";
  * file. /accounts/me/ lets them set it once.
  */
 export function DateOfBirthPrompt() {
+  const t = useTranslations("Dashboard.dateOfBirth");
   return (
     <Notice
       tone="orange"
-      title="Please add your date of birth"
+      title={t("title")}
       action={
         <ButtonLink href="/account/date-of-birth" variant="secondary">
-          Add date of birth
+          {t("action")}
         </ButtonLink>
       }
     >
-      DCA logins are for adults 18 or older, and we don&apos;t have yours on file yet.
+      {t("text")}
     </Notice>
   );
 }

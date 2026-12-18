@@ -1,0 +1,768 @@
+{
+  "Metadata": {
+    "title": "Diaspora Care Alliance",
+    "description": "Diaspora Care Alliance relie les membres de la diaspora entre eux, à leurs nouvelles communautés, ainsi qu’aux familles et aux communautés qu’ils continuent de soutenir par-delà les frontières."
+  },
+  "Common": {
+    "loading": "Chargement…",
+    "cancel": "Annuler",
+    "language": "Langue",
+    "opensInNewTab": "(s’ouvre dans un nouvel onglet)",
+    "notGiven": "Non renseigné",
+    "optional": "(facultatif)"
+  },
+  "Errors": {
+    "network": "Erreur réseau. Vérifiez votre connexion et réessayez.",
+    "generic": "Une erreur s’est produite. Veuillez réessayer.",
+    "checkForm": "Veuillez vérifier le formulaire et réessayer."
+  },
+  "Landing": {
+    "skip": "Aller au contenu principal",
+    "nav": {
+      "label": "Principal",
+      "home": "Accueil de Diaspora Care Alliance",
+      "brand": "Diaspora Care Alliance",
+      "menu": "Menu",
+      "benefits": "Avantages",
+      "community": "Réseau",
+      "howItWorks": "Étapes",
+      "promise": "Engagement",
+      "login": "Connexion",
+      "signUp": "S’inscrire"
+    },
+    "hero": {
+      "tagline": "Une seule communauté, où que vous soyez",
+      "title": "Où que la vie<br></br> nous mène, nous<br></br> restons <underline>liés</underline>",
+      "description": "DCA rassemble les membres de la diaspora : entre eux, avec les communautés qu’ils ont rejointes, et avec les familles et les pays d’origine qu’ils continuent de soutenir.",
+      "join": "Rejoindre DCA",
+      "howItWorks": "Comment ça marche"
+    },
+    "benefits": {
+      "eyebrow": "Adhésion",
+      "title": "Un soutien qui vous suit",
+      "items": {
+        "humanitarian": {
+          "title": "Soutien humanitaire",
+          "description": "Une aide directe et un suivi de dossier pour les membres confrontés à une urgence, à un deuil ou à des difficultés."
+        },
+        "repatriation": {
+          "title": "Aide au rapatriement",
+          "description": "Des conseils et un soutien logistique pour les membres et les familles qui rentrent au pays, y compris dans des circonstances difficiles."
+        },
+        "concierge": {
+          "title": "Services de conciergerie",
+          "description": "Un interlocuteur personnel pour les membres face à des systèmes, des démarches ou des besoins quotidiens qu’ils ne connaissent pas encore."
+        },
+        "education": {
+          "title": "Formation des immigrants",
+          "description": "Des cours et des ressources pratiques pour s’installer, comprendre le fonctionnement local et construire une nouvelle vie."
+        },
+        "career": {
+          "title": "Emploi et réinstallation",
+          "description": "Des conseils pour l’emploi et des ressources de réinstallation pour les membres qui reprennent pied dans un nouveau pays."
+        },
+        "advocacy": {
+          "title": "Plaidoyer et communauté",
+          "description": "Une voix collective sur les questions qui touchent les communautés de la diaspora, et un vrai lien avec ceux qui vivent la même expérience."
+        },
+        "solidarity": {
+          "title": "Programme Solidarité Vie",
+          "description": "Un réseau de soutien permanent sur lequel les membres et leurs familles peuvent compter lors des grandes étapes et des épreuves de la vie."
+        }
+      }
+    },
+    "places": {
+      "eyebrow": "Notre réseau",
+      "title": "Une communauté qui voyage avec vous",
+      "europe": "Europe",
+      "unitedKingdom": "Royaume-Uni",
+      "membersAndPartners": "Membres et partenaires",
+      "romeAlt": "Le Colisée à Rome",
+      "londonAlt": "Big Ben et le palais de Westminster à Londres",
+      "home": "Là où vous vous sentez chez vous",
+      "moreRegions": "{count, plural, one {# autre région} other {# autres régions}}",
+      "regions": {
+        "us": "États-Unis",
+        "canada": "Canada",
+        "australia": "Australie",
+        "japan": "Japon",
+        "origin": "Pays d’origine"
+      }
+    },
+    "steps": {
+      "eyebrow": "Pour commencer",
+      "title": "Rejoignez notre communauté<br></br>en 3 étapes simples",
+      "items": {
+        "account": {
+          "title": "Créez votre compte",
+          "description": "Inscrivez-vous avec votre nom, votre e-mail et votre date de naissance. Les comptes DCA sont réservés aux adultes de 18 ans ou plus."
+        },
+        "family": {
+          "title": "Ajoutez votre famille",
+          "description": "Ajoutez les adultes avec leur propre compte, et les enfants comme personnes à charge. Les personnes à charge n’ont pas besoin de compte."
+        },
+        "support": {
+          "title": "Obtenez de l’aide quand vous en avez besoin",
+          "description": "Demandez une aide humanitaire, de conciergerie ou de rapatriement depuis votre tableau de bord, et suivez chaque demande."
+        }
+      },
+      "illustration": "Illustration : un compte familial avec trois adultes et deux personnes à charge, et une demande de conciergerie terminée à 40 %",
+      "mockup": {
+        "familyAccount": "Compte familial",
+        "adults": "3 adultes",
+        "dependents": "2 personnes à charge",
+        "people": "5 personnes dans votre famille",
+        "ongoing": "En cours",
+        "conciergeRequest": "Demande de conciergerie",
+        "completed": "<pct>40 %</pct> terminé"
+      }
+    },
+    "promise": {
+      "eyebrow": "Notre raison d’être",
+      "title": "Notre engagement<br></br>envers nos membres.",
+      "choose": "Choisir une citation",
+      "organization": "Diaspora Care Alliance",
+      "previous": "Citation précédente",
+      "next": "Citation suivante",
+      "quoted": "« {quote} »",
+      "statements": {
+        "mission": {
+          "quote": "La migration change l’endroit où nous vivons. Elle ne change pas ceux envers qui nous avons des responsabilités.",
+          "label": "Notre mission"
+        },
+        "belief": {
+          "quote": "Les personnes et les lieux qui nous ont façonnés ne cessent pas d’avoir besoin de nous quand nous passons une frontière.",
+          "label": "Ce que nous croyons"
+        },
+        "work": {
+          "quote": "Quelle que soit la distance, nous préservons le lien entre les membres et leur pays d’origine, avec de vraies personnes et de vraies organisations des deux côtés.",
+          "label": "Notre façon de travailler"
+        }
+      }
+    },
+    "partners": {
+      "title": "À nos côtés",
+      "types": {
+        "community": "Organisations communautaires",
+        "service": "Prestataires de services",
+        "humanitarian": "Organisations humanitaires"
+      }
+    },
+    "cta": {
+      "title": "Une communauté devient plus forte quand l’entraide s’organise.<br></br> Rejoignez un réseau où chacun veille sur les autres.",
+      "join": "Rejoindre DCA",
+      "haveAccount": "J’ai déjà un compte"
+    },
+    "footer": {
+      "label": "Pied de page",
+      "tagline": "Diaspora Care Alliance. Un soutien qui vous suit, où que la vie vous mène.",
+      "membership": "Adhésion",
+      "benefits": "Avantages",
+      "howItWorks": "Comment ça marche",
+      "join": "Rejoindre DCA",
+      "community": "Communauté",
+      "where": "Où nous sommes",
+      "promise": "Notre engagement",
+      "partners": "Partenaires",
+      "members": "Membres",
+      "signIn": "Se connecter",
+      "createAccount": "Créer un compte",
+      "copyright": "© {year} Diaspora Care Alliance. Tous droits réservés."
+    }
+  },
+  "Auth": {
+    "brand": "Diaspora Care Alliance",
+    "login": {
+      "eyebrow": "Bon retour parmi nous",
+      "title": "Connexion",
+      "subtitle": "Saisissez vos informations pour continuer.",
+      "asideHeading": "Heureux de vous <underline>revoir.</underline>",
+      "asideText": "Connectez-vous pour suivre vos dossiers, vos avantages de membre et la communauté qui veille toujours sur le pays.",
+      "passwordChanged": "Mot de passe modifié. Veuillez vous reconnecter.",
+      "joinNotice": "En vous connectant, vous rejoindrez aussi <strong>{organization}</strong>.",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "submit": "Se connecter",
+      "submitting": "Connexion…",
+      "needAccount": "Pas encore de compte ?",
+      "register": "S’inscrire"
+    },
+    "register": {
+      "eyebrow": "Rejoindre DCA",
+      "title": "Créez votre compte",
+      "subtitle": "Créez votre adhésion pour accéder au soutien de DCA.",
+      "asideHeading": "Où que la vie vous mène, votre communauté vous <underline>accompagne.</underline>",
+      "asideText": "Rejoignez un réseau conçu pour les membres qui s’installent dans un nouveau pays tout en restant liés aux personnes et aux responsabilités qui comptent au pays d’origine.",
+      "joinNotice": "En vous inscrivant, vous rejoindrez aussi <strong>{organization}</strong>.",
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "dateOfBirth": "Date de naissance",
+      "dateOfBirthHint": "Vous devez avoir 18 ans ou plus pour rejoindre DCA. Une fois votre compte créé, vous pourrez ajouter des enfants à votre famille.",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "submit": "Créer un compte",
+      "submitting": "Création du compte…",
+      "haveAccount": "Vous avez déjà un compte ?",
+      "signIn": "Se connecter"
+    },
+    "join": {
+      "invitation": "Invitation",
+      "checking": "Vérification de votre invitation…",
+      "joining": "Adhésion à l’organisation…",
+      "moment": "Cela ne prend qu’un instant.",
+      "invalidTitle": "Cette invitation n’est pas valide",
+      "invalidText": "Ce lien ne correspond à aucune organisation sur DCA. Vérifiez le QR code ou le lien et réessayez.",
+      "reviewTitle": "Cette organisation est encore en cours d’examen",
+      "reviewText": "Elle n’accepte pas encore de membres via DCA. Revenez bientôt, ou contactez directement l’organisation.",
+      "errorTitle": "Une erreur s’est produite",
+      "failedTitle": "Nous n’avons pas pu aller au bout",
+      "goToDashboard": "Aller à votre tableau de bord",
+      "invited": "On vous invite à rejoindre",
+      "registerAndJoin": "S’inscrire et rejoindre",
+      "loginAndJoin": "Se connecter et rejoindre",
+      "asideText": "Rejoindre DCA par une organisation dont vous faites partie vous ouvre le réseau de soutien de DCA, où que vous viviez."
+    }
+  },
+  "App": {
+    "skip": "Aller au contenu",
+    "brand": "DCA",
+    "nav": {
+      "label": "Principal",
+      "sections": "Rubriques",
+      "dashboard": "Tableau de bord",
+      "family": "Famille",
+      "support": "Assistance",
+      "humanitarian": "Humanitaire",
+      "concierge": "Conciergerie",
+      "repatriation": "Rapatriement",
+      "education": "Éducation",
+      "resources": "Ressources",
+      "seminars": "Séminaires",
+      "careerReferrals": "Orientation professionnelle",
+      "changePassword": "Changer le mot de passe",
+      "dateOfBirth": "Date de naissance"
+    },
+    "closeMenu": "Fermer le menu",
+    "openMenu": "Ouvrir le menu",
+    "welcome": "Bon retour, {name}",
+    "welcomeNoName": "Bon retour",
+    "accountMenu": "Menu du compte de {name}",
+    "logOut": "Se déconnecter",
+    "membershipPending": "Adhésion en attente",
+    "memberId": "N° de membre {id}",
+    "signIn": "Se connecter",
+    "join": "Rejoindre DCA"
+  },
+  "Labels": {
+    "accountType": {
+      "single": "Adhésion individuelle",
+      "family": "Adhésion familiale",
+      "group_affiliate": "Adhésion via un groupe affilié"
+    },
+    "accountStatus": {
+      "submitted": "Envoyée",
+      "pending": "En cours d’examen",
+      "active": "Active",
+      "grace": "Période de grâce",
+      "inactive": "Inactive"
+    },
+    "accountStatusDescription": {
+      "submitted": "Votre demande a bien été reçue.",
+      "pending": "Notre équipe examine votre adhésion.",
+      "active": "Votre adhésion est active et à jour.",
+      "grace": "Votre adhésion demande votre attention pour rester active.",
+      "inactive": "Votre adhésion est actuellement inactive."
+    },
+    "humanitarianStatus": {
+      "submitted": "Envoyée",
+      "under_review": "En cours d’examen",
+      "referred": "Orientée",
+      "direct_assistance_considered": "Aide directe envisagée",
+      "closed": "Clôturée"
+    },
+    "repatriationStatus": {
+      "requested": "Demandée",
+      "under_review": "En cours d’examen",
+      "approved": "Approuvée",
+      "in_progress": "En cours",
+      "completed": "Terminée",
+      "declined": "Refusée"
+    },
+    "conciergeStatus": {
+      "submitted": "Envoyée",
+      "under_review": "En examen",
+      "arrangements_in_progress": "Préparatifs en cours",
+      "completed": "Terminée",
+      "unable_to_assist": "Aide impossible"
+    },
+    "serviceType": {
+      "funeral_bereavement_coordination": "Coordination des obsèques et du deuil",
+      "mortuary_arrangements": "Dispositions funéraires",
+      "documentation": "Documents administratifs",
+      "transportation_of_remains": "Transport du corps",
+      "other": "Autre"
+    },
+    "serviceStatus": {
+      "pending": "En attente",
+      "in_progress": "En cours",
+      "completed": "Terminé"
+    },
+    "conciergeRelationship": {
+      "spouse": "Conjoint ou conjointe",
+      "parent": "Parent",
+      "child": "Enfant",
+      "sibling": "Frère ou sœur",
+      "grandparent": "Grand-parent",
+      "other_relative": "Autre membre de la famille",
+      "other": "Autre"
+    },
+    "conciergeDocument": {
+      "death_certificate": "Acte de décès",
+      "permit": "Permis",
+      "identification": "Pièce d’identité",
+      "other": "Autre"
+    },
+    "repatriationReason": {
+      "medical": "Raison médicale",
+      "bereavement": "Deuil",
+      "humanitarian": "Raison humanitaire",
+      "other": "Autre"
+    },
+    "repatriationDocument": {
+      "passport": "Passeport",
+      "id": "Pièce d’identité",
+      "medical_report": "Rapport médical",
+      "other": "Autre"
+    },
+    "eligibility": {
+      "refugee_asylum_seeker": "Personne réfugiée ou demandeuse d’asile",
+      "internally_displaced": "Personne déplacée dans son propre pays",
+      "prisoner_family_affected_by_incarceration": "Personne détenue ou famille touchée par une incarcération",
+      "new_immigrant_hardship": "Nouvel arrivant en grande difficulté",
+      "displacement_or_humanitarian_emergency": "Famille touchée par un déplacement ou une urgence humanitaire",
+      "other_vulnerable_approved_program": "Autre personne vulnérable relevant d’un programme DCA approuvé"
+    },
+    "resourceCategory": {
+      "local_institutions": "Comprendre les institutions locales",
+      "documentation": "Documents administratifs",
+      "housing": "Logement",
+      "financial_literacy": "Éducation financière",
+      "education_system": "Système éducatif",
+      "workplace_culture": "Culture du travail",
+      "other": "Autre"
+    },
+    "careerCategory": {
+      "credential_evaluation": "Reconnaissance des diplômes",
+      "professional_licensing": "Accès aux professions réglementées",
+      "job_search_resources": "Recherche d’emploi",
+      "training_programs": "Programmes de formation",
+      "other": "Autre"
+    },
+    "dependentRelationship": {
+      "child": "Enfant",
+      "grandchild": "Petit-enfant",
+      "ward": "Enfant sous tutelle",
+      "other": "Autre"
+    },
+    "orgType": {
+      "diaspora_association": "Association de la diaspora",
+      "cultural_organization": "Organisation culturelle",
+      "church_faith_community": "Église / communauté religieuse",
+      "alumni_association": "Association d’anciens élèves",
+      "professional_organization": "Organisation professionnelle",
+      "nonprofit_organization": "Organisation à but non lucratif",
+      "community_group": "Groupe communautaire",
+      "other": "Autre"
+    },
+    "orgStatus": {
+      "approved": "Approuvée",
+      "pending": "En cours d’examen",
+      "rejected": "Non approuvée"
+    },
+    "requestType": {
+      "humanitarian": "Humanitaire",
+      "repatriation": "Rapatriement"
+    }
+  },
+  "Dashboard": {
+    "title": "Tableau de bord",
+    "newRequest": "Nouvelle demande",
+    "newRequestItems": {
+      "humanitarian": "Soutien humanitaire",
+      "concierge": "Conciergerie",
+      "repatriation": "Rapatriement"
+    },
+    "joined": "Vous avez rejoint l’organisation.",
+    "joinError": "Nous n’avons pas pu finaliser votre adhésion à cette organisation. Le lien d’invitation a peut-être expiré. Réessayez.",
+    "turnedEighteen": "{names} {count, plural, one {a eu 18 ans et doit avoir son propre compte} other {ont eu 18 ans et doivent avoir leur propre compte}} pour rester dans votre famille.",
+    "reviewFamily": "Voir votre famille",
+    "loadError": "Une erreur s’est produite lors du chargement de votre tableau de bord. Essayez d’actualiser la page.",
+    "tryAgain": "Réessayer",
+    "loading": "Chargement de votre tableau de bord…",
+    "stats": {
+      "membership": "Adhésion",
+      "pendingSetup": "Configuration en attente",
+      "humanitarian": "Demandes humanitaires",
+      "repatriation": "Demandes de rapatriement",
+      "open": "{count, plural, one {# en cours} other {# en cours}}",
+      "family": "Famille",
+      "people": "{count, plural, one {# personne} other {# personnes}}"
+    },
+    "feed": {
+      "notifications": "Notifications",
+      "caughtUp": "Vous êtes à jour.",
+      "advocacy": "Plaidoyer",
+      "noAdvocacy": "Aucune actualité de plaidoyer pour l’instant.",
+      "new": "Nouveau"
+    },
+    "recent": {
+      "title": "Demandes récentes",
+      "caption": "Vos demandes humanitaires et de rapatriement les plus récentes",
+      "request": "Demande",
+      "type": "Type",
+      "status": "Statut",
+      "submitted": "Date d’envoi",
+      "repatriationTo": "Rapatriement : {country}",
+      "empty": "Aucune demande pour l’instant. Nous sommes là dès que vous avez besoin de nous : utilisez « Nouvelle demande » ci-dessus."
+    },
+    "organizations": {
+      "title": "Vos organisations",
+      "caption": "Les organisations dont vous faites partie",
+      "organization": "Organisation",
+      "role": "Votre rôle",
+      "status": "Statut",
+      "authorizedRepresentative": "Représentant autorisé",
+      "member": "Membre",
+      "empty": "Vous ne faites encore partie d’aucune organisation. Demandez à l’organisation son lien d’invitation ou son QR code pour la rejoindre."
+    },
+    "membership": {
+      "title": "Adhésion",
+      "pending": "Les détails de votre adhésion sont encore en cours de configuration.",
+      "type": "Type",
+      "memberId": "N° de membre",
+      "since": "Membre depuis",
+      "notActive": "Pas encore active",
+      "status": "Statut"
+    },
+    "comingSoon": {
+      "title": "Bientôt disponible",
+      "notWired": "Pas encore relié",
+      "dcVerifyTitle": "Vérifiez votre identité avec DC Verify",
+      "dcVerifyText": "Obligatoire avant le traitement de vos demandes.",
+      "solidarityTitle": "Programme Solidarité Vie",
+      "solidarityText": "Une entraide pour les membres en difficulté à l’étranger. Votre inscription s’affichera ici une fois le service relié."
+    },
+    "sponsor": {
+      "title": "Votre parrain familial",
+      "text": "Messages entre vous et votre parrain",
+      "unread": "{count, plural, one {# non lu} other {# non lus}}",
+      "open": "Ouvrir les messages"
+    },
+    "dateOfBirth": {
+      "title": "Veuillez ajouter votre date de naissance",
+      "text": "Les comptes DCA sont réservés aux adultes de 18 ans ou plus, et nous n’avons pas encore la vôtre.",
+      "action": "Ajouter la date de naissance"
+    }
+  },
+  "Family": {
+    "title": "Famille",
+    "description": "Les adultes avec leur propre compte, et les enfants comme personnes à charge.",
+    "loadMembersError": "Impossible de charger les membres de la famille.",
+    "loadDependentsError": "Impossible de charger les personnes à charge.",
+    "seats": "Places du forfait Famille utilisées : {used} sur {total} (vous et les membres ayant un compte). Les personnes à charge n’occupent pas de place.",
+    "seatsOver": "Un forfait Famille couvre jusqu’à {total} personnes ayant un compte, vous y compris. Vous en avez {used}. Les personnes à charge n’occupent pas de place.",
+    "members": {
+      "title": "Membres avec un compte",
+      "add": "Ajouter un membre de la famille",
+      "caption": "Membres de la famille ayant leur propre compte",
+      "name": "Nom",
+      "memberId": "N° de membre",
+      "status": "Statut",
+      "messages": "Messages",
+      "pending": "En attente",
+      "actionRequired": "Action requise",
+      "unread": "non lus",
+      "empty": "Aucun membre de la famille avec un compte pour l’instant. Les adultes de 18 ans ou plus ont leur propre compte."
+    },
+    "dependents": {
+      "title": "Personnes à charge",
+      "add": "Ajouter une personne à charge",
+      "caption": "Personnes à charge : les enfants de votre famille, sans compte",
+      "name": "Nom",
+      "relationship": "Lien de parenté",
+      "age": "Âge",
+      "memberId": "N° de membre",
+      "action": "Action",
+      "edit": "Modifier",
+      "editLabel": "Modifier {name}",
+      "turned18": "A eu 18 ans",
+      "ageValue": "{age, plural, =0 {Moins d’un an} one {# an} other {# ans}}",
+      "empty": "Aucune personne à charge pour l’instant. Les enfants de moins de 18 ans sont ajoutés comme personnes à charge, sans compte."
+    },
+    "turned18": {
+      "text": "{name} a eu 18 ans. Les adultes doivent avoir leur propre compte DCA pour rester dans votre famille. Vous pouvez créer un compte pour {name} dès maintenant, ou retirer cette personne de votre famille.",
+      "create": "Créer le compte de {name}",
+      "remove": "Retirer de la famille"
+    },
+    "add": {
+      "back": "Famille",
+      "loginTitle": "Ajouter un membre de la famille avec un compte",
+      "loginTitleFor": "Créer un compte pour {name}",
+      "loginDescription": "Pour les adultes de 18 ans ou plus. Cette personne aura son propre compte DCA, et vous pourrez l’aider à le gérer avec les autorisations que vous choisissez.",
+      "lookupError": "Nous n’avons pas pu charger cette personne à charge ({message}). Vous pouvez quand même ajouter un membre de la famille ci-dessous.",
+      "lookupFallback": "Impossible de charger cette personne à charge.",
+      "fromDependent": "{name} a eu 18 ans et doit donc avoir son propre compte pour rester dans votre famille. Une fois le compte créé, nous retirerons cette personne de votre liste de personnes à charge.",
+      "childNotice": "Vous ajoutez un enfant de moins de 18 ans ? Ajoutez-le plutôt comme personne à charge. Les enfants n’ont pas de compte.",
+      "addDependentInstead": "Ajouter plutôt une personne à charge",
+      "dependentTitle": "Ajouter une personne à charge",
+      "dependentDescription": "Pour les enfants de moins de 18 ans. Les personnes à charge n’ont ni compte, ni e-mail, ni mot de passe, et n’occupent pas de place dans votre forfait Famille.",
+      "adultNotice": "Vous ajoutez une personne de 18 ans ou plus ? Créez-lui plutôt un compte.",
+      "createLoginInstead": "Créer plutôt un compte",
+      "cleanupTitle": "Le compte de {name} est prêt",
+      "cleanupText": "Nous n’avons pas pu retirer {name} de votre liste de personnes à charge ; cette personne risque donc d’apparaître deux fois. Veuillez supprimer sa fiche de personne à charge.",
+      "removeRecord": "Supprimer la fiche de personne à charge",
+      "backToFamily": "Retour à la famille"
+    },
+    "memberForm": {
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "dateOfBirth": "Date de naissance",
+      "minorHint": "Les moins de 18 ans ne peuvent pas avoir de compte. Ajoutez-les plutôt comme personnes à charge.",
+      "addAsDependent": "Ajouter {name} en tant que personne à charge",
+      "them": "cette personne",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "passwordHint": "Cette personne pourra le modifier elle-même après sa première connexion.",
+      "permissions": "Ce que vous pouvez faire pour cette personne",
+      "permissionManage": "Gérer les informations de son compte",
+      "permissionUpload": "Envoyer des documents en son nom",
+      "permissionPay": "Effectuer des paiements en son nom",
+      "permissionVerify": "Répondre aux demandes de vérification en son nom",
+      "confirmAdult": "Je confirme que cette personne a 18 ans ou plus",
+      "submit": "Ajouter le membre de la famille",
+      "submitting": "Ajout…"
+    },
+    "dependentForm": {
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "dateOfBirth": "Date de naissance",
+      "adultHint": "Les personnes à charge doivent avoir moins de 18 ans. Toute personne de 18 ans ou plus doit avoir son propre compte.",
+      "childHint": "Les personnes à charge sont des enfants de moins de 18 ans.",
+      "createLoginFor": "Créer plutôt un compte pour {name}",
+      "them": "cette personne",
+      "relationship": "Lien avec vous",
+      "choose": "Choisissez une option",
+      "add": "Ajouter la personne à charge",
+      "adding": "Ajout…",
+      "save": "Enregistrer les modifications",
+      "saving": "Enregistrement…"
+    },
+    "dependentPage": {
+      "fallbackTitle": "Personne à charge",
+      "description": "Personne à charge · N° de membre {id}",
+      "details": "Détails",
+      "removeTitle": "Retirer de la famille",
+      "removeIntro": "Retirer {name} de votre famille. Une confirmation vous sera demandée.",
+      "removeConfirm": "Retirer {name} de votre famille ? Cette personne n’apparaîtra plus dans votre famille. DCA conserve une trace de son appartenance passée.",
+      "removeButton": "Retirer {name}",
+      "removing": "Retrait…",
+      "loadError": "Impossible de charger cette personne à charge.",
+      "removeError": "Impossible de retirer cette personne. Veuillez réessayer."
+    },
+    "messages": {
+      "title": "Messages",
+      "toSponsor": "Entre vous et votre parrain familial.",
+      "toMember": "Entre vous et ce membre de votre famille.",
+      "dashboard": "Tableau de bord",
+      "family": "Famille",
+      "empty": "Aucun message pour l’instant. Envoyez le premier ci-dessous.",
+      "listLabel": "Messages, du plus ancien au plus récent",
+      "you": "Vous :",
+      "them": "L’autre personne :",
+      "yourMessage": "Votre message",
+      "placeholder": "Écrivez un message…",
+      "send": "Envoyer",
+      "sending": "Envoi…",
+      "loadError": "Impossible de charger les messages.",
+      "sendError": "Impossible d’envoyer ce message. Veuillez réessayer."
+    }
+  },
+  "Requests": {
+    "yourRequests": "Vos demandes",
+    "allRequests": "Toutes les demandes",
+    "details": "Détails",
+    "status": "Statut",
+    "submitted": "Date d’envoi",
+    "lastUpdated": "Dernière mise à jour",
+    "requested": "Date de la demande",
+    "submitRequest": "Envoyer la demande",
+    "submitting": "Envoi…",
+    "notSet": "Non défini",
+    "ourTeam": "Notre équipe",
+    "notAssigned": "Pas encore attribuée",
+    "assigned": "Attribuée à un membre de notre équipe",
+    "teamNotes": "Notes de notre équipe",
+    "loadListError": "Impossible de charger les demandes.",
+    "loadOneError": "Impossible de charger cette demande.",
+    "humanitarian": {
+      "title": "Soutien humanitaire",
+      "description": "Les demandes de soutien humanitaire et leur statut actuel.",
+      "submitA": "Envoyer une demande",
+      "caption": "Vos demandes de soutien humanitaire",
+      "situation": "Situation",
+      "summary": "Résumé",
+      "empty": "Aucune demande pour l’instant. Nous sommes là dès que vous avez besoin de nous.",
+      "newTitle": "Envoyer une demande de soutien humanitaire",
+      "newDescription": "Décrivez-nous votre situation. Notre équipe l’examinera et reviendra vers vous pour la suite.",
+      "categoryLabel": "Laquelle de ces situations correspond le mieux à la vôtre ?",
+      "summaryLabel": "Dites-nous en plus sur ce qui se passe",
+      "fallbackTitle": "Demande humanitaire",
+      "yourRequest": "Votre demande",
+      "closingNote": "Note de clôture",
+      "closed": "Date de clôture",
+      "caseWorker": "Responsable du dossier"
+    },
+    "concierge": {
+      "title": "Conciergerie",
+      "description": "Toutes nos condoléances. Voici les demandes que notre équipe de conciergerie aide à coordonner.",
+      "requestSupport": "Demander de l’aide",
+      "caption": "Vos demandes de conciergerie",
+      "name": "Nom",
+      "relationship": "Lien de parenté",
+      "dateOfDeath": "Date du décès",
+      "empty": "Aucune demande de conciergerie pour l’instant. Nous sommes là dès que vous avez besoin de nous.",
+      "loadError": "Nous ne pouvons pas afficher ces informations pour le moment. Veuillez réessayer dans quelques instants.",
+      "newTitle": "Demander l’aide de la conciergerie",
+      "newDescription": "Toutes nos condoléances. Donnez-nous quelques informations : notre équipe de conciergerie vous aidera à coordonner les dispositions et vous contactera pour la suite.",
+      "theirName": "Nom de la personne décédée",
+      "yourRelationshipTo": "Votre lien avec cette personne",
+      "otherLabel": "Précisez, puisque vous avez choisi « Autre »",
+      "fallbackTitle": "Demande de conciergerie",
+      "services": "Services",
+      "servicesCaption": "Les services que notre équipe coordonne",
+      "service": "Service",
+      "servicesEmpty": "Notre équipe examine votre demande et commencera bientôt la coordination.",
+      "yourRelationship": "Votre lien de parenté",
+      "teamAssigned": "Un membre de notre équipe a été désigné pour vous aider."
+    },
+    "repatriation": {
+      "title": "Rapatriement",
+      "description": "Les demandes d’aide au rapatriement et leur statut actuel.",
+      "submitA": "Envoyer une demande",
+      "caption": "Vos demandes de rapatriement",
+      "destination": "Destination",
+      "reason": "Motif",
+      "travelDate": "Date du voyage",
+      "empty": "Aucune demande de rapatriement pour l’instant.",
+      "newTitle": "Envoyer une demande de rapatriement",
+      "newDescription": "Dites-nous où vous devez aller et pourquoi. Notre équipe reviendra vers vous pour la suite.",
+      "destinationCountry": "Pays de destination",
+      "describeReason": "Veuillez préciser le motif",
+      "targetDate": "Date de voyage souhaitée",
+      "fallbackTitle": "Demande de rapatriement",
+      "titleTo": "Rapatriement : {country}",
+      "about": "À propos de cette demande"
+    },
+    "documents": {
+      "heading": "Documents",
+      "typeLabel": "Type de document",
+      "file": "Fichier",
+      "fileHint": "Une photo ou un PDF.",
+      "upload": "Envoyer le document",
+      "uploading": "Envoi…",
+      "caption": "Fichiers envoyés",
+      "document": "Document",
+      "uploaded": "Date d’envoi",
+      "conciergeDescription": "Envoyez tout document pouvant nous aider dans ce dossier, comme un acte de décès, des permis ou une pièce d’identité. Prenez votre temps, rien ne presse.",
+      "conciergeEmpty": "Aucun document envoyé pour l’instant. Ajoutez-en un quand vous le souhaitez.",
+      "conciergeLoadError": "Nous ne pouvons pas afficher ces informations pour le moment. Veuillez réessayer dans quelques instants.",
+      "conciergeUploadError": "Nous n’avons pas pu envoyer ce document. Veuillez réessayer dans un instant.",
+      "repatriationDescription": "Envoyez les justificatifs de cette demande, comme votre passeport, votre pièce d’identité ou un rapport médical.",
+      "repatriationEmpty": "Aucun document envoyé pour l’instant.",
+      "repatriationLoadError": "Impossible de charger les documents.",
+      "repatriationUploadError": "L’envoi a échoué. Veuillez réessayer."
+    }
+  },
+  "Education": {
+    "resources": {
+      "title": "Ressources",
+      "description": "Des guides pratiques sur l’installation, les démarches administratives, le logement et plus encore. Ouverts à tous, sans compte.",
+      "empty": "Aucune ressource publiée pour l’instant. Revenez bientôt.",
+      "resource": "Ressource",
+      "read": "Lire",
+      "external": "Lien externe",
+      "loadError": "Impossible de charger les ressources.",
+      "back": "Toutes les ressources",
+      "published": "Publié le {date}",
+      "visit": "Ouvrir le lien externe",
+      "loadOneError": "Impossible de charger cette ressource.",
+      "fallbackTitle": "Ressource"
+    },
+    "seminars": {
+      "title": "Séminaires",
+      "description": "Les prochaines sessions auxquelles vous pouvez vous inscrire.",
+      "empty": "Aucun séminaire prévu pour le moment.",
+      "cancelled": "Annulé",
+      "registered": "Inscription confirmée",
+      "count": "{count, plural, one {# inscription} other {# inscriptions}}",
+      "register": "S’inscrire",
+      "unregister": "Se désinscrire",
+      "saving": "Enregistrement…",
+      "registerFor": "S’inscrire à {title}",
+      "unregisterFrom": "Se désinscrire de {title}",
+      "loadError": "Impossible de charger les séminaires."
+    },
+    "referrals": {
+      "title": "Orientation professionnelle",
+      "description": "Des prestataires de confiance pour la reconnaissance des diplômes, l’accès aux professions réglementées, la recherche d’emploi et la formation.",
+      "empty": "Aucune orientation disponible pour le moment.",
+      "website": "Site web",
+      "contact": "Contact : {name}",
+      "loadError": "Impossible de charger les orientations professionnelles."
+    }
+  },
+  "Organization": {
+    "back": "Tableau de bord",
+    "fallbackTitle": "Organisation",
+    "stats": {
+      "pending": "Membres en attente",
+      "active": "Membres actifs",
+      "grace": "En période de grâce",
+      "inactive": "Membres inactifs"
+    },
+    "noAccess": "Vous n’avez pas les droits de gestion de cette organisation.",
+    "about": "À propos",
+    "noDescription": "Pas encore de description.",
+    "contact": "Contact",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "website": "Site web",
+    "role": "Votre rôle",
+    "authorizedRepresentative": "Représentant autorisé",
+    "member": "Membre",
+    "notMember": "Non membre",
+    "loadError": "Impossible de charger cette organisation.",
+    "countsError": "Impossible de charger les effectifs."
+  },
+  "Account": {
+    "password": {
+      "title": "Changer le mot de passe",
+      "description": "Choisissez un nouveau mot de passe pour votre compte DCA.",
+      "notice": "Votre session sera ensuite fermée et vous devrez vous reconnecter avec votre nouveau mot de passe.",
+      "current": "Mot de passe actuel",
+      "new": "Nouveau mot de passe",
+      "submit": "Changer le mot de passe",
+      "submitting": "Modification…"
+    },
+    "dateOfBirth": {
+      "title": "Date de naissance",
+      "description": "Les comptes DCA sont réservés aux adultes de 18 ans ou plus. Votre date de naissance n’est visible que par vous ici.",
+      "onFile": "Date enregistrée",
+      "contact": "Si elle est incorrecte, contactez DCA et nous la corrigerons.",
+      "label": "Date de naissance",
+      "hint": "Vérifiez-la attentivement : vous ne pouvez la saisir qu’une seule fois. Ensuite, seule DCA pourra la corriger.",
+      "submit": "Enregistrer la date de naissance",
+      "saving": "Enregistrement…"
+    }
+  }
+}

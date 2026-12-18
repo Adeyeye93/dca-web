@@ -8,7 +8,7 @@ export async function POST(request: Request) {
   const response = await djangoFetch("/auth/token/", {
     method: "POST",
     body: JSON.stringify(body),
-  });
+  }, request);
   const data = (await readJsonSafe(response)) as { access?: string; refresh?: string };
 
   if (!response.ok || !data.access || !data.refresh) {

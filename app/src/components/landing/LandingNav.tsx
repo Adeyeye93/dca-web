@@ -1,18 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { DcaMark } from "@/components/DcaMark";
+import { LocaleSwitcher } from "@/components/LocaleSwitcher";
+import { Link } from "@/i18n/navigation";
 
 const SECTION_LINKS = [
-  { href: "#benefits", label: "Benefits" },
-  { href: "#community", label: "Where we are" },
-  { href: "#how-it-works", label: "How it works" },
-  { href: "#promise", label: "Our promise" },
-];
+  { href: "#benefits", key: "benefits" },
+  { href: "#community", key: "community" },
+  { href: "#how-it-works", key: "howItWorks" },
+  { href: "#promise", key: "promise" },
+] as const;
 
 export function LandingNav() {
+  const t = useTranslations("Landing.nav");
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
   const toggleRef = useRef<HTMLButtonElement | null>(null);
@@ -47,10 +50,10 @@ export function LandingNav() {
 
   return (
     <header className="lp-header">
-      <nav className="lp-container lp-nav" aria-label="Primary">
-        <Link href="/" className="lp-brand" aria-label="Diaspora Care Alliance home">
+      <nav className="lp-container lp-nav" aria-label={t("label")}>
+        <Link href="/" className="lp-brand" aria-label={t("home")}>
           <DcaMark size={36} />
-          <span className="lp-brand-text">Diaspora Care Alliance</span>
+          <span className="lp-brand-text">{t("brand")}</span>
         </Link>
 
         <button
@@ -62,7 +65,7 @@ export function LandingNav() {
           onClick={() => setIsOpen((open) => !open)}
         >
           {isOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
-          <span className="lp-visually-hidden">Menu</span>
+          <span className="lp-visually-hidden">{t("menu")}</span>
         </button>
 
         <div ref={menuRef} id="lp-nav-menu" className={`lp-nav-menu${isOpen ? " is-open" : ""}`}>
@@ -70,17 +73,18 @@ export function LandingNav() {
             {SECTION_LINKS.map((link) => (
               <li key={link.href}>
                 <a href={link.href} className="lp-nav-link" onClick={close}>
-                  {link.label}
+                  {t(link.key)}
                 </a>
               </li>
             ))}
           </ul>
           <div className="lp-nav-actions">
+            <LocaleSwitcher compact />
             <Link href="/login" className="lp-nav-link" onClick={close}>
-              Login
+              {t("login")}
             </Link>
             <Link href="/register" className="lp-nav-signup" onClick={close}>
-              Sign up
+              {t("signUp")}
             </Link>
           </div>
         </div>

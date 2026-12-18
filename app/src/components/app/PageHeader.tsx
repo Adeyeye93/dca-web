@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 
 interface PageHeaderProps {
   title: ReactNode;
@@ -20,7 +20,7 @@ export function PageHeader({ title, description, actions, back }: PageHeaderProp
             href={back.href}
             className="mb-2 inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-ink"
           >
-            <ArrowLeft size={14} aria-hidden="true" />
+            <ArrowLeft size={14} className="rtl:-scale-x-100" aria-hidden="true" />
             {back.label}
           </Link>
         )}

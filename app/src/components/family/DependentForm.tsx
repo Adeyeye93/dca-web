@@ -1,16 +1,14 @@
 "use client";
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useTranslations } from "next-intl";
 import { DateOfBirthInput } from "@/components/DateOfBirthInput";
 import { Button } from "@/components/app/Button";
 import { Field, FormError, INPUT_CLASS, fieldA11y } from "@/components/app/Form";
 import { isAdultDateOfBirth } from "@/lib/ages";
 import { formErrorsFrom, type ApiFieldErrors } from "@/lib/api/errors";
-import {
-  DEPENDENT_RELATIONSHIP_LABELS,
-  type DependentPayload,
-  type DependentRelationship,
-} from "@/lib/api/family";
+import { DEPENDENT_RELATIONSHIPS, type DependentPayload, type DependentRelationship } from "@/lib/api/family";
+import { useLabels } from "@/i18n/useLabels";
 
 export interface DependentFormValues {
   first_name: string;
@@ -32,8 +30,6 @@ interface DependentFormProps {
   onSwitchToLogin?: (values: DependentFormValues) => void;
 }
 
-const RELATIONSHIPS = Object.keys(DEPENDENT_RELATIONSHIP_LABELS) as DependentRelationship[];
-
 /** Name, date of birth and relationship. No email or password: dependents never get a login. */
 export function DependentForm({
   initial,
@@ -42,6 +38,8 @@ export function DependentForm({
   onSubmit,
   onSwitchToLogin,
 }: DependentFormProps) {
+  const t = useTranslations("Family.dependentForm");
+  const labels = useLabels();
   const [values, setValues] = useState<DependentFormValues>({
     first_name: initial?.first_name ?? "",
     last_name: initial?.last_name ?? "",
@@ -85,7 +83,7 @@ export function DependentForm({
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <Field label="First name" htmlFor="dependent-first-name" error={error("first_name")}>
+        <Field label={t("firstName")} htmlFor="dependent-first-name" error={error("first_name")}>
           <input
             {...fieldA11y("dependent-first-name", error("first_name"))}
             required
@@ -95,7 +93,7 @@ export function DependentForm({
             className={INPUT_CLASS}
           />
         </Field>
-        <Field label="Last name" htmlFor="dependent-last-name" error={error("last_name")}>
+        <Field label={t("lastName")} htmlFor="dependent-last-name" error={error("last_name")}>
           <input
             {...fieldA11y("dependent-last-name", error("last_name"))}
             autoComplete="off"
@@ -108,14 +106,10 @@ export function DependentForm({
 
       <div className="flex flex-col gap-3">
         <Field
-          label="Date of birth"
+          label={t("dateOfBirth")}
           htmlFor="dependent-date-of-birth"
           error={dateOfBirthError}
-          hint={
-            looksAdult
-              ? "Dependents must be under 18. Anyone 18 or older needs their own login."
-              : "Dependents are children under 18."
-          }
+          hint={looksAdult ? t("adultHint") : t("childHint")}
         >
           <DateOfBirthInput
             {...fieldA11y("dependent-date-of-birth", dateOfBirthError, true)}
@@ -128,13 +122,13 @@ export function DependentForm({
         {looksAdult && onSwitchToLogin && (
           <div>
             <Button variant="secondary" onClick={() => onSwitchToLogin(values)}>
-              Create a login for {values.first_name.trim() || "them"} instead
+              {t("createLoginFor", { name: values.first_name.trim() || t("them") })}
             </Button>
           </div>
         )}
       </div>
 
-      <Field label="Relationship to you" htmlFor="dependent-relationship" error={error("relationship")}>
+      <Field label={t("relationship")} htmlFor="dependent-relationship" error={error("relationship")}>
         <select
           {...fieldA11y("dependent-relationship", error("relationship"))}
           required
@@ -143,11 +137,11 @@ export function DependentForm({
           className={INPUT_CLASS}
         >
           <option value="" disabled>
-            Choose one
+            {t("choose")}
           </option>
-          {RELATIONSHIPS.map((relationship) => (
+          {DEPENDENT_RELATIONSHIPS.map((relationship) => (
             <option key={relationship} value={relationship}>
-              {DEPENDENT_RELATIONSHIP_LABELS[relationship]}
+              {labels.dependentRelationship(relationship)}
             </option>
           ))}
         </select>

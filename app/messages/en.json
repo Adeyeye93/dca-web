@@ -1,0 +1,768 @@
+{
+  "Metadata": {
+    "title": "Diaspora Care Alliance",
+    "description": "Diaspora Care Alliance connects diaspora members with each other, their new communities, and the families and communities they continue to support across borders."
+  },
+  "Common": {
+    "loading": "Loading…",
+    "cancel": "Cancel",
+    "language": "Language",
+    "opensInNewTab": "(opens in a new tab)",
+    "notGiven": "Not given",
+    "optional": "(optional)"
+  },
+  "Errors": {
+    "network": "Network error. Check your connection and try again.",
+    "generic": "Something went wrong. Please try again.",
+    "checkForm": "Please check the form and try again."
+  },
+  "Landing": {
+    "skip": "Skip to main content",
+    "nav": {
+      "label": "Primary",
+      "home": "Diaspora Care Alliance home",
+      "brand": "Diaspora Care Alliance",
+      "menu": "Menu",
+      "benefits": "Benefits",
+      "community": "Where we are",
+      "howItWorks": "How it works",
+      "promise": "Our promise",
+      "login": "Login",
+      "signUp": "Sign up"
+    },
+    "hero": {
+      "tagline": "One community, wherever you are",
+      "title": "Wherever life<br></br> takes us, we<br></br> stay <underline>connected</underline>",
+      "description": "DCA brings diaspora members together, with each other, with the communities they’ve joined, and with the families and homelands they continue to support.",
+      "join": "Join DCA",
+      "howItWorks": "How it works"
+    },
+    "benefits": {
+      "eyebrow": "Membership",
+      "title": "Support That Follows You",
+      "items": {
+        "humanitarian": {
+          "title": "Humanitarian support",
+          "description": "Direct assistance and case coordination for members facing emergencies, loss, or hardship."
+        },
+        "repatriation": {
+          "title": "Repatriation assistance",
+          "description": "Guidance and logistical support for members and families returning home, including in difficult circumstances."
+        },
+        "concierge": {
+          "title": "Concierge services",
+          "description": "A personal point of contact for members navigating unfamiliar systems, paperwork, or day-to-day needs."
+        },
+        "education": {
+          "title": "Immigrant education",
+          "description": "Practical courses and resources on settling in, understanding local systems, and building a new life."
+        },
+        "career": {
+          "title": "Career & resettlement",
+          "description": "Employment guidance and resettlement resources for members rebuilding their footing in a new place."
+        },
+        "advocacy": {
+          "title": "Advocacy & community",
+          "description": "A collective voice on issues affecting diaspora communities, and real connection to others living the same experience."
+        },
+        "solidarity": {
+          "title": "Life Solidarity Program",
+          "description": "A standing support network members and their families can rely on through life’s major milestones and losses."
+        }
+      }
+    },
+    "places": {
+      "eyebrow": "Our network",
+      "title": "A Community That Travels With You",
+      "europe": "Europe",
+      "unitedKingdom": "United Kingdom",
+      "membersAndPartners": "Members and partners",
+      "romeAlt": "The Colosseum in Rome",
+      "londonAlt": "Big Ben and the Houses of Parliament in London",
+      "home": "Wherever you call home",
+      "moreRegions": "{count, plural, one {# more region} other {# more regions}}",
+      "regions": {
+        "us": "United States",
+        "canada": "Canada",
+        "australia": "Australia",
+        "japan": "Japan",
+        "origin": "Countries of origin"
+      }
+    },
+    "steps": {
+      "eyebrow": "Getting started",
+      "title": "Join Our Community<br></br>In 3 Easy Steps",
+      "items": {
+        "account": {
+          "title": "Create your account",
+          "description": "Sign up with your name, email and date of birth. DCA logins are for adults 18 or older."
+        },
+        "family": {
+          "title": "Add your family",
+          "description": "Add adults with their own login, and children as dependents. Dependents don’t need a login."
+        },
+        "support": {
+          "title": "Get support when you need it",
+          "description": "Ask for humanitarian, concierge or repatriation help from your dashboard, and follow each request."
+        }
+      },
+      "illustration": "Illustration: a family account with three adults and two dependents, and a concierge request that is 40% complete",
+      "mockup": {
+        "familyAccount": "Family account",
+        "adults": "3 adults",
+        "dependents": "2 dependents",
+        "people": "5 people in your family",
+        "ongoing": "Ongoing",
+        "conciergeRequest": "Concierge request",
+        "completed": "<pct>40%</pct> completed"
+      }
+    },
+    "promise": {
+      "eyebrow": "Why we exist",
+      "title": "Our promise<br></br>to members.",
+      "choose": "Choose a statement",
+      "organization": "Diaspora Care Alliance",
+      "previous": "Previous statement",
+      "next": "Next statement",
+      "quoted": "“{quote}”",
+      "statements": {
+        "mission": {
+          "quote": "Migration changes where we live. It doesn’t change who we’re responsible to.",
+          "label": "Our mission"
+        },
+        "belief": {
+          "quote": "The people and places that shaped us don’t stop needing us when we cross a border.",
+          "label": "What we believe"
+        },
+        "work": {
+          "quote": "However far the distance, we keep the thread between members and home intact, with real people and organizations on both ends.",
+          "label": "How we work"
+        }
+      }
+    },
+    "partners": {
+      "title": "Working alongside",
+      "types": {
+        "community": "Community organizations",
+        "service": "Service providers",
+        "humanitarian": "Humanitarian organizations"
+      }
+    },
+    "cta": {
+      "title": "Community becomes stronger when care is organized.<br></br> Join a network that looks out for one another.",
+      "join": "Join DCA",
+      "haveAccount": "I already have an account"
+    },
+    "footer": {
+      "label": "Footer",
+      "tagline": "Diaspora Care Alliance. Support that follows you, wherever life takes you.",
+      "membership": "Membership",
+      "benefits": "Benefits",
+      "howItWorks": "How it works",
+      "join": "Join DCA",
+      "community": "Community",
+      "where": "Where we are",
+      "promise": "Our promise",
+      "partners": "Partners",
+      "members": "Members",
+      "signIn": "Sign in",
+      "createAccount": "Create account",
+      "copyright": "© {year} Diaspora Care Alliance. All rights reserved."
+    }
+  },
+  "Auth": {
+    "brand": "Diaspora Care Alliance",
+    "login": {
+      "eyebrow": "Welcome back",
+      "title": "Sign in",
+      "subtitle": "Enter your details to continue.",
+      "asideHeading": "Good to see you <underline>again.</underline>",
+      "asideText": "Sign in to reach your case updates, member benefits, and the community that’s still looking out for home.",
+      "passwordChanged": "Password changed. Please log in again.",
+      "joinNotice": "Signing in will also add you to <strong>{organization}</strong>.",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "needAccount": "Need an account?",
+      "register": "Register"
+    },
+    "register": {
+      "eyebrow": "Join DCA",
+      "title": "Create your account",
+      "subtitle": "Set up your membership to start accessing DCA support.",
+      "asideHeading": "Wherever life takes you, your community comes <underline>too.</underline>",
+      "asideText": "Join a network built for members navigating a new place while staying connected to the people and responsibilities that matter back home.",
+      "joinNotice": "Registering will also add you to <strong>{organization}</strong>.",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "dateOfBirth": "Date of birth",
+      "dateOfBirthHint": "You need to be 18 or older to join DCA. You can add children to your family once you’re signed in.",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create account",
+      "submitting": "Creating account…",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in"
+    },
+    "join": {
+      "invitation": "Invitation",
+      "checking": "Checking your invite…",
+      "joining": "Joining the organization…",
+      "moment": "This only takes a moment.",
+      "invalidTitle": "This invite isn’t valid",
+      "invalidText": "That link doesn’t match an organization on DCA. Double-check the QR code or link and try again.",
+      "reviewTitle": "This organization is still being reviewed",
+      "reviewText": "It isn’t accepting members through DCA just yet. Check back soon, or contact the organization directly.",
+      "errorTitle": "Something went wrong",
+      "failedTitle": "We couldn’t complete that",
+      "goToDashboard": "Go to your dashboard",
+      "invited": "You’re invited to join",
+      "registerAndJoin": "Register and join",
+      "loginAndJoin": "Log in and join",
+      "asideText": "Joining through an organization you belong to brings you into DCA’s wider network of support, wherever you live."
+    }
+  },
+  "App": {
+    "skip": "Skip to content",
+    "brand": "DCA",
+    "nav": {
+      "label": "Main",
+      "sections": "Sections",
+      "dashboard": "Dashboard",
+      "family": "Family",
+      "support": "Support",
+      "humanitarian": "Humanitarian",
+      "concierge": "Concierge",
+      "repatriation": "Repatriation",
+      "education": "Education",
+      "resources": "Resources",
+      "seminars": "Seminars",
+      "careerReferrals": "Career referrals",
+      "changePassword": "Change password",
+      "dateOfBirth": "Date of birth"
+    },
+    "closeMenu": "Close menu",
+    "openMenu": "Open menu",
+    "welcome": "Welcome back, {name}",
+    "welcomeNoName": "Welcome back",
+    "accountMenu": "Account menu for {name}",
+    "logOut": "Log out",
+    "membershipPending": "Membership pending",
+    "memberId": "Member ID {id}",
+    "signIn": "Sign in",
+    "join": "Join DCA"
+  },
+  "Labels": {
+    "accountType": {
+      "single": "Single membership",
+      "family": "Family membership",
+      "group_affiliate": "Group-affiliate membership"
+    },
+    "accountStatus": {
+      "submitted": "Submitted",
+      "pending": "Pending review",
+      "active": "Active",
+      "grace": "Grace period",
+      "inactive": "Inactive"
+    },
+    "accountStatusDescription": {
+      "submitted": "Your application has been received.",
+      "pending": "Our team is reviewing your membership.",
+      "active": "Your membership is active and in good standing.",
+      "grace": "Your membership needs attention to stay active.",
+      "inactive": "Your membership is currently inactive."
+    },
+    "humanitarianStatus": {
+      "submitted": "Submitted",
+      "under_review": "Under review",
+      "referred": "Referred",
+      "direct_assistance_considered": "Direct assistance considered",
+      "closed": "Closed"
+    },
+    "repatriationStatus": {
+      "requested": "Requested",
+      "under_review": "Under review",
+      "approved": "Approved",
+      "in_progress": "In progress",
+      "completed": "Completed",
+      "declined": "Declined"
+    },
+    "conciergeStatus": {
+      "submitted": "Submitted",
+      "under_review": "In review",
+      "arrangements_in_progress": "Arrangements in progress",
+      "completed": "Completed",
+      "unable_to_assist": "Unable to assist"
+    },
+    "serviceType": {
+      "funeral_bereavement_coordination": "Funeral & bereavement coordination",
+      "mortuary_arrangements": "Mortuary arrangements",
+      "documentation": "Documentation",
+      "transportation_of_remains": "Transportation of remains",
+      "other": "Other"
+    },
+    "serviceStatus": {
+      "pending": "Pending",
+      "in_progress": "In progress",
+      "completed": "Completed"
+    },
+    "conciergeRelationship": {
+      "spouse": "Spouse",
+      "parent": "Parent",
+      "child": "Child",
+      "sibling": "Sibling",
+      "grandparent": "Grandparent",
+      "other_relative": "Other relative",
+      "other": "Other"
+    },
+    "conciergeDocument": {
+      "death_certificate": "Death certificate",
+      "permit": "Permit",
+      "identification": "Identification",
+      "other": "Other"
+    },
+    "repatriationReason": {
+      "medical": "Medical",
+      "bereavement": "Bereavement",
+      "humanitarian": "Humanitarian",
+      "other": "Other"
+    },
+    "repatriationDocument": {
+      "passport": "Passport",
+      "id": "ID",
+      "medical_report": "Medical report",
+      "other": "Other"
+    },
+    "eligibility": {
+      "refugee_asylum_seeker": "Refugee / asylum-seeking community",
+      "internally_displaced": "Internally displaced person",
+      "prisoner_family_affected_by_incarceration": "Prisoner or family affected by incarceration",
+      "new_immigrant_hardship": "New immigrant experiencing serious hardship",
+      "displacement_or_humanitarian_emergency": "Family affected by displacement or humanitarian emergency",
+      "other_vulnerable_approved_program": "Other vulnerable person within an approved DCA program"
+    },
+    "resourceCategory": {
+      "local_institutions": "Understanding Local Institutions",
+      "documentation": "Documentation",
+      "housing": "Housing",
+      "financial_literacy": "Financial Literacy",
+      "education_system": "Education System",
+      "workplace_culture": "Workplace Culture",
+      "other": "Other"
+    },
+    "careerCategory": {
+      "credential_evaluation": "Credential Evaluation",
+      "professional_licensing": "Professional Licensing Guidance",
+      "job_search_resources": "Job-Search Resources",
+      "training_programs": "Training Programs",
+      "other": "Other"
+    },
+    "dependentRelationship": {
+      "child": "Child",
+      "grandchild": "Grandchild",
+      "ward": "Ward",
+      "other": "Other"
+    },
+    "orgType": {
+      "diaspora_association": "Diaspora Association",
+      "cultural_organization": "Cultural Organization",
+      "church_faith_community": "Church / Faith Community",
+      "alumni_association": "Alumni Association",
+      "professional_organization": "Professional Organization",
+      "nonprofit_organization": "Nonprofit Organization",
+      "community_group": "Community Group",
+      "other": "Other"
+    },
+    "orgStatus": {
+      "approved": "Approved",
+      "pending": "Pending review",
+      "rejected": "Not approved"
+    },
+    "requestType": {
+      "humanitarian": "Humanitarian",
+      "repatriation": "Repatriation"
+    }
+  },
+  "Dashboard": {
+    "title": "Dashboard",
+    "newRequest": "New request",
+    "newRequestItems": {
+      "humanitarian": "Humanitarian support",
+      "concierge": "Concierge",
+      "repatriation": "Repatriation"
+    },
+    "joined": "You’ve joined the organization.",
+    "joinError": "We couldn’t complete joining that organization. The invite link may have expired. Try it again.",
+    "turnedEighteen": "{names} {count, plural, one {has turned 18 and needs a login} other {have turned 18 and need logins}} of their own to stay on your family.",
+    "reviewFamily": "Review your family",
+    "loadError": "Something went wrong loading your dashboard. Try refreshing.",
+    "tryAgain": "Try again",
+    "loading": "Loading your dashboard…",
+    "stats": {
+      "membership": "Membership",
+      "pendingSetup": "Pending setup",
+      "humanitarian": "Humanitarian requests",
+      "repatriation": "Repatriation requests",
+      "open": "{count} open",
+      "family": "Family",
+      "people": "{count, plural, one {# person} other {# people}}"
+    },
+    "feed": {
+      "notifications": "Notifications",
+      "caughtUp": "You’re all caught up.",
+      "advocacy": "Advocacy",
+      "noAdvocacy": "No advocacy updates yet.",
+      "new": "New"
+    },
+    "recent": {
+      "title": "Recent requests",
+      "caption": "Your most recent humanitarian and repatriation requests",
+      "request": "Request",
+      "type": "Type",
+      "status": "Status",
+      "submitted": "Submitted",
+      "repatriationTo": "Repatriation to {country}",
+      "empty": "No requests yet. We’re here whenever you need us: use New request above."
+    },
+    "organizations": {
+      "title": "Your organizations",
+      "caption": "Organizations you belong to",
+      "organization": "Organization",
+      "role": "Your role",
+      "status": "Status",
+      "authorizedRepresentative": "Authorized representative",
+      "member": "Member",
+      "empty": "You’re not part of any organizations yet. Ask the organization for their invite link or QR code to join."
+    },
+    "membership": {
+      "title": "Membership",
+      "pending": "Membership details are still being set up.",
+      "type": "Type",
+      "memberId": "Member ID",
+      "since": "Member since",
+      "notActive": "Not active yet",
+      "status": "Status"
+    },
+    "comingSoon": {
+      "title": "Coming soon",
+      "notWired": "Not wired yet",
+      "dcVerifyTitle": "Verify your identity with DC Verify",
+      "dcVerifyText": "Required before requests can be processed.",
+      "solidarityTitle": "Life Solidarity Program",
+      "solidarityText": "Mutual support for members facing hardship abroad. Your enrollment will sync here once connected."
+    },
+    "sponsor": {
+      "title": "Your family sponsor",
+      "text": "Messages between you and your sponsor",
+      "unread": "{count} unread",
+      "open": "Open messages"
+    },
+    "dateOfBirth": {
+      "title": "Please add your date of birth",
+      "text": "DCA logins are for adults 18 or older, and we don’t have yours on file yet.",
+      "action": "Add date of birth"
+    }
+  },
+  "Family": {
+    "title": "Family",
+    "description": "Adults with their own login, and children as dependents.",
+    "loadMembersError": "Couldn’t load family members.",
+    "loadDependentsError": "Couldn’t load dependents.",
+    "seats": "{used} of {total} Family plan seats in use (you and members with a login). Dependents don’t take a seat.",
+    "seatsOver": "A Family plan covers up to {total} people with a login, you included. You have {used}. Dependents don’t take a seat.",
+    "members": {
+      "title": "Members with a login",
+      "add": "Add family member",
+      "caption": "Family members with their own login",
+      "name": "Name",
+      "memberId": "Member ID",
+      "status": "Status",
+      "messages": "Messages",
+      "pending": "Pending",
+      "actionRequired": "Action required",
+      "unread": "unread",
+      "empty": "No family members with a login yet. Adults 18 or older get their own login."
+    },
+    "dependents": {
+      "title": "Dependents",
+      "add": "Add dependent",
+      "caption": "Dependents: children on your family, with no login",
+      "name": "Name",
+      "relationship": "Relationship",
+      "age": "Age",
+      "memberId": "Member ID",
+      "action": "Action",
+      "edit": "Edit",
+      "editLabel": "Edit {name}",
+      "turned18": "Turned 18",
+      "ageValue": "{age, plural, =0 {Under 1} other {Age #}}",
+      "empty": "No dependents yet. Children under 18 are added as dependents, with no login."
+    },
+    "turned18": {
+      "text": "{name} has turned 18. Adults need their own DCA login to stay on your family. You can create a login for {name} now, or remove them from your family.",
+      "create": "Create {name}’s login",
+      "remove": "Remove from family"
+    },
+    "add": {
+      "back": "Family",
+      "loginTitle": "Add a family member with a login",
+      "loginTitleFor": "Create a login for {name}",
+      "loginDescription": "For adults 18 or older. They’ll get their own DCA login, and you can help manage their account with the permissions you choose.",
+      "lookupError": "We couldn’t load that dependent ({message}). You can still add a family member below.",
+      "lookupFallback": "Couldn’t load that dependent.",
+      "fromDependent": "{name} has turned 18, so they need their own login to stay on your family. Once it’s created, we’ll take them off your dependents list.",
+      "childNotice": "Adding a child under 18? Add them as a dependent instead. Children don’t get a login.",
+      "addDependentInstead": "Add a dependent instead",
+      "dependentTitle": "Add a dependent",
+      "dependentDescription": "For children under 18. Dependents don’t get a login, email or password, and they don’t take a seat on your Family plan.",
+      "adultNotice": "Adding someone 18 or older? Create a login for them instead.",
+      "createLoginInstead": "Create a login instead",
+      "cleanupTitle": "{name}’s login is ready",
+      "cleanupText": "We couldn’t take {name} off your dependents list, so they may show up twice. Please remove their dependent record.",
+      "removeRecord": "Remove dependent record",
+      "backToFamily": "Back to family"
+    },
+    "memberForm": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "dateOfBirth": "Date of birth",
+      "minorHint": "Under-18s can’t have a login. Add them as a dependent instead.",
+      "addAsDependent": "Add {name} as a dependent",
+      "them": "them",
+      "email": "Email",
+      "password": "Password",
+      "passwordHint": "They can change this themselves after logging in for the first time.",
+      "permissions": "What you can do for them",
+      "permissionManage": "Manage their account info",
+      "permissionUpload": "Upload documents on their behalf",
+      "permissionPay": "Make payments on their behalf",
+      "permissionVerify": "Respond to verification requests for them",
+      "confirmAdult": "I confirm this person is 18 or older",
+      "submit": "Add family member",
+      "submitting": "Adding…"
+    },
+    "dependentForm": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "dateOfBirth": "Date of birth",
+      "adultHint": "Dependents must be under 18. Anyone 18 or older needs their own login.",
+      "childHint": "Dependents are children under 18.",
+      "createLoginFor": "Create a login for {name} instead",
+      "them": "them",
+      "relationship": "Relationship to you",
+      "choose": "Choose one",
+      "add": "Add dependent",
+      "adding": "Adding…",
+      "save": "Save changes",
+      "saving": "Saving…"
+    },
+    "dependentPage": {
+      "fallbackTitle": "Dependent",
+      "description": "Dependent · Member ID {id}",
+      "details": "Details",
+      "removeTitle": "Remove from family",
+      "removeIntro": "Take {name} off your family. You’ll be asked to confirm.",
+      "removeConfirm": "Remove {name} from your family? They won’t be listed on your family anymore. DCA keeps a record that they were.",
+      "removeButton": "Remove {name}",
+      "removing": "Removing…",
+      "loadError": "Couldn’t load this dependent.",
+      "removeError": "Couldn’t remove them. Please try again."
+    },
+    "messages": {
+      "title": "Messages",
+      "toSponsor": "Between you and your family sponsor.",
+      "toMember": "Between you and your family member.",
+      "dashboard": "Dashboard",
+      "family": "Family",
+      "empty": "No messages yet. Send the first one below.",
+      "listLabel": "Messages, oldest first",
+      "you": "You:",
+      "them": "Them:",
+      "yourMessage": "Your message",
+      "placeholder": "Write a message…",
+      "send": "Send",
+      "sending": "Sending…",
+      "loadError": "Couldn’t load messages.",
+      "sendError": "Couldn’t send that. Please try again."
+    }
+  },
+  "Requests": {
+    "yourRequests": "Your requests",
+    "allRequests": "All requests",
+    "details": "Details",
+    "status": "Status",
+    "submitted": "Submitted",
+    "lastUpdated": "Last updated",
+    "requested": "Requested",
+    "submitRequest": "Submit request",
+    "submitting": "Submitting…",
+    "notSet": "Not set",
+    "ourTeam": "Our team",
+    "notAssigned": "Not assigned yet",
+    "assigned": "Assigned to a member of our team",
+    "teamNotes": "Notes from our team",
+    "loadListError": "Couldn’t load requests.",
+    "loadOneError": "Couldn’t load this request.",
+    "humanitarian": {
+      "title": "Humanitarian support",
+      "description": "Requests for humanitarian support and their current status.",
+      "submitA": "Submit a request",
+      "caption": "Your humanitarian support requests",
+      "situation": "Situation",
+      "summary": "Summary",
+      "empty": "No requests yet. We’re here whenever you need us.",
+      "newTitle": "Submit a humanitarian support request",
+      "newDescription": "Tell us about your situation. Our team will review it and follow up on next steps.",
+      "categoryLabel": "Which of these best describes your situation?",
+      "summaryLabel": "Tell us more about what’s going on",
+      "fallbackTitle": "Humanitarian request",
+      "yourRequest": "Your request",
+      "closingNote": "Closing note",
+      "closed": "Closed",
+      "caseWorker": "Case worker"
+    },
+    "concierge": {
+      "title": "Concierge",
+      "description": "We’re sorry for your loss. Here are the requests our concierge team is helping to coordinate.",
+      "requestSupport": "Request support",
+      "caption": "Your concierge requests",
+      "name": "Name",
+      "relationship": "Relationship",
+      "dateOfDeath": "Date of death",
+      "empty": "No concierge requests yet. We’re here whenever you need us.",
+      "loadError": "We couldn’t load this right now. Please try again shortly.",
+      "newTitle": "Request concierge support",
+      "newDescription": "We’re sorry for your loss. Share a few details and our concierge team will help coordinate arrangements and reach out with next steps.",
+      "theirName": "Their name",
+      "yourRelationshipTo": "Your relationship to them",
+      "otherLabel": "Tell us more, since you chose “Other”",
+      "fallbackTitle": "Concierge request",
+      "services": "Services",
+      "servicesCaption": "Services our team is coordinating",
+      "service": "Service",
+      "servicesEmpty": "Our team is reviewing your request and will begin coordinating shortly.",
+      "yourRelationship": "Your relationship",
+      "teamAssigned": "A member of our team has been assigned to help with this."
+    },
+    "repatriation": {
+      "title": "Repatriation",
+      "description": "Requests for repatriation assistance and their current status.",
+      "submitA": "Submit a request",
+      "caption": "Your repatriation requests",
+      "destination": "Destination",
+      "reason": "Reason",
+      "travelDate": "Travel date",
+      "empty": "No repatriation requests yet.",
+      "newTitle": "Submit a repatriation request",
+      "newDescription": "Tell us where you need to go and why. Our team will follow up with next steps.",
+      "destinationCountry": "Destination country",
+      "describeReason": "Please describe the reason",
+      "targetDate": "Target travel date",
+      "fallbackTitle": "Repatriation request",
+      "titleTo": "Repatriation to {country}",
+      "about": "About this request"
+    },
+    "documents": {
+      "heading": "Documents",
+      "typeLabel": "Document type",
+      "file": "File",
+      "fileHint": "A photo or a PDF.",
+      "upload": "Upload document",
+      "uploading": "Uploading…",
+      "caption": "Uploaded files",
+      "document": "Document",
+      "uploaded": "Uploaded",
+      "conciergeDescription": "Upload any documents that can help us support this case, such as a death certificate, permits, or identification. Take your time; there’s no rush.",
+      "conciergeEmpty": "No documents uploaded yet. Add one whenever you’re ready.",
+      "conciergeLoadError": "We couldn’t load this right now. Please try again shortly.",
+      "conciergeUploadError": "We couldn’t upload that just now. Please try again in a moment.",
+      "repatriationDescription": "Upload supporting documents for this request, such as your passport, ID, or a medical report.",
+      "repatriationEmpty": "No documents uploaded yet.",
+      "repatriationLoadError": "Couldn’t load documents.",
+      "repatriationUploadError": "Upload failed. Please try again."
+    }
+  },
+  "Education": {
+    "resources": {
+      "title": "Resources",
+      "description": "Practical guides on settling in, documentation, housing, and more. Open to everyone, no account needed.",
+      "empty": "No resources published yet. Check back soon.",
+      "resource": "Resource",
+      "read": "Read",
+      "external": "External link",
+      "loadError": "Couldn’t load resources.",
+      "back": "All resources",
+      "published": "Published {date}",
+      "visit": "Visit the external link",
+      "loadOneError": "Couldn’t load this resource.",
+      "fallbackTitle": "Resource"
+    },
+    "seminars": {
+      "title": "Seminars",
+      "description": "Upcoming sessions you can register for.",
+      "empty": "No seminars scheduled right now.",
+      "cancelled": "Cancelled",
+      "registered": "You’re registered",
+      "count": "{count} registered",
+      "register": "Register",
+      "unregister": "Unregister",
+      "saving": "Saving…",
+      "registerFor": "Register for {title}",
+      "unregisterFrom": "Unregister from {title}",
+      "loadError": "Couldn’t load seminars."
+    },
+    "referrals": {
+      "title": "Career referrals",
+      "description": "Trusted providers for credential evaluation, licensing, job search, and training.",
+      "empty": "No referrals available right now.",
+      "website": "Website",
+      "contact": "Contact: {name}",
+      "loadError": "Couldn’t load career referrals."
+    }
+  },
+  "Organization": {
+    "back": "Dashboard",
+    "fallbackTitle": "Organization",
+    "stats": {
+      "pending": "Pending members",
+      "active": "Active members",
+      "grace": "In grace period",
+      "inactive": "Inactive members"
+    },
+    "noAccess": "You don’t have management access to this organization.",
+    "about": "About",
+    "noDescription": "No description yet.",
+    "contact": "Contact",
+    "email": "Email",
+    "phone": "Phone",
+    "website": "Website",
+    "role": "Your role",
+    "authorizedRepresentative": "Authorized representative",
+    "member": "Member",
+    "notMember": "Not a member",
+    "loadError": "Couldn’t load this organization.",
+    "countsError": "Couldn’t load roster counts."
+  },
+  "Account": {
+    "password": {
+      "title": "Change password",
+      "description": "Choose a new password for your DCA login.",
+      "notice": "You’ll be signed out afterwards and need to log in again with your new password.",
+      "current": "Current password",
+      "new": "New password",
+      "submit": "Change password",
+      "submitting": "Changing…"
+    },
+    "dateOfBirth": {
+      "title": "Date of birth",
+      "description": "DCA logins are for adults 18 or older. Only you can see your date of birth here.",
+      "onFile": "On file",
+      "contact": "If this is wrong, contact DCA and we’ll correct it.",
+      "label": "Date of birth",
+      "hint": "Please check it carefully. You can only set it once. After that, DCA has to correct it for you.",
+      "submit": "Save date of birth",
+      "saving": "Saving…"
+    }
+  }
+}

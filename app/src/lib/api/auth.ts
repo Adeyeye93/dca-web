@@ -1,4 +1,5 @@
 import { parseApiError, type ApiError } from "./errors";
+import { currentLocale } from "@/i18n/runtime";
 
 export type Role = "member" | "org_rep" | "case_staff" | "program_admin" | "super_admin";
 
@@ -59,7 +60,10 @@ async function postToAuthRoute(path: string, body?: unknown): Promise<Response> 
   try {
     return await fetch(path, {
       method: "POST",
-      headers: body ? { "Content-Type": "application/json" } : undefined,
+      headers: {
+        "Accept-Language": currentLocale(),
+        ...(body ? { "Content-Type": "application/json" } : {}),
+      },
       body: body ? JSON.stringify(body) : undefined,
     });
   } catch {

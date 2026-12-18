@@ -3,7 +3,7 @@ import { djangoFetch, readJsonSafe } from "@/lib/api/djangoServerClient";
 import { getRefreshCookie, setRefreshCookie, clearRefreshCookie } from "@/lib/api/authCookie";
 
 // No request body: this route relies entirely on the httpOnly refresh cookie.
-export async function POST() {
+export async function POST(request: Request) {
   const refreshToken = await getRefreshCookie();
 
   if (!refreshToken) {
@@ -13,7 +13,7 @@ export async function POST() {
   const response = await djangoFetch("/auth/token/refresh/", {
     method: "POST",
     body: JSON.stringify({ refresh: refreshToken }),
-  });
+  }, request);
   const data = (await readJsonSafe(response)) as { access?: string; refresh?: string };
 
   if (!response.ok || !data.access || !data.refresh) {

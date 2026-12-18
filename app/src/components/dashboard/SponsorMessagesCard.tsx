@@ -1,4 +1,5 @@
 import { MessageCircle } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Card } from "@/components/app/Card";
 import { ButtonLink } from "@/components/app/Button";
 import { StatusPill } from "@/components/app/Badge";
@@ -16,8 +17,9 @@ interface SponsorMessagesCardProps {
  * entry for it.
  */
 export function SponsorMessagesCard({ sponsorshipId, sponsor, unreadCount }: SponsorMessagesCardProps) {
+  const t = useTranslations("Dashboard.sponsor");
   return (
-    <Card title="Your family sponsor" titleId="sponsor-heading">
+    <Card title={t("title")} titleId="sponsor-heading">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <span className="flex size-8 items-center justify-center bg-wash text-ink">
@@ -25,15 +27,15 @@ export function SponsorMessagesCard({ sponsorshipId, sponsor, unreadCount }: Spo
           </span>
           <div>
             <p className="text-sm font-medium text-ink">
-              {sponsor.first_name} {sponsor.last_name}
+              <bdi>{sponsor.first_name} {sponsor.last_name}</bdi>
             </p>
-            <p className="text-xs text-muted">Messages between you and your sponsor</p>
+            <p className="text-xs text-muted">{t("text")}</p>
           </div>
         </div>
         <div className="flex items-center gap-3">
-          {unreadCount > 0 && <StatusPill tone="blue">{unreadCount} unread</StatusPill>}
+          {unreadCount > 0 && <StatusPill tone="blue">{t("unread", { count: unreadCount })}</StatusPill>}
           <ButtonLink href={`/family/${sponsorshipId}/messages`} variant="secondary">
-            Open messages
+            {t("open")}
           </ButtonLink>
         </div>
       </div>

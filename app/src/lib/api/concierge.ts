@@ -22,23 +22,17 @@ export type RelationshipToMember =
 // module deals with death and grief. Never relabel it "Declined"/"Rejected"
 // anywhere in the UI (explicit backend instruction; mirrored from mobile's
 // src/api/concierge.ts, which carries the same rule).
-export const CONCIERGE_STATUS_LABELS: Record<ConciergeStatus, string> = {
-  submitted: "Submitted",
-  under_review: "In review",
-  arrangements_in_progress: "Arrangements in progress",
-  completed: "Completed",
-  unable_to_assist: "Unable to assist",
-};
 
-export const RELATIONSHIP_LABELS: Record<RelationshipToMember, string> = {
-  spouse: "Spouse",
-  parent: "Parent",
-  child: "Child",
-  sibling: "Sibling",
-  grandparent: "Grandparent",
-  other_relative: "Other relative",
-  other: "Other",
-};
+/** In the order the form offers them. Their names are in the Labels.conciergeRelationship messages. */
+export const CONCIERGE_RELATIONSHIPS: RelationshipToMember[] = [
+  "spouse",
+  "parent",
+  "child",
+  "sibling",
+  "grandparent",
+  "other_relative",
+  "other",
+];
 
 export interface ConciergeRequestItem {
   id: string;
@@ -101,19 +95,7 @@ export type ConciergeServiceType =
 
 export type ConciergeServiceStatus = "pending" | "in_progress" | "completed";
 
-export const CONCIERGE_SERVICE_TYPE_LABELS: Record<ConciergeServiceType, string> = {
-  funeral_bereavement_coordination: "Funeral & bereavement coordination",
-  mortuary_arrangements: "Mortuary arrangements",
-  documentation: "Documentation",
-  transportation_of_remains: "Transportation of remains",
-  other: "Other",
-};
 
-export const CONCIERGE_SERVICE_STATUS_LABELS: Record<ConciergeServiceStatus, string> = {
-  pending: "Pending",
-  in_progress: "In progress",
-  completed: "Completed",
-};
 
 export interface ConciergeServiceItem {
   id: string;
@@ -137,12 +119,8 @@ export async function listConciergeServices(requestId: string): Promise<Concierg
 
 export type ConciergeDocumentType = "death_certificate" | "permit" | "identification" | "other";
 
-export const CONCIERGE_DOCUMENT_TYPE_OPTIONS: { value: ConciergeDocumentType; label: string }[] = [
-  { value: "death_certificate", label: "Death certificate" },
-  { value: "permit", label: "Permit" },
-  { value: "identification", label: "Identification" },
-  { value: "other", label: "Other" },
-];
+/** In the order the uploader offers them. Their names are in the Labels.conciergeDocument messages. */
+export const CONCIERGE_DOCUMENT_TYPES: ConciergeDocumentType[] = ["death_certificate", "permit", "identification", "other"];
 
 export interface ConciergeDocumentItem {
   id: string;

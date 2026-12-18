@@ -1,49 +1,53 @@
-import Link from "next/link";
 import { Building2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Card } from "@/components/app/Card";
 import { DataTable } from "@/components/app/DataTable";
 import { StatusPill, type Tone } from "@/components/app/Badge";
 import type { DashboardOrganization } from "@/lib/api/dashboard";
+import { useLabels } from "@/i18n/useLabels";
+import { Link } from "@/i18n/navigation";
 
-const ORG_STATUS: Record<DashboardOrganization["status"], { label: string; tone: Tone }> = {
-  approved: { label: "Approved", tone: "green" },
-  pending: { label: "Pending review", tone: "orange" },
-  rejected: { label: "Not approved", tone: "red" },
+const ORG_STATUS_TONE: Record<DashboardOrganization["status"], Tone> = {
+  approved: "green",
+  pending: "orange",
+  rejected: "red",
 };
 
 /** The member's organizations, as the kit's "Companies" table. */
 export function OrganizationsSection({ organizations }: { organizations: DashboardOrganization[] }) {
+  const t = useTranslations("Dashboard.organizations");
+  const labels = useLabels();
   return (
-    <Card title="Your organizations" titleId="organizations-heading">
+    <Card title={t("title")} titleId="organizations-heading">
       <DataTable
-        caption="Organizations you belong to"
+        caption={t("caption")}
         columns={[
           {
-            header: "Organization",
+            header: t("organization"),
             cell: (org) => (
               <span className="flex items-center gap-3">
                 <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-wash text-muted">
                   <Building2 size={16} strokeWidth={1.75} aria-hidden="true" />
                 </span>
                 <Link href={`/organizations/${org.id}`} className="font-medium text-ink underline-offset-2 hover:underline">
-                  {org.name}
+                  <bdi>{org.name}</bdi>
                 </Link>
               </span>
             ),
           },
           {
-            header: "Your role",
-            cell: (org) => (org.is_authorized_representative ? "Authorized representative" : "Member"),
+            header: t("role"),
+            cell: (org) => (org.is_authorized_representative ? t("authorizedRepresentative") : t("member")),
           },
           {
-            header: "Status",
+            header: t("status"),
             className: "w-[160px]",
-            cell: (org) => <StatusPill tone={ORG_STATUS[org.status].tone}>{ORG_STATUS[org.status].label}</StatusPill>,
+            cell: (org) => <StatusPill tone={ORG_STATUS_TONE[org.status]}>{labels.orgStatus(org.status)}</StatusPill>,
           },
         ]}
         rows={organizations}
         getKey={(org) => org.id}
-        empty="You're not part of any organizations yet. Ask the organization for their invite link or QR code to join."
+        empty={t("empty")}
       />
     </Card>
   );

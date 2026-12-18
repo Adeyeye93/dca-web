@@ -7,7 +7,7 @@ export async function POST(request: Request) {
   const response = await djangoFetch("/accounts/register/", {
     method: "POST",
     body: JSON.stringify(body),
-  });
+  }, request);
   const data = await readJsonSafe(response);
 
   return NextResponse.json(data, { status: response.status });

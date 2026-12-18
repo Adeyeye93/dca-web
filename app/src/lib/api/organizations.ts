@@ -162,9 +162,3 @@ export async function getRosterStatusCounts(id: string): Promise<RosterStatusCou
   return (await response.json()) as RosterStatusCounts;
 }
 
-export function formatOrganizationType(type: OrganizationType): string {
-  return type
-    .split("_")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
-}

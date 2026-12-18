@@ -1,19 +1,20 @@
-import Link from "next/link";
 import { MessageCircle } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Card } from "@/components/app/Card";
 import { DataTable } from "@/components/app/DataTable";
 import { StatusPill } from "@/components/app/Badge";
 import { ButtonLink } from "@/components/app/Button";
 import { Notice } from "@/components/app/Notice";
 import {
-  DEPENDENT_RELATIONSHIP_LABELS,
   FAMILY_PLAN_SEATS,
   type Dependent,
   type FamilySponsorship,
 } from "@/lib/api/family";
-import { describeAge } from "@/lib/ages";
+import { ageFromDateOfBirth } from "@/lib/ages";
+import { useLabels } from "@/i18n/useLabels";
 import { TurnedEighteenPrompt } from "@/components/family/TurnedEighteenPrompt";
 import { StatusBadge } from "./StatusBadge";
+import { Link } from "@/i18n/navigation";
 
 interface FamilyAccountSectionProps {
   /** Adults with their own login. */
@@ -38,6 +39,8 @@ export function FamilyAccountSection({
   dependentsError,
   unreadBySponsorship,
 }: FamilyAccountSectionProps) {
+  const t = useTranslations("Family");
+  const labels = useLabels();
   const turnedEighteen = dependents?.filter((dependent) => dependent.turned_18) ?? [];
 
   return (
@@ -52,9 +55,9 @@ export function FamilyAccountSection({
       ))}
 
       <Card
-        title="Members with a login"
+        title={t("members.title")}
         titleId="members-heading"
-        actions={<ButtonLink href="/family/add">Add family member</ButtonLink>}
+        actions={<ButtonLink href="/family/add">{t("members.add")}</ButtonLink>}
       >
         {membersError ? (
           <p className="text-sm text-muted">{membersError}</p>
@@ -62,35 +65,35 @@ export function FamilyAccountSection({
           <LoadingRows />
         ) : (
           <DataTable
-            caption="Family members with their own login"
+            caption={t("members.caption")}
             columns={[
               {
-                header: "Name",
+                header: t("members.name"),
                 cell: (sponsorship) => (
                   <span className="font-medium">
-                    {sponsorship.sponsored_user.first_name} {sponsorship.sponsored_user.last_name}
+                    <bdi>{sponsorship.sponsored_user.first_name} {sponsorship.sponsored_user.last_name}</bdi>
                   </span>
                 ),
               },
               {
-                header: "Member ID",
+                header: t("members.memberId"),
                 className: "w-[140px]",
-                cell: (sponsorship) => sponsorship.sponsored_user.account?.member_id ?? "Pending",
+                cell: (sponsorship) => sponsorship.sponsored_user.account?.member_id ?? t("members.pending"),
               },
               {
-                header: "Status",
+                header: t("members.status"),
                 className: "w-[220px]",
                 cell: (sponsorship) => (
                   <span className="flex flex-wrap items-center gap-2">
                     {sponsorship.sponsored_user.account && (
                       <StatusBadge status={sponsorship.sponsored_user.account.status} />
                     )}
-                    {sponsorship.action_required && <StatusPill tone="orange">Action required</StatusPill>}
+                    {sponsorship.action_required && <StatusPill tone="orange">{t("members.actionRequired")}</StatusPill>}
                   </span>
                 ),
               },
               {
-                header: "Messages",
+                header: t("members.messages"),
                 className: "w-[150px]",
                 cell: (sponsorship) => {
                   const unread = unreadBySponsorship[sponsorship.id] ?? 0;
@@ -100,11 +103,11 @@ export function FamilyAccountSection({
                       className="inline-flex items-center gap-1.5 rounded-[4px] border border-ink px-2.5 py-1 text-xs font-medium text-ink hover:bg-wash"
                     >
                       <MessageCircle size={14} aria-hidden="true" />
-                      Messages
+                      {t("members.messages")}
                       {unread > 0 && (
                         <span className="rounded-full bg-ink px-1.5 text-[10px] font-semibold text-white">
                           {unread}
-                          <span className="sr-only"> unread</span>
+                          <span className="sr-only"> {t("members.unread")}</span>
                         </span>
                       )}
                     </Link>
@@ -114,17 +117,17 @@ export function FamilyAccountSection({
             ]}
             rows={members}
             getKey={(sponsorship) => sponsorship.id}
-            empty="No family members with a login yet. Adults 18 or older get their own login."
+            empty={t("members.empty")}
           />
         )}
       </Card>
 
       <Card
-        title="Dependents"
+        title={t("dependents.title")}
         titleId="dependents-heading"
         actions={
           <ButtonLink href="/family/dependents/add" variant="secondary">
-            Add dependent
+            {t("dependents.add")}
           </ButtonLink>
         }
       >
@@ -134,41 +137,44 @@ export function FamilyAccountSection({
           <LoadingRows />
         ) : (
           <DataTable
-            caption="Dependents: children on your family, with no login"
+            caption={t("dependents.caption")}
             columns={[
               {
-                header: "Name",
+                header: t("dependents.name"),
                 cell: (dependent) => (
                   <span className="font-medium">
-                    {dependent.first_name} {dependent.last_name}
+                    <bdi>{dependent.first_name} {dependent.last_name}</bdi>
                   </span>
                 ),
               },
-              { header: "Relationship", cell: (dependent) => DEPENDENT_RELATIONSHIP_LABELS[dependent.relationship] },
+              { header: t("dependents.relationship"), cell: (dependent) => labels.dependentRelationship(dependent.relationship) },
               {
-                header: "Age",
+                header: t("dependents.age"),
                 // An age, never the date of birth itself, on any list.
-                cell: (dependent) =>
-                  dependent.turned_18 ? <StatusPill tone="orange">Turned 18</StatusPill> : describeAge(dependent.date_of_birth),
+                cell: (dependent) => {
+                  if (dependent.turned_18) return <StatusPill tone="orange">{t("dependents.turned18")}</StatusPill>;
+                  const age = ageFromDateOfBirth(dependent.date_of_birth);
+                  return age === null || age < 0 ? null : t("dependents.ageValue", { age });
+                },
               },
-              { header: "Member ID", className: "w-[140px]", cell: (dependent) => dependent.member_id },
+              { header: t("dependents.memberId"), className: "w-[140px]", cell: (dependent) => dependent.member_id },
               {
-                header: "Action",
-                className: "w-[90px] text-right",
+                header: t("dependents.action"),
+                className: "w-[90px] text-end",
                 cell: (dependent) => (
                   <Link
                     href={`/family/dependents/${dependent.id}`}
                     className="text-sm font-medium text-ink underline underline-offset-2"
-                    aria-label={`Edit ${dependent.first_name} ${dependent.last_name}`}
+                    aria-label={t("dependents.editLabel", { name: `${dependent.first_name} ${dependent.last_name}`.trim() })}
                   >
-                    Edit
+                    {t("dependents.edit")}
                   </Link>
                 ),
               },
             ]}
             rows={dependents}
             getKey={(dependent) => dependent.id}
-            empty="No dependents yet. Children under 18 are added as dependents, with no login."
+            empty={t("dependents.empty")}
           />
         )}
       </Card>
@@ -181,14 +187,14 @@ export function FamilyAccountSection({
  * none. Display only: the backend enforces the real limit at checkout.
  */
 function SeatSummary({ memberCount }: { memberCount: number }) {
+  const t = useTranslations("Family");
   const seatsInUse = memberCount + 1;
   const overLimit = seatsInUse > FAMILY_PLAN_SEATS;
   return (
     <Notice tone={overLimit ? "orange" : "neutral"}>
       {overLimit
-        ? `A Family plan covers up to ${FAMILY_PLAN_SEATS} people with a login, you included. You have ${seatsInUse}.`
-        : `${seatsInUse} of ${FAMILY_PLAN_SEATS} Family plan seats in use (you and members with a login).`}{" "}
-      Dependents don&apos;t take a seat.
+        ? t("seatsOver", { total: FAMILY_PLAN_SEATS, used: seatsInUse })
+        : t("seats", { total: FAMILY_PLAN_SEATS, used: seatsInUse })}
     </Notice>
   );
 }

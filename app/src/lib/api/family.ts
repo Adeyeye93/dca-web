@@ -142,12 +142,8 @@ export const FAMILY_PLAN_SEATS = 6;
 
 export type DependentRelationship = "child" | "grandchild" | "ward" | "other";
 
-export const DEPENDENT_RELATIONSHIP_LABELS: Record<DependentRelationship, string> = {
-  child: "Child",
-  grandchild: "Grandchild",
-  ward: "Ward",
-  other: "Other",
-};
+/** In the order the form offers them. Their names are in the Labels.dependentRelationship messages. */
+export const DEPENDENT_RELATIONSHIPS: DependentRelationship[] = ["child", "grandchild", "ward", "other"];
 
 /**
  * A child on the sponsor's family: no login, no email, no password, no

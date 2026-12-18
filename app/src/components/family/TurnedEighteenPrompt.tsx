@@ -1,6 +1,7 @@
-import Link from "next/link";
 import { ButtonLink } from "@/components/app/Button";
+import { useTranslations } from "next-intl";
 import type { Dependent } from "@/lib/api/family";
+import { Link } from "@/i18n/navigation";
 
 interface TurnedEighteenPromptProps {
   dependent: Dependent;
@@ -14,25 +15,23 @@ interface TurnedEighteenPromptProps {
  * them. They stay listed until one of those happens.
  */
 export function TurnedEighteenPrompt({ dependent, onRemove }: TurnedEighteenPromptProps) {
+  const t = useTranslations("Family.turned18");
   const name = dependent.first_name;
   const removeClass = "text-sm font-medium text-tone-orange underline underline-offset-2";
   return (
     <div className="flex flex-col gap-3 rounded-[4px] border border-[#f0dcc2] bg-tone-orange-bg px-4 py-3 text-sm leading-[1.5] text-ink">
-      <p>
-        {name} has turned 18. Adults need their own DCA login to stay on your family. You can create a login for{" "}
-        {name} now, or remove them from your family.
-      </p>
+      <p>{t("text", { name })}</p>
       <div className="flex flex-wrap items-center gap-4">
         <ButtonLink href={`/family/add?dependent=${encodeURIComponent(dependent.id)}`}>
-          Create {name}&apos;s login
+          {t("create", { name })}
         </ButtonLink>
         {onRemove ? (
           <button type="button" onClick={onRemove} className={removeClass}>
-            Remove from family
+            {t("remove")}
           </button>
         ) : (
           <Link href={`/family/dependents/${encodeURIComponent(dependent.id)}?confirm=remove`} className={removeClass}>
-            Remove from family
+            {t("remove")}
           </Link>
         )}
       </div>

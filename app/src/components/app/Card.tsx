@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
 import { ChevronRight, type LucideIcon } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 
 interface CardProps {
   title?: ReactNode;
@@ -52,7 +52,7 @@ export function StatCard({ icon: Icon, label, value, href }: StatCardProps) {
         <span className="flex bg-wash p-1 text-ink">
           <Icon size={24} strokeWidth={1.5} aria-hidden="true" />
         </span>
-        {href && <ChevronRight size={14} strokeWidth={2.25} className="text-ink" aria-hidden="true" />}
+        {href && <ChevronRight size={14} strokeWidth={2.25} className="text-ink rtl:-scale-x-100" aria-hidden="true" />}
       </div>
       <div className="flex flex-col gap-1">
         <p className="text-sm font-medium leading-[1.5] text-muted">{label}</p>
