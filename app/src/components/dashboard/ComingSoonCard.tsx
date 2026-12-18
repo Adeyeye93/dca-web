@@ -1,4 +1,5 @@
 import { HandHeart, ShieldCheck } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Card } from "@/components/app/Card";
 import { StubTag } from "./StubTag";
 
@@ -7,20 +8,21 @@ import { StubTag } from "./StubTag";
  * listed honestly (the same convention as mobile), not hidden or faked.
  */
 export function ComingSoonCard() {
+  const t = useTranslations("Dashboard.comingSoon");
   const items = [
     {
       icon: ShieldCheck,
-      title: "Verify your identity with DC Verify",
-      text: "Required before requests can be processed.",
+      title: t("dcVerifyTitle"),
+      text: t("dcVerifyText"),
     },
     {
       icon: HandHeart,
-      title: "Life Solidarity Program",
-      text: "Mutual support for members facing hardship abroad. Your enrollment will sync here once connected.",
+      title: t("solidarityTitle"),
+      text: t("solidarityText"),
     },
   ];
   return (
-    <Card title="Coming soon" titleId="coming-soon-heading">
+    <Card title={t("title")} titleId="coming-soon-heading">
       <ul className="flex flex-col gap-4">
         {items.map(({ icon: Icon, title, text }) => (
           <li key={title} className="flex gap-3">

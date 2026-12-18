@@ -12,21 +12,9 @@ export type RepatriationStatus =
 
 export type RepatriationReason = "medical" | "bereavement" | "humanitarian" | "other";
 
-export const REPATRIATION_STATUS_LABELS: Record<RepatriationStatus, string> = {
-  requested: "Requested",
-  under_review: "Under review",
-  approved: "Approved",
-  in_progress: "In progress",
-  completed: "Completed",
-  declined: "Declined",
-};
 
-export const REPATRIATION_REASON_LABELS: Record<RepatriationReason, string> = {
-  medical: "Medical",
-  bereavement: "Bereavement",
-  humanitarian: "Humanitarian",
-  other: "Other",
-};
+/** In the order the form offers them. Their names are in the Labels.repatriationReason messages. */
+export const REPATRIATION_REASONS: RepatriationReason[] = ["medical", "bereavement", "humanitarian", "other"];
 
 export interface RepatriationRequestItem {
   id: string;
@@ -82,12 +70,8 @@ export async function createRepatriationRequest(
 
 export type RepatriationDocumentType = "passport" | "id" | "medical_report" | "other";
 
-export const REPATRIATION_DOCUMENT_TYPE_OPTIONS: { value: RepatriationDocumentType; label: string }[] = [
-  { value: "passport", label: "Passport" },
-  { value: "id", label: "ID" },
-  { value: "medical_report", label: "Medical report" },
-  { value: "other", label: "Other" },
-];
+/** In the order the uploader offers them. Their names are in the Labels.repatriationDocument messages. */
+export const REPATRIATION_DOCUMENT_TYPES: RepatriationDocumentType[] = ["passport", "id", "medical_report", "other"];
 
 export interface RepatriationDocumentItem {
   id: string;

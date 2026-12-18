@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useTranslations } from "next-intl";
 
 export interface DetailItem {
   label: string;
@@ -31,11 +32,12 @@ export function DetailLayout({ main, side }: { main: ReactNode; side: ReactNode 
 
 /** A grey placeholder block while content loads. */
 export function LoadingBlock({ className = "h-[160px]" }: { className?: string }) {
+  const t = useTranslations("Common");
   return (
     <>
       <div className={`animate-pulse rounded-[4px] border border-line bg-canvas ${className}`} aria-hidden="true" />
       <p className="sr-only" role="status">
-        Loading…
+        {t("loading")}
       </p>
     </>
   );

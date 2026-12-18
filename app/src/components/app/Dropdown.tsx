@@ -8,7 +8,7 @@ interface DropdownProps {
   /** Accessible name when the label is not plain text. */
   ariaLabel?: string;
   buttonClassName: string;
-  align?: "left" | "right";
+  align?: "start" | "end";
   /** The panel's contents. Call close() after an item is chosen. */
   children: (close: () => void) => ReactNode;
 }
@@ -18,7 +18,7 @@ interface DropdownProps {
  * an ARIA menu, so Tab and Enter work as everywhere else). Closes on an
  * outside click or Escape, and hands focus back to the button on Escape.
  */
-export function Dropdown({ label, ariaLabel, buttonClassName, align = "right", children }: DropdownProps) {
+export function Dropdown({ label, ariaLabel, buttonClassName, align = "end", children }: DropdownProps) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -60,7 +60,7 @@ export function Dropdown({ label, ariaLabel, buttonClassName, align = "right", c
         id={panelId}
         hidden={!open}
         className={`absolute top-[calc(100%+8px)] z-50 min-w-[220px] rounded-[4px] border border-line bg-white p-2 shadow-[0_12px_32px_rgba(0,0,0,0.08)] ${
-          align === "right" ? "right-0" : "left-0"
+          align === "end" ? "end-0" : "start-0"
         }`}
       >
         {children(() => setOpen(false))}
@@ -71,4 +71,4 @@ export function Dropdown({ label, ariaLabel, buttonClassName, align = "right", c
 
 /** One row in a Dropdown panel. Give it either href (rendered by the caller) or use as a button. */
 export const DROPDOWN_ITEM =
-  "flex w-full items-center gap-3 rounded-[4px] px-2 py-2 text-left text-sm font-medium leading-[1.5] text-ink hover:bg-wash focus-visible:outline-2 focus-visible:outline-ink";
+  "flex w-full items-center gap-3 rounded-[4px] px-2 py-2 text-start text-sm font-medium leading-[1.5] text-ink hover:bg-wash focus-visible:outline-2 focus-visible:outline-ink";

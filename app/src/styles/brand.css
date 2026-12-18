@@ -7,9 +7,9 @@
 @import "./brand-fonts.css";
 
 .brand-root {
-  --font-volkhov: "Volkhov";
-  --font-poppins: "Poppins";
-  --font-open-sans: "Open Sans";
+  --font-volkhov: "Volkhov", "Cairo";
+  --font-poppins: "Poppins", "Cairo";
+  --font-open-sans: "Open Sans", "Cairo";
 
   --brand-ink: #181e4b;
   --brand-heading: #14183e;

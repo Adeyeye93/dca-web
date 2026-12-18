@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import { Notice } from "./Notice";
 
 /** The kit's text field: grey outline, 4px corners, 12px by 10px padding. */
@@ -22,11 +23,12 @@ interface FieldProps {
 
 /** A label, its input, and a hint or error underneath (linked by fieldA11y). */
 export function Field({ label, htmlFor, hint, error, optional, children }: FieldProps) {
+  const t = useTranslations("Common");
   return (
     <div className="flex flex-col gap-2">
       <label htmlFor={htmlFor} className="text-sm font-medium leading-[1.5] text-ink">
         {label}
-        {optional && <span className="font-normal text-muted"> (optional)</span>}
+        {optional && <span className="font-normal text-muted"> {t("optional")}</span>}
       </label>
       {children}
       {error ? (

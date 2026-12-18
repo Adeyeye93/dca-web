@@ -1,15 +1,17 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { DcaMark } from "@/components/DcaMark";
+import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { preloadBrandFonts } from "@/styles/preloadBrandFonts";
 import "@/styles/brand.css";
 import "./auth.css";
+import { Link } from "@/i18n/navigation";
 
 interface AuthShellProps {
   /** Small coral line above the title, as on the landing page hero. */
   eyebrow: string;
-  title: string;
+  title: ReactNode;
   subtitle: ReactNode;
   /** The panel's headline. Wrap one word in <AuthUnderline> for the brush stroke. */
   asideHeading: ReactNode;
@@ -23,6 +25,7 @@ interface AuthShellProps {
  * (hidden on small screens).
  */
 export function AuthShell({ eyebrow, title, subtitle, asideHeading, asideText, children }: AuthShellProps) {
+  const t = useTranslations("Auth");
   preloadBrandFonts();
   return (
     <div className="brand-root auth-root">
@@ -30,8 +33,9 @@ export function AuthShell({ eyebrow, title, subtitle, asideHeading, asideText, c
         <header className="auth-header">
           <Link href="/" className="auth-brand">
             <DcaMark size={36} />
-            <span>Diaspora Care Alliance</span>
+            <span>{t("brand")}</span>
           </Link>
+          <LocaleSwitcher />
         </header>
 
         <main className="auth-content">

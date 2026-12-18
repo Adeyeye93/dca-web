@@ -1,9 +1,16 @@
 import "server-only";
 import { serverEnv } from "@/lib/config/serverEnv";
 
-/** Server-to-server calls to Django, used only inside Next.js Route Handlers. */
-export async function djangoFetch(path: string, init: RequestInit = {}): Promise<Response> {
+/**
+ * Server-to-server calls to Django, used only inside Next.js Route Handlers.
+ * Pass the incoming request as `from` to forward the member's language.
+ */
+export async function djangoFetch(path: string, init: RequestInit = {}, from?: Request): Promise<Response> {
   const headers = new Headers(init.headers);
+  const language = from?.headers.get("Accept-Language");
+  if (language && !headers.has("Accept-Language")) {
+    headers.set("Accept-Language", language);
+  }
   if (init.body && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }

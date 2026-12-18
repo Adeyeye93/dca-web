@@ -1,6 +1,6 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
-import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 
 type Variant = "primary" | "secondary" | "danger";
 

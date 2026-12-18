@@ -9,6 +9,8 @@
  * shift them by the browser's timezone.
  */
 
+import { currentLocale } from "@/i18n/runtime";
+
 export const ADULT_AGE = 18;
 
 interface CalendarDate {
@@ -59,13 +61,6 @@ export function isAdultDateOfBirth(dateOfBirth: string): boolean {
   return age !== null && age >= ADULT_AGE;
 }
 
-/** "Age 7", or "Under 1" for a baby. Show this instead of a date of birth wherever possible. */
-export function describeAge(dateOfBirth: string): string | null {
-  const age = ageFromDateOfBirth(dateOfBirth);
-  if (age === null || age < 0) return null;
-  return age === 0 ? "Under 1" : `Age ${age}`;
-}
-
 /**
  * "14 March 1990", for the person's own account screen or the sponsor's
  * own dependent screen only. Formatted in UTC from the calendar date, so the
@@ -74,7 +69,7 @@ export function describeAge(dateOfBirth: string): string | null {
 export function formatDateOfBirth(dateOfBirth: string): string {
   const dob = parseIsoDate(dateOfBirth);
   if (!dob) return dateOfBirth;
-  return new Intl.DateTimeFormat(undefined, {
+  return new Intl.DateTimeFormat(currentLocale(), {
     day: "numeric",
     month: "long",
     year: "numeric",

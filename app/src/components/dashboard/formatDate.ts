@@ -1,3 +1,5 @@
+import { currentLocale } from "@/i18n/runtime";
+
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 
 /**
@@ -10,7 +12,7 @@ export function formatDate(iso: string): string {
   const date = new Date(dateOnly ? `${iso}T00:00:00Z` : iso);
   return Number.isNaN(date.getTime())
     ? iso
-    : date.toLocaleDateString(undefined, {
+    : date.toLocaleDateString(currentLocale(), {
         year: "numeric",
         month: "short",
         day: "numeric",
@@ -23,7 +25,7 @@ export function formatDateTime(iso: string): string {
   const date = new Date(iso);
   return Number.isNaN(date.getTime())
     ? iso
-    : date.toLocaleString(undefined, {
+    : date.toLocaleString(currentLocale(), {
         year: "numeric",
         month: "short",
         day: "numeric",

@@ -28,7 +28,7 @@ export function DataTable<T>({ columns, rows, getKey, caption, empty }: DataTabl
   }
   return (
     <div className="-mx-1 overflow-x-auto px-1">
-      <table className="-my-3 w-full min-w-[560px] border-separate border-spacing-y-3 text-left text-sm leading-[1.5]">
+      <table className="-my-3 w-full min-w-[560px] border-separate border-spacing-y-3 text-start text-sm leading-[1.5]">
         <caption className="sr-only">{caption}</caption>
         <thead>
           <tr>
@@ -36,9 +36,9 @@ export function DataTable<T>({ columns, rows, getKey, caption, empty }: DataTabl
               <th
                 key={column.header}
                 scope="col"
-                className={`border-y border-line bg-canvas p-3 font-normal text-muted ${
-                  index === 0 ? "rounded-l-[4px] border-l" : ""
-                } ${index === columns.length - 1 ? "rounded-r-[4px] border-r" : ""} ${column.className ?? ""}`}
+                className={`border-y border-line bg-canvas p-3 text-start font-normal text-muted ${
+                  index === 0 ? "rounded-s-[4px] border-s" : ""
+                } ${index === columns.length - 1 ? "rounded-e-[4px] border-e" : ""} ${column.className ?? ""}`}
               >
                 {column.header}
               </th>
@@ -53,8 +53,8 @@ export function DataTable<T>({ columns, rows, getKey, caption, empty }: DataTabl
                   key={column.header}
                   // The first column is the row's name, in ink; the rest are grey details.
                   className={`border-y border-line bg-white px-3 py-2.5 align-middle ${
-                    index === 0 ? "min-w-[200px] rounded-l-[4px] border-l text-ink" : "text-muted"
-                  } ${index === columns.length - 1 ? "rounded-r-[4px] border-r" : ""} ${column.className ?? ""}`}
+                    index === 0 ? "min-w-[200px] rounded-s-[4px] border-s text-ink" : "text-muted"
+                  } ${index === columns.length - 1 ? "rounded-e-[4px] border-e" : ""} ${column.className ?? ""}`}
                 >
                   {column.cell(row)}
                 </td>

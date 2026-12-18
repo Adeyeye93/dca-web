@@ -1,3 +1,5 @@
+import { fallbackErrorText } from "@/i18n/runtime";
+
 export interface ApiFieldErrors {
   [field: string]: string[];
 }
@@ -47,13 +49,13 @@ export function isApiError(value: unknown): value is ApiError {
 
 export function describeApiError(error: ApiError): string {
   if (error.kind === "network") {
-    return "Network error — check your connection and try again.";
+    return fallbackErrorText("network");
   }
   if (error.kind === "detail") {
     return error.detail;
   }
   const [firstMessage] = Object.values(error.errors)[0] ?? [];
-  return firstMessage ?? "Please check the form and try again.";
+  return firstMessage ?? fallbackErrorText("checkForm");
 }
 
 /**
@@ -63,7 +65,7 @@ export function describeApiError(error: ApiError): string {
  */
 export function formErrorsFrom(caught: unknown): { fieldErrors: ApiFieldErrors; formError: string | null } {
   if (!isApiError(caught)) {
-    return { fieldErrors: {}, formError: "Something went wrong. Please try again." };
+    return { fieldErrors: {}, formError: fallbackErrorText("generic") };
   }
   if (caught.kind === "field") {
     const { non_field_errors: nonFieldErrors, ...fieldErrors } = caught.errors;
@@ -72,5 +74,5 @@ export function formErrorsFrom(caught: unknown): { fieldErrors: ApiFieldErrors; 
   if (caught.kind === "detail") {
     return { fieldErrors: {}, formError: caught.detail };
   }
-  return { fieldErrors: {}, formError: "Network error — check your connection and try again." };
+  return { fieldErrors: {}, formError: fallbackErrorText("network") };
 }

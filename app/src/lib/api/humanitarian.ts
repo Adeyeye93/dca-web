@@ -17,22 +17,14 @@ export type EligibilityCategory =
   | "displacement_or_humanitarian_emergency"
   | "other_vulnerable_approved_program";
 
-export const ELIGIBILITY_CATEGORY_OPTIONS: { value: EligibilityCategory; label: string }[] = [
-  { value: "refugee_asylum_seeker", label: "Refugee / asylum-seeking community" },
-  { value: "internally_displaced", label: "Internally displaced person" },
-  {
-    value: "prisoner_family_affected_by_incarceration",
-    label: "Prisoner or family affected by incarceration",
-  },
-  { value: "new_immigrant_hardship", label: "New immigrant experiencing serious hardship" },
-  {
-    value: "displacement_or_humanitarian_emergency",
-    label: "Family affected by displacement or humanitarian emergency",
-  },
-  {
-    value: "other_vulnerable_approved_program",
-    label: "Other vulnerable person within an approved DCA program",
-  },
+/** In the order the form offers them. Their names are in the Labels.eligibility messages. */
+export const ELIGIBILITY_CATEGORIES: EligibilityCategory[] = [
+  "refugee_asylum_seeker",
+  "internally_displaced",
+  "prisoner_family_affected_by_incarceration",
+  "new_immigrant_hardship",
+  "displacement_or_humanitarian_emergency",
+  "other_vulnerable_approved_program",
 ];
 
 // No member/staff serializer split on this module — every field is visible

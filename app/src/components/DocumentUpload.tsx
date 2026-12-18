@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState, type ChangeEvent, type FormEvent } from "react";
 import { FileText, Upload } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Card } from "@/components/app/Card";
 import { Button } from "@/components/app/Button";
 import { DataTable } from "@/components/app/DataTable";
@@ -67,6 +68,8 @@ export function DocumentUpload({
   const [progress, setProgress] = useState(0);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const idPrefix = useId();
+  const t = useTranslations("Requests.documents");
+  const tCommon = useTranslations("Common");
 
   useEffect(() => {
     let cancelled = false;
@@ -136,14 +139,14 @@ export function DocumentUpload({
               ))}
             </select>
           </Field>
-          <Field label="File" htmlFor={`${idPrefix}-file`} hint="A photo or a PDF.">
+          <Field label={t("file")} htmlFor={`${idPrefix}-file`} hint={t("fileHint")}>
             <input
               id={`${idPrefix}-file`}
               type="file"
               accept="image/*,application/pdf"
               aria-describedby={`${idPrefix}-file-message`}
               onChange={(event: ChangeEvent<HTMLInputElement>) => setFile(event.target.files?.[0] ?? null)}
-              className="w-full text-sm text-muted file:mr-3 file:cursor-pointer file:rounded-[4px] file:border file:border-solid file:border-ink file:bg-white file:px-3 file:py-2 file:text-sm file:font-medium file:text-ink hover:file:bg-wash"
+              className="w-full text-sm text-muted file:me-3 file:cursor-pointer file:rounded-[4px] file:border file:border-solid file:border-ink file:bg-white file:px-3 file:py-2 file:text-sm file:font-medium file:text-ink hover:file:bg-wash"
             />
           </Field>
         </div>
@@ -170,10 +173,10 @@ export function DocumentUpload({
         <LoadingBlock className="h-[64px]" />
       ) : (
         <DataTable
-          caption={`${copy.heading}: uploaded files`}
+          caption={t("caption")}
           columns={[
             {
-              header: "Document",
+              header: t("document"),
               cell: (document) => (
                 <a
                   href={resolveFileUrl(document.file)}
@@ -183,11 +186,11 @@ export function DocumentUpload({
                 >
                   <FileText size={16} strokeWidth={1.75} aria-hidden="true" />
                   {labelFor(document.document_type)}
-                  <span className="sr-only"> (opens in a new tab)</span>
+                  <span className="sr-only"> {tCommon("opensInNewTab")}</span>
                 </a>
               ),
             },
-            { header: "Uploaded", className: "w-[150px] whitespace-nowrap", cell: (document) => formatDate(document.created_at) },
+            { header: t("uploaded"), className: "w-[150px] whitespace-nowrap", cell: (document) => formatDate(document.created_at) },
           ]}
           rows={documents}
           getKey={(document) => document.id}

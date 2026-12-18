@@ -1,5 +1,6 @@
 import { env } from "@/lib/config/env";
 import type { ApiError } from "./errors";
+import { currentLocale } from "@/i18n/runtime";
 
 /**
  * The access token lives in memory only (never localStorage) to limit XSS
@@ -24,7 +25,10 @@ export function registerSessionExpiredHandler(handler: () => void): void {
 
 async function requestNewAccessToken(): Promise<string | null> {
   try {
-    const response = await fetch("/api/auth/refresh", { method: "POST" });
+    const response = await fetch("/api/auth/refresh", {
+      method: "POST",
+      headers: { "Accept-Language": currentLocale() },
+    });
     if (!response.ok) {
       return null;
     }
@@ -64,6 +68,9 @@ export async function apiFetch(path: string, options: FetchOptions = {}): Promis
   if (options.body && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }
+  if (!headers.has("Accept-Language")) {
+    headers.set("Accept-Language", currentLocale());
+  }
 
   let response: Response;
   try {
@@ -99,6 +106,7 @@ function xhrPost(
     if (token) {
       xhr.setRequestHeader("Authorization", `Bearer ${token}`);
     }
+    xhr.setRequestHeader("Accept-Language", currentLocale());
     if (onProgress) {
       xhr.upload.onprogress = (event) => {
         if (event.lengthComputable) {

@@ -3,30 +3,27 @@ import type { ConciergeStatus } from "@/lib/api/concierge";
 import type { HumanitarianCaseStatus } from "@/lib/api/humanitarian";
 import type { RepatriationStatus } from "@/lib/api/repatriation";
 
-/** A request status's wording and chip colour. */
-export interface StatusStyle {
-  label: string;
-  tone: Tone;
-}
-
-export const HUMANITARIAN_STATUS_STYLES: Record<HumanitarianCaseStatus, StatusStyle> = {
-  submitted: { label: "Submitted", tone: "blue" },
-  under_review: { label: "Under review", tone: "purple" },
-  referred: { label: "Referred", tone: "purple" },
-  direct_assistance_considered: { label: "Direct assistance considered", tone: "orange" },
-  closed: { label: "Closed", tone: "neutral" },
+/**
+ * Each request status's chip colour. The wording comes from the Labels
+ * section of the translation files (useLabels).
+ */
+export const HUMANITARIAN_STATUS_TONES: Record<HumanitarianCaseStatus, Tone> = {
+  submitted: "blue",
+  under_review: "purple",
+  referred: "purple",
+  direct_assistance_considered: "orange",
+  closed: "neutral",
 };
 
-export const REPATRIATION_STATUS_STYLES: Record<RepatriationStatus, StatusStyle> = {
-  requested: { label: "Requested", tone: "blue" },
-  under_review: { label: "Under review", tone: "purple" },
-  approved: { label: "Approved", tone: "green" },
-  in_progress: { label: "In progress", tone: "orange" },
-  completed: { label: "Completed", tone: "green" },
-  declined: { label: "Declined", tone: "red" },
+export const REPATRIATION_STATUS_TONES: Record<RepatriationStatus, Tone> = {
+  requested: "blue",
+  under_review: "purple",
+  approved: "green",
+  in_progress: "orange",
+  completed: "green",
+  declined: "red",
 };
 
-/** Labels from the API module; tones chosen to match the other two request types. */
 export const CONCIERGE_STATUS_TONES: Record<ConciergeStatus, Tone> = {
   submitted: "blue",
   under_review: "purple",

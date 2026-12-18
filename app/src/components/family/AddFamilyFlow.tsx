@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { PageBody, PageHeader } from "@/components/app/PageHeader";
 import { Card } from "@/components/app/Card";
 import { Button, ButtonLink } from "@/components/app/Button";
@@ -9,6 +9,7 @@ import { Notice } from "@/components/app/Notice";
 import { createDependent, removeDependent, type Dependent } from "@/lib/api/family";
 import { DependentForm, type DependentFormValues } from "./DependentForm";
 import { MemberLoginForm, type PersonBasics } from "./MemberLoginForm";
+import { useRouter } from "@/i18n/navigation";
 
 type Mode = "login" | "dependent";
 
@@ -31,6 +32,8 @@ interface AddFamilyFlowProps {
  * birth never goes into the URL.
  */
 export function AddFamilyFlow({ initialMode, fromDependent = null, lookupError = null }: AddFamilyFlowProps) {
+  const t = useTranslations("Family.add");
+  const tForm = useTranslations("Family.dependentForm");
   const router = useRouter();
   const [mode, setMode] = useState<Mode>(initialMode);
   const [carried, setCarried] = useState<Partial<DependentFormValues>>(
@@ -74,21 +77,20 @@ export function AddFamilyFlow({ initialMode, fromDependent = null, lookupError =
   if (cleanupFailed && fromDependent) {
     return (
       <>
-        <PageHeader back={{ href: "/family", label: "Family" }} title={`${dependentName}'s login is ready`} />
+        <PageHeader back={{ href: "/family", label: t("back") }} title={t("cleanupTitle", { name: dependentName ?? "" })} />
         <PageBody>
           <Notice
             tone="orange"
             action={
               <div className="flex flex-wrap gap-3">
-                <ButtonLink href={`/family/dependents/${fromDependent.id}?confirm=remove`}>Remove dependent record</ButtonLink>
+                <ButtonLink href={`/family/dependents/${fromDependent.id}?confirm=remove`}>{t("removeRecord")}</ButtonLink>
                 <ButtonLink href="/family" variant="secondary">
-                  Back to family
+                  {t("backToFamily")}
                 </ButtonLink>
               </div>
             }
           >
-            We couldn&apos;t take {dependentName} off your dependents list, so they may show up twice. Please remove their
-            dependent record.
+            {t("cleanupText", { name: dependentName ?? "" })}
           </Notice>
         </PageBody>
       </>
@@ -98,31 +100,30 @@ export function AddFamilyFlow({ initialMode, fromDependent = null, lookupError =
   return mode === "login" ? (
     <>
       <PageHeader
-        back={{ href: "/family", label: "Family" }}
-        title={dependentName ? `Create a login for ${dependentName}` : "Add a family member with a login"}
-        description="For adults 18 or older. They'll get their own DCA login, and you can help manage their account with the permissions you choose."
+        back={{ href: "/family", label: t("back") }}
+        title={dependentName ? t("loginTitleFor", { name: dependentName }) : t("loginTitle")}
+        description={t("loginDescription")}
       />
       <PageBody>
         {lookupError && (
           <Notice tone="red" role="alert">
-            We couldn&apos;t load that dependent ({lookupError}). You can still add a family member below.
+            {t("lookupError", { message: lookupError })}
           </Notice>
         )}
         {fromDependent ? (
           <Notice tone="blue">
-            {dependentName} has turned 18, so they need their own login to stay on your family. Once it&apos;s created,
-            we&apos;ll take them off your dependents list.
+            {t("fromDependent", { name: dependentName ?? "" })}
           </Notice>
         ) : (
           <Notice
             tone="neutral"
             action={
               <Button variant="secondary" onClick={() => switchTo("dependent", carried)}>
-                Add a dependent instead
+                {t("addDependentInstead")}
               </Button>
             }
           >
-            Adding a child under 18? Add them as a dependent instead. Children don&apos;t get a login.
+            {t("childNotice")}
           </Notice>
         )}
         <Card className="max-w-[760px]">
@@ -138,27 +139,27 @@ export function AddFamilyFlow({ initialMode, fromDependent = null, lookupError =
   ) : (
     <>
       <PageHeader
-        back={{ href: "/family", label: "Family" }}
-        title="Add a dependent"
-        description="For children under 18. Dependents don't get a login, email or password, and they don't take a seat on your Family plan."
+        back={{ href: "/family", label: t("back") }}
+        title={t("dependentTitle")}
+        description={t("dependentDescription")}
       />
       <PageBody>
         <Notice
           tone="neutral"
           action={
             <Button variant="secondary" onClick={() => switchTo("login", carried)}>
-              Create a login instead
+              {t("createLoginInstead")}
             </Button>
           }
         >
-          Adding someone 18 or older? Create a login for them instead.
+          {t("adultNotice")}
         </Notice>
         <Card className="max-w-[760px]">
           <DependentForm
             key={formKey}
             initial={carried}
-            submitLabel="Add dependent"
-            submittingLabel="Adding…"
+            submitLabel={tForm("add")}
+            submittingLabel={tForm("adding")}
             onSubmit={handleDependentSubmit}
             onSwitchToLogin={(values) => switchTo("login", values)}
           />

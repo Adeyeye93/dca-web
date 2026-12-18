@@ -17,15 +17,16 @@ export type ResourceCategory =
   | "workplace_culture"
   | "other";
 
-export const RESOURCE_CATEGORY_LABELS: Record<ResourceCategory, string> = {
-  local_institutions: "Understanding Local Institutions",
-  documentation: "Documentation",
-  housing: "Housing",
-  financial_literacy: "Financial Literacy",
-  education_system: "Education System",
-  workplace_culture: "Workplace Culture",
-  other: "Other",
-};
+/** Their names are in the Labels.resourceCategory messages. */
+export const RESOURCE_CATEGORIES: ResourceCategory[] = [
+  "local_institutions",
+  "documentation",
+  "housing",
+  "financial_literacy",
+  "education_system",
+  "workplace_culture",
+  "other",
+];
 
 /**
  * `body` and `external_url` are independent optional strings, not mutually
@@ -133,13 +134,14 @@ export type CareerReferralCategory =
   | "training_programs"
   | "other";
 
-export const CAREER_REFERRAL_CATEGORY_LABELS: Record<CareerReferralCategory, string> = {
-  credential_evaluation: "Credential Evaluation",
-  professional_licensing: "Professional Licensing Guidance",
-  job_search_resources: "Job-Search Resources",
-  training_programs: "Training Programs",
-  other: "Other",
-};
+/** Their names are in the Labels.careerCategory messages. */
+export const CAREER_REFERRAL_CATEGORIES: CareerReferralCategory[] = [
+  "credential_evaluation",
+  "professional_licensing",
+  "job_search_resources",
+  "training_programs",
+  "other",
+];
 
 export interface Provider {
   id: string;

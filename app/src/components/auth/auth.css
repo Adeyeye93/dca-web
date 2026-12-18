@@ -27,7 +27,7 @@
   position: absolute;
   z-index: -1;
   top: -160px;
-  left: -200px;
+  inset-inline-start: -200px;
   width: 480px;
   height: 500px;
   border-radius: 50%;
@@ -301,7 +301,7 @@
   content: "";
   position: absolute;
   z-index: -1;
-  left: 0;
+  inset-inline-start: 0;
   bottom: 0.12em;
   width: calc(100% + 0.4em);
   height: 0.22em;
@@ -399,7 +399,7 @@
     position: absolute;
     z-index: -1;
     top: -120px;
-    right: -120px;
+    inset-inline-end: -120px;
     width: 300px;
     height: 300px;
     border-radius: 50%;
@@ -428,4 +428,18 @@
   .auth-row {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Brand on the start side, language picker on the end side. */
+.auth-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Right to left (Arabic): mirror the traveller and planes with the layout. */
+[dir="rtl"] .auth-visual,
+[dir="rtl"] .auth-underlined::before {
+  transform: scaleX(-1);
 }
