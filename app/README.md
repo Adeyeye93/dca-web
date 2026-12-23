@@ -47,18 +47,20 @@ so a production deployment must be served over HTTPS.
 
 ## Languages
 
-English, French, Spanish and Arabic, using
+English, French, Spanish, Brazilian Portuguese and Arabic, using
 [next-intl](https://next-intl.dev):
 
 - English addresses have no prefix (`/dashboard`); the others do
-  (`/fr/dashboard`, `/es/…`, `/ar/…`).
-- The text lives in `messages/{en,fr,es,ar}.json`. Every file must have the
+  (`/fr/dashboard`, `/es/…`, `/pt/…`, `/ar/…`).
+- The text lives in `messages/{en,fr,es,pt,ar}.json`. Every file must have the
   same keys.
 - Arabic is right to left. Use logical CSS properties and Tailwind classes
   (`ms-*`, `ps-*`, `start-*`, `text-start`) rather than left and right ones.
   Wrap text that comes from users or the server in `<bdi>` or `dir="auto"`.
-- The French, Spanish and Arabic text is a draft and needs review by native
-  speakers.
+- The French, Spanish, Portuguese and Arabic text is a draft and needs review
+  by native speakers.
+- In Portuguese, CLDR counts 0 as singular ("0 pessoa"). Plural messages in
+  `pt.json` give 0 its own `=0` case so it reads "0 pessoas".
 
 ## Layout
 

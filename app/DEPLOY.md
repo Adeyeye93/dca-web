@@ -97,8 +97,8 @@ registration, session refresh and sign-out.
 
 ## Check it works
 
-- `https://diasporacarealliance.com` shows the landing page. `/fr`, `/es` and `/ar` show
-  French, Spanish and Arabic, and Arabic reads right to left.
+- `https://diasporacarealliance.com` shows the landing page. `/fr`, `/es`, `/pt` and
+  `/ar` show French, Spanish, Portuguese and Arabic, and Arabic reads right to left.
 - Sign in, then reload the page. You should still be signed in. If you're
   signed out, see Troubleshooting below.
 - `curl -sI https://diasporacarealliance.com` shows `strict-transport-security`,

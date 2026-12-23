@@ -2,7 +2,7 @@ import { hasLocale } from "next-intl";
 import { defineRouting } from "next-intl/routing";
 
 export const routing = defineRouting({
-  locales: ["en", "fr", "es", "ar"],
+  locales: ["en", "fr", "es", "pt", "ar"],
   defaultLocale: "en",
   // English keeps today's addresses (/dashboard); the other languages get a
   // prefix (/fr/dashboard). Old links keep working, and each language has
@@ -27,5 +27,6 @@ export const LOCALE_NAMES: Record<Locale, string> = {
   en: "English",
   fr: "Français",
   es: "Español",
+  pt: "Português",
   ar: "العربية",
 };

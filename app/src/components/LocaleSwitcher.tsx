@@ -18,8 +18,8 @@ interface LocaleSwitcherProps {
 /**
  * Picks the site's language. A native select, so it works the same with a
  * keyboard, a screen reader or a phone's picker. Switching keeps the visitor
- * on the same page, query string included; next-intl swaps the /fr, /es or
- * /ar prefix and remembers the choice in its locale cookie.
+ * on the same page, query string included; next-intl swaps the /fr, /es,
+ * /pt or /ar prefix and remembers the choice in its locale cookie.
  */
 export function LocaleSwitcher({ compact = false, className = "" }: LocaleSwitcherProps) {
   const t = useTranslations("Common");
