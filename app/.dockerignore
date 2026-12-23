@@ -1,0 +1,12 @@
+# Keep the build context small, and keep secrets and local builds out of the image.
+node_modules
+.next
+.git
+.env*
+npm-debug.log*
+tsconfig.tsbuildinfo
+next-env.d.ts
+Dockerfile
+compose.yaml
+deploy
+*.md
