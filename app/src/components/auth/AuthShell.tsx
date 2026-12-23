@@ -35,7 +35,9 @@ export function AuthShell({ eyebrow, title, subtitle, asideHeading, asideText, c
             <DcaMark size={36} />
             <span>{t("brand")}</span>
           </Link>
-          <LocaleSwitcher />
+          {/* On phones the full menu doesn't fit beside the name, so show the compact one. */}
+          <LocaleSwitcher className="max-sm:hidden" />
+          <LocaleSwitcher compact className="sm:hidden" />
         </header>
 
         <main className="auth-content">

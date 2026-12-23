@@ -48,6 +48,9 @@ export interface RegisterPayload {
    * except the member's own /accounts/me/.
    */
   date_of_birth: string;
+  /** Signing up accepts the Terms and Privacy Policy: the versions shown on the form (see acceptedVersions). */
+  accepted_terms_version: string;
+  accepted_privacy_version: string;
 }
 
 export interface RegisteredUser {

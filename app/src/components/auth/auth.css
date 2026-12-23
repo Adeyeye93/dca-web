@@ -443,3 +443,83 @@
 [dir="rtl"] .auth-underlined::before {
   transform: scaleX(-1);
 }
+
+/* ---------- Terms and Privacy consent ---------- */
+
+.auth-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--brand-text);
+}
+
+.auth-consent label {
+  cursor: pointer;
+}
+
+.auth-checkbox {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  /* Centres the box on the first line of text. */
+  margin-top: 2.5px;
+  accent-color: var(--brand-purple);
+  cursor: pointer;
+}
+
+.auth-checkbox:disabled {
+  cursor: progress;
+}
+
+.auth-checkbox[aria-invalid="true"] {
+  outline: 2px solid #c44536;
+  outline-offset: 2px;
+}
+
+.auth-consent a,
+.auth-text-button {
+  font-weight: 600;
+  color: var(--brand-coral);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth-text-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.auth-consent-failed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+/* Like the "Sign in" link beside it: underlined on hover only. */
+.auth-switch .auth-text-button {
+  text-decoration: none;
+}
+
+.auth-switch .auth-text-button:hover {
+  text-decoration: underline;
+}
+
+/* Small phones: a slightly smaller name keeps it on one line beside the
+   compact language menu down to 360px; below that it wraps rather than
+   pushing the menu off screen. */
+@media (max-width: 400px) {
+  .auth-brand {
+    min-width: 0;
+    font-size: 16px;
+    line-height: 1.2;
+    white-space: normal;
+  }
+}

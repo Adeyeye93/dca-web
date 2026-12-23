@@ -3,9 +3,11 @@
 import { Suspense, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { AuthShell, AuthUnderline } from "@/components/auth/AuthShell";
+import { PolicyConsent, policyErrorFrom, useLegalVersions } from "@/components/auth/PolicyConsent";
 import { useTranslations } from "next-intl";
 import { DateOfBirthInput } from "@/components/DateOfBirthInput";
 import { useAuth } from "@/context/AuthContext";
+import { acceptedVersions } from "@/lib/api/accounts";
 import { enrollInOrganization } from "@/lib/api/organizations";
 import { isApiError, type ApiFieldErrors } from "@/lib/api/errors";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -37,6 +39,7 @@ export default function RegisterPage() {
 function RegisterForm() {
   const t = useTranslations("Auth.register");
   const tError = useTranslations("Errors");
+  const tPolicies = useTranslations("Auth.policies");
   const { register } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -49,6 +52,9 @@ function RegisterForm() {
   const [fieldErrors, setFieldErrors] = useState<ApiFieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const { policies, failed: policiesFailed, reload: reloadPolicies } = useLegalVersions();
+  const [agreed, setAgreed] = useState(false);
+  const [consentError, setConsentError] = useState<string | null>(null);
 
   function updateField(field: keyof RegisterForm) {
     return (event: ChangeEvent<HTMLInputElement>) => {
@@ -60,9 +66,20 @@ function RegisterForm() {
     event.preventDefault();
     setFormError(null);
     setFieldErrors({});
+    setConsentError(null);
+    // If the documents couldn't load, the notice above the button already
+    // says so and offers a retry.
+    if (!policies) {
+      if (!policiesFailed) setConsentError(tPolicies("required"));
+      return;
+    }
+    if (!agreed) {
+      setConsentError(tPolicies("required"));
+      return;
+    }
     setSubmitting(true);
     try {
-      await register(form);
+      await register({ ...form, ...acceptedVersions(policies) });
       if (joinCode) {
         try {
           await enrollInOrganization(joinCode);
@@ -77,6 +94,14 @@ function RegisterForm() {
       if (isApiError(caught)) {
         if (caught.kind === "field") {
           setFieldErrors(caught.errors);
+          // The documents changed while the form was open: show the new
+          // ones and ask again.
+          const policyError = policyErrorFrom(caught.errors);
+          if (policyError) {
+            setConsentError(policyError);
+            setAgreed(false);
+            reloadPolicies();
+          }
         } else if (caught.kind === "detail") {
           setFormError(caught.detail);
         } else {
@@ -182,6 +207,18 @@ function RegisterForm() {
             onChange={updateField("password")}
           />
         </Field>
+
+        <PolicyConsent
+          policies={policies}
+          failed={policiesFailed}
+          onRetry={reloadPolicies}
+          checked={agreed}
+          onCheckedChange={(checked) => {
+            setAgreed(checked);
+            if (checked) setConsentError(null);
+          }}
+          error={consentError}
+        />
 
         {formError && (
           <p role="alert" className="auth-notice auth-notice-error">

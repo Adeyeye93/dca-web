@@ -205,6 +205,23 @@
       "haveAccount": "Vous avez déjà un compte ?",
       "signIn": "Se connecter"
     },
+    "policies": {
+      "consent": "J’ai lu et j’accepte les <terms>Conditions d’utilisation</terms> et la <privacy>Politique de confidentialité</privacy>.",
+      "required": "Veuillez cocher la case pour accepter les Conditions d’utilisation et la Politique de confidentialité.",
+      "loadFailed": "Impossible de charger les Conditions d’utilisation et la Politique de confidentialité.",
+      "retry": "Réessayer"
+    },
+    "acceptPolicies": {
+      "eyebrow": "Avant de continuer",
+      "title": "Consultez nos conditions",
+      "subtitle": "Veuillez lire les Conditions d’utilisation et la Politique de confidentialité, puis les accepter pour continuer à utiliser DCA.",
+      "asideHeading": "Votre confiance compte pour <underline>nous.</underline>",
+      "asideText": "Chez DCA, tout le monde accepte les mêmes conditions : vous savez ainsi comment nous travaillons ensemble et comment nous protégeons vos informations.",
+      "submit": "Accepter et continuer",
+      "submitting": "Enregistrement…",
+      "notNow": "Vous ne souhaitez pas accepter maintenant ?",
+      "logOut": "Se déconnecter"
+    },
     "join": {
       "invitation": "Invitation",
       "checking": "Vérification de votre invitation…",
@@ -763,6 +780,17 @@
       "hint": "Vérifiez-la attentivement : vous ne pouvez la saisir qu’une seule fois. Ensuite, seule DCA pourra la corriger.",
       "submit": "Enregistrer la date de naissance",
       "saving": "Enregistrement…"
+    }
+  },
+  "Legal": {
+    "eyebrow": "Informations légales",
+    "pending": "Nous finalisons ce document. Il sera publié ici prochainement.",
+    "backHome": "Retour à l’accueil",
+    "terms": {
+      "title": "Conditions d’utilisation"
+    },
+    "privacy": {
+      "title": "Politique de confidentialité"
     }
   }
 }

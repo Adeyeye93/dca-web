@@ -205,6 +205,23 @@
       "haveAccount": "Already have an account?",
       "signIn": "Sign in"
     },
+    "policies": {
+      "consent": "I have read and agree to the <terms>Terms of Service</terms> and the <privacy>Privacy Policy</privacy>.",
+      "required": "Please tick the box to agree to the Terms of Service and the Privacy Policy.",
+      "loadFailed": "We couldn’t load the Terms of Service and the Privacy Policy.",
+      "retry": "Try again"
+    },
+    "acceptPolicies": {
+      "eyebrow": "Before you continue",
+      "title": "Review our terms",
+      "subtitle": "Please read the Terms of Service and the Privacy Policy, and accept them to keep using DCA.",
+      "asideHeading": "Your trust matters to <underline>us.</underline>",
+      "asideText": "Everyone at DCA agrees to the same terms, so you know how we work together and how we look after your information.",
+      "submit": "Accept and continue",
+      "submitting": "Saving…",
+      "notNow": "Not ready to accept?",
+      "logOut": "Log out"
+    },
     "join": {
       "invitation": "Invitation",
       "checking": "Checking your invite…",
@@ -763,6 +780,17 @@
       "hint": "Please check it carefully. You can only set it once. After that, DCA has to correct it for you.",
       "submit": "Save date of birth",
       "saving": "Saving…"
+    }
+  },
+  "Legal": {
+    "eyebrow": "Legal",
+    "pending": "We’re finalising this document. It will be published here soon.",
+    "backHome": "Back to the home page",
+    "terms": {
+      "title": "Terms of Service"
+    },
+    "privacy": {
+      "title": "Privacy Policy"
     }
   }
 }

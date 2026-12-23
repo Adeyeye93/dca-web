@@ -1,0 +1,99 @@
+/* The Terms of Service and Privacy Policy pages, in the landing page's
+   style: brand.css colours and type, one readable column. */
+
+.legal-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 40px clamp(24px, 6vw, 96px) 56px;
+  background: #ffffff;
+}
+
+.legal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.legal-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-volkhov), Georgia, serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--brand-ink);
+  white-space: nowrap;
+}
+
+.legal-main {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding-top: clamp(48px, 10vh, 112px);
+}
+
+.legal-eyebrow {
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--brand-coral);
+  text-transform: uppercase;
+}
+
+.legal-title {
+  margin-top: 10px;
+  font-family: var(--font-volkhov), Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(34px, 5vw, 48px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--brand-ink);
+}
+
+.legal-pending {
+  margin-top: 28px;
+  padding: 20px 24px;
+  border: 1px solid #f5ddb3;
+  border-radius: 10px;
+  background: var(--brand-peach);
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--brand-ink);
+}
+
+.legal-back {
+  display: inline-block;
+  margin-top: 32px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--brand-coral);
+}
+
+.legal-back:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .legal-root {
+    padding: 24px 16px 40px;
+  }
+
+  .legal-brand {
+    font-size: 17px;
+  }
+}
+
+/* As on the sign-in pages: on small phones the name shrinks, then wraps,
+   rather than pushing the language menu off screen. */
+@media (max-width: 400px) {
+  .legal-brand {
+    min-width: 0;
+    font-size: 16px;
+    line-height: 1.2;
+    white-space: normal;
+  }
+}

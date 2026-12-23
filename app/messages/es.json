@@ -205,6 +205,23 @@
       "haveAccount": "¿Ya tiene una cuenta?",
       "signIn": "Iniciar sesión"
     },
+    "policies": {
+      "consent": "He leído y acepto los <terms>Términos del servicio</terms> y la <privacy>Política de privacidad</privacy>.",
+      "required": "Marque la casilla para aceptar los Términos del servicio y la Política de privacidad.",
+      "loadFailed": "No pudimos cargar los Términos del servicio y la Política de privacidad.",
+      "retry": "Intentar de nuevo"
+    },
+    "acceptPolicies": {
+      "eyebrow": "Antes de continuar",
+      "title": "Revise nuestras condiciones",
+      "subtitle": "Lea los Términos del servicio y la Política de privacidad, y acéptelos para seguir usando DCA.",
+      "asideHeading": "Su confianza es importante para <underline>nosotros.</underline>",
+      "asideText": "En DCA todos aceptamos las mismas condiciones, para que sepa cómo trabajamos juntos y cómo cuidamos su información.",
+      "submit": "Aceptar y continuar",
+      "submitting": "Guardando…",
+      "notNow": "¿No está listo para aceptar?",
+      "logOut": "Cerrar sesión"
+    },
     "join": {
       "invitation": "Invitación",
       "checking": "Comprobando su invitación…",
@@ -763,6 +780,17 @@
       "hint": "Revísela con atención. Solo puede indicarla una vez; después, tendrá que corregirla DCA.",
       "submit": "Guardar fecha de nacimiento",
       "saving": "Guardando…"
+    }
+  },
+  "Legal": {
+    "eyebrow": "Información legal",
+    "pending": "Estamos terminando este documento. Se publicará aquí pronto.",
+    "backHome": "Volver a la página de inicio",
+    "terms": {
+      "title": "Términos del servicio"
+    },
+    "privacy": {
+      "title": "Política de privacidad"
     }
   }
 }

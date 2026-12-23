@@ -1291,6 +1291,25 @@
   color: var(--brand-text);
 }
 
+.lp-footer-legal {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  margin-top: 12px;
+  padding-inline: 24px;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--brand-text);
+}
+
+.lp-footer-legal a:hover {
+  color: var(--brand-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ---------- Smaller screens ---------- */
 
 @media (max-width: 1240px) {

@@ -12,6 +12,14 @@ import type { Member } from "./auth";
 export interface Me extends Member {
   /** YYYY-MM-DD, or null for a login created before the 18+ rule. It can be set once, then only DCA staff can change it. */
   date_of_birth: string | null;
+  /**
+   * True until this person has accepted the current Terms and Privacy
+   * Policy: a member a sponsor created, before they first accept, or anyone
+   * after either document changes. The signed-in area asks them to accept
+   * before showing anything else. The backend doesn't enforce it, so that
+   * screen is the only thing that does.
+   */
+  policy_acceptance_required: boolean;
 }
 
 export async function fetchMe(): Promise<Me> {
@@ -20,6 +28,47 @@ export async function fetchMe(): Promise<Me> {
     throw await parseApiError(response);
   }
   return (await response.json()) as Me;
+}
+
+/** The current Terms and Privacy Policy: each one's version, and a link to that version's document. */
+export interface LegalVersions {
+  terms_version: string;
+  privacy_version: string;
+  terms_url: string;
+  privacy_url: string;
+}
+
+/** Public: anyone can read the current versions, signed in or not. */
+export async function fetchLegalVersions(): Promise<LegalVersions> {
+  const response = await apiFetch("/accounts/legal-versions/");
+  if (!response.ok) {
+    throw await parseApiError(response);
+  }
+  return (await response.json()) as LegalVersions;
+}
+
+/**
+ * What a person accepts: the exact versions they were shown. If either
+ * document has changed since, the backend refuses with a field error on
+ * accepted_terms_version or accepted_privacy_version, rather than recording
+ * an acceptance of a version they never saw.
+ */
+export function acceptedVersions(policies: LegalVersions) {
+  return {
+    accepted_terms_version: policies.terms_version,
+    accepted_privacy_version: policies.privacy_version,
+  };
+}
+
+/** Records the signed-in person's acceptance of the versions they were shown. */
+export async function acceptPolicies(policies: LegalVersions): Promise<void> {
+  const response = await apiFetch("/accounts/me/accept-policies/", {
+    method: "POST",
+    body: JSON.stringify(acceptedVersions(policies)),
+  });
+  if (!response.ok) {
+    throw await parseApiError(response);
+  }
 }
 
 /**
