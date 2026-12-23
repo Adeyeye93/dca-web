@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { DEV_API_PROXY_PATH } from "./src/lib/config/devApiProxy";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -21,6 +22,15 @@ const nextConfig: NextConfig = {
         ],
       },
     ];
+  },
+  async rewrites() {
+    // Development only: the browser's API calls go through the dev server,
+    // because the API refuses browser calls from localhost (see
+    // devApiProxy.ts). Every Django endpoint ends in a slash, and Next.js
+    // strips trailing slashes before this runs, so it's added back here.
+    const target = process.env.DJANGO_API_BASE_URL;
+    if (process.env.NODE_ENV !== "development" || !target) return [];
+    return [{ source: `${DEV_API_PROXY_PATH}/:path*`, destination: `${target}/:path*/` }];
   },
 };
 

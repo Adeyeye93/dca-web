@@ -17,12 +17,13 @@ registration, session refresh and sign-out.
 
 - An Ubuntu 22.04 or 24.04 VPS with at least 2 GB of RAM. The build is the
   memory-hungry step; on a 1 GB VPS, add 2 GB of swap first.
-- A DNS `A` record (and `AAAA` for IPv6) pointing the app's domain at the VPS,
-  for example `app.example.org`.
+- DNS `A` records (and `AAAA` for IPv6) pointing `diasporacarealliance.com`
+  and `www.diasporacarealliance.com` at the VPS.
 - From the backend team:
-  - the API's public URL, ending in `/api/v1`;
-  - confirmation that the app's origin (`https://app.example.org`) is in
-    their `CORS_ALLOWED_ORIGINS`.
+  - the API's public URL, ending in `/api/v1`
+    (`https://api.diasporacarealliance.com/api/v1`);
+  - confirmation that `https://diasporacarealliance.com` is in their
+    `CORS_ALLOWED_ORIGINS`.
 - Installed on the VPS:
   - Docker Engine with the Compose plugin: https://docs.docker.com/engine/install/ubuntu/
   - nginx and certbot: `sudo apt install nginx certbot python3-certbot-nginx`
@@ -53,11 +54,10 @@ registration, session refresh and sign-out.
    curl -s http://127.0.0.1:3000/api/health   # {"status":"ok"}
    ```
 
-4. **nginx.** Put the real domain in the config, enable the site, and reload.
+4. **nginx.** Enable the site and reload.
 
    ```bash
    sudo cp deploy/nginx/dca-web.conf /etc/nginx/sites-available/dca-web
-   sudo sed -i 's/app.example.org/YOUR.DOMAIN/' /etc/nginx/sites-available/dca-web
    sudo ln -s /etc/nginx/sites-available/dca-web /etc/nginx/sites-enabled/
    sudo nginx -t && sudo systemctl reload nginx
    ```
@@ -66,10 +66,29 @@ registration, session refresh and sign-out.
    redirects HTTP to HTTPS. It also sets up automatic renewal.
 
    ```bash
-   sudo certbot --nginx -d YOUR.DOMAIN --redirect --hsts
+   sudo certbot --nginx -d diasporacarealliance.com -d www.diasporacarealliance.com --redirect --hsts
    ```
 
-6. **Firewall.** If ufw is enabled, allow only SSH and web traffic. The
+6. **One address.** Send `www` visitors to the bare domain. The API only
+   accepts browser calls from `https://diasporacarealliance.com`, so on
+   `www` the site can't load the Terms, sign people in or show their data.
+   Sign-in cookies also belong to one address. In
+   `/etc/nginx/sites-available/dca-web`, find the server block certbot gave
+   `listen 443 ssl`, and add this as its first line inside the braces:
+
+   ```nginx
+   if ($host = www.diasporacarealliance.com) {
+       return 301 https://diasporacarealliance.com$request_uri;
+   }
+   ```
+
+   ```bash
+   sudo nginx -t && sudo systemctl reload nginx
+   curl -sI https://www.diasporacarealliance.com/register | grep -i '^location'
+   # location: https://diasporacarealliance.com/register
+   ```
+
+7. **Firewall.** If ufw is enabled, allow only SSH and web traffic. The
    container's port is bound to 127.0.0.1, so it isn't reachable from outside.
 
    ```bash
@@ -78,11 +97,11 @@ registration, session refresh and sign-out.
 
 ## Check it works
 
-- `https://YOUR.DOMAIN` shows the landing page. `/fr`, `/es` and `/ar` show
+- `https://diasporacarealliance.com` shows the landing page. `/fr`, `/es` and `/ar` show
   French, Spanish and Arabic, and Arabic reads right to left.
 - Sign in, then reload the page. You should still be signed in. If you're
   signed out, see Troubleshooting below.
-- `curl -sI https://YOUR.DOMAIN` shows `strict-transport-security`,
+- `curl -sI https://diasporacarealliance.com` shows `strict-transport-security`,
   `x-content-type-options: nosniff` and `x-frame-options: DENY`, and no
   `x-powered-by` header.
 
@@ -136,7 +155,7 @@ Install Node.js 22, then build:
 ```bash
 cd /opt/dca-web/app
 npm ci
-NEXT_PUBLIC_DJANGO_API_BASE_URL=https://api.example.org/api/v1 npm run build
+NEXT_PUBLIC_DJANGO_API_BASE_URL=https://api.diasporacarealliance.com/api/v1 npm run build
 cp -r public .next/standalone/
 cp -r .next/static .next/standalone/.next/
 ```
@@ -155,7 +174,7 @@ User=deploy
 WorkingDirectory=/opt/dca-web/app/.next/standalone
 # localhost, not 127.0.0.1: with 127.0.0.1, English pages redirect forever.
 Environment=NODE_ENV=production HOSTNAME=localhost PORT=3000
-Environment=DJANGO_API_BASE_URL=https://api.example.org/api/v1
+Environment=DJANGO_API_BASE_URL=https://api.diasporacarealliance.com/api/v1
 ExecStart=/usr/bin/node server.js
 Restart=always
 

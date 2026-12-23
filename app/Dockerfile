@@ -3,7 +3,7 @@
 # The DCA web app as a production image: Next.js's standalone server, run as
 # an unprivileged user. compose.yaml builds it; to build by hand:
 #
-#   docker build --build-arg NEXT_PUBLIC_DJANGO_API_BASE_URL=https://api.example.org/api/v1 -t dca-web .
+#   docker build --build-arg NEXT_PUBLIC_DJANGO_API_BASE_URL=https://api.diasporacarealliance.com/api/v1 -t dca-web .
 
 ARG NODE_VERSION=22
 

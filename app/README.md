@@ -8,13 +8,24 @@ Tailwind CSS v4 and TypeScript, and talks to the Django REST API in
 
 ## Running it locally
 
-You need Node.js 22 and the backend running on `http://127.0.0.1:8000`.
+You need Node.js 22, and an API to talk to: either the backend running on
+`http://127.0.0.1:8000`, or the live one at
+`https://api.diasporacarealliance.com/api/v1`.
 
 ```bash
 cp .env.example .env.local   # the defaults point at a local backend
 npm install
 npm run dev                  # http://localhost:3000
 ```
+
+To use the live API, set both variables in `.env.local` to its address and
+restart `npm run dev`. Anything you do then is real: an account you
+register is a real account.
+
+In development the browser doesn't call the API directly. It calls the dev
+server at `/api/django/…`, which forwards to `DJANGO_API_BASE_URL`. That's
+because the live API only accepts browser calls from the live site, not
+from localhost. Production builds call the API directly.
 
 | Command | What it does |
 | --- | --- |
@@ -27,8 +38,8 @@ npm run dev                  # http://localhost:3000
 
 | Variable | Used by | When it's read |
 | --- | --- | --- |
-| `NEXT_PUBLIC_DJANGO_API_BASE_URL` | The browser, for direct API calls | At build time: it's written into the JavaScript |
-| `DJANGO_API_BASE_URL` | The server's `/api/auth/*` routes (sign-in, registration, refresh, sign-out) | When the server runs |
+| `NEXT_PUBLIC_DJANGO_API_BASE_URL` | The browser, for direct API calls (production builds) | At build time: it's written into the JavaScript |
+| `DJANGO_API_BASE_URL` | The server's `/api/auth/*` routes (sign-in, registration, refresh, sign-out), and the dev server's API proxy | When the server runs |
 
 The refresh token never reaches browser JavaScript. The server's auth routes
 keep it in an httpOnly cookie (`dca_refresh`), which is `Secure` in production,

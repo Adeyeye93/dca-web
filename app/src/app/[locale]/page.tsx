@@ -409,8 +409,8 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         </div>
         <p className="lp-footer-copy">{t("footer.copyright", { year })}</p>
         <nav className="lp-footer-legal" aria-label={tLegal("eyebrow")}>
-          <Link href="/legal/terms">{tLegal("terms.title")}</Link>
-          <Link href="/legal/privacy">{tLegal("privacy.title")}</Link>
+          <Link href="/terms">{tLegal("terms.title")}</Link>
+          <Link href="/privacy">{tLegal("privacy.title")}</Link>
         </nav>
       </footer>
     </div>

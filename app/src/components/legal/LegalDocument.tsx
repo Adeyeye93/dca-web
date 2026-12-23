@@ -25,9 +25,10 @@ export async function legalMetadata(params: Promise<{ locale: string }>, kind: L
 }
 
 /**
- * The Terms of Service and Privacy Policy pages. For now each one says the
- * document is on its way. When the text arrives it goes in <main> here,
- * and the backend's TERMS_URL and PRIVACY_URL can point at these pages.
+ * The Terms of Service and Privacy Policy pages, at /terms and /privacy:
+ * the addresses the live backend's TERMS_URL and PRIVACY_URL link to. For
+ * now each one says the document is on its way. When the text arrives it
+ * goes in <main> here.
  */
 export function LegalDocument({ kind }: { kind: LegalDocumentKind }) {
   const t = useTranslations("Legal");
